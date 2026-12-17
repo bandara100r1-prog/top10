@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توب 10 برو - منصة تحديات الجلسة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #faf9f6;
+            color: #1e293b;
+        }
+        .soft-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+        }
+        .soft-input {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        .soft-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            70% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake {
+            animation: shakeX 0.35s ease;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- شريط علوي ثابت -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <button onclick="showHomeView()" class="flex items-center gap-2.5 text-right group">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-black text-lg flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+                    10
+                </div>
+                <div>
+                    <div class="font-black text-slate-900 leading-tight text-base sm:text-lg">توب 10 برو</div>
+                    <div class="text-[11px] font-bold text-slate-500 leading-tight">منصة تحديات الجلسة</div>
+                </div>
+            </button>
+            <div class="flex items-center gap-2">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-10 h-10 rounded-xl flex items-center justify-center transition" title="كتم/تشغيل الصوت">
+                    <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         العرض الأول: الصفحة الرئيسية (Home)
+         ===================================================== -->
+    <main id="homeView" class="flex-1">
+        <!-- قسم الترحيب -->
+        <section class="max-w-5xl mx-auto px-4 pt-8 pb-10 sm:pt-12 sm:pb-14">
+            <div class="soft-card rounded-3xl p-6 sm:p-10 text-center bg-gradient-to-b from-white to-amber-50/30">
+                <span class="inline-flex items-center gap-1.5 bg-amber-100/80 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-5">
+                    <i class="fa-solid fa-sparkles text-amber-500"></i>
+                    تحدي القوائم العشرة الممتع للعائلة والأصدقاء
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight mb-4">
+                    توب 10 برو<br>
+                    <span class="text-indigo-600">منصة تحديات الجلسة</span>
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-lg max-w-2xl mx-auto font-semibold leading-relaxed mb-8">
+                    اجمع الأهل والأصدقاء على نفس الجهاز أو من جوالاتكم عبر غرفة أونلاين بكود! خمنوا قائمة أفضل 10 في كل موضوع، مع موسوعة كاملة من تحديات كرة القدم والترفيه والمعلومات العامة.
+                </p>
+
+                <!-- أزرار الإجراءات الرئيسية -->
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-9">
+                    <button onclick="openCreateRoomModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black px-7 py-3.5 rounded-2xl shadow-lg shadow-indigo-500/25 text-base sm:text-lg flex items-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-wifi"></i>
+                        إنشاء غرفة أونلاين
+                    </button>
+                    <button onclick="openJoinRoomModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-7 py-3.5 rounded-2xl shadow-lg shadow-emerald-500/25 text-base sm:text-lg flex items-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        دخول إلى غرفة
+                    </button>
+                    <a href="#categoriesSection" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold px-6 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-gamepad"></i>
+                        تصفح الأقسام (23)
+                    </a>
+                </div>
+
+                <!-- مميزات سريعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto text-xs sm:text-sm font-bold text-slate-700">
+                    <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl py-2.5 px-3 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-futbol text-emerald-600"></i> 8 أقسام كرة قدم
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-layer-group text-indigo-500"></i> 23 قسماً متنوعاً
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wifi text-emerald-500"></i> غرف أونلاين بكود
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> تلميحات ذكية
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأقسام الـ 23 -->
+        <section id="categoriesSection" class="max-w-5xl mx-auto px-4 pb-20 scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+                        <i class="fa-solid fa-grip text-indigo-600 ml-2"></i>اختر قسم اللعبة
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">استخدم شريط الفلترة بالأعلى للوصول السريع لأقسام كرة القدم أو الترفيه</p>
+                </div>
+            </div>
+
+            <!-- شريط فلترة أنيق فوق شبكة الأقسام -->
+            <div id="filterBar" class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-3 mb-5">
+                <!-- يتم التوليد بالجافاسكربت -->
+            </div>
+
+            <!-- شبكة البطاقات -->
+            <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- يتم التوليد بالجافاسكربت -->
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================
+         العرض الثاني: صالة الانتظار للغرفة الأونلاين (Lobby)
+         ===================================================== -->
+    <main id="lobbyView" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 pt-6 pb-20">
+        <div class="soft-card rounded-3xl p-5 sm:p-8 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        غرفة أونلاين مباشرة
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">صالة الانتظار</h2>
+                </div>
+                <button onclick="leaveOnlineRoom()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+                    <i class="fa-solid fa-door-open ml-1"></i> مغادرة الغرفة
+                </button>
+            </div>
+
+            <!-- كود الغرفة -->
+            <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-5 text-center mb-6">
+                <span class="text-xs sm:text-sm font-bold text-indigo-700 block mb-1">كود الغرفة (أرسله لأصحابك ليدخلوا من جوالاتهم)</span>
+                <div class="flex items-center justify-center gap-3">
+                    <span id="lobbyRoomCode" class="text-4xl sm:text-5xl font-black tracking-[0.25em] text-indigo-700 select-all">----</span>
+                    <button onclick="copyRoomCode()" class="bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-300 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95">
+                        <i class="fa-regular fa-copy ml-1"></i> نسخ
+                    </button>
+                </div>
+                <div id="copyCodeToast" class="text-xs font-bold text-emerald-600 mt-2 h-4"></div>
+            </div>
+
+            <!-- اللاعبون المتصلون -->
+            <div class="mb-6">
+                <h3 class="text-base sm:text-lg font-black text-slate-900 mb-3">
+                    <i class="fa-solid fa-users text-indigo-600 ml-1"></i>
+                    اللاعبون الموجودون (<span id="lobbyPlayersCount">0</span>)
+                </h3>
+                <div id="lobbyPlayersList" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <!-- يتم التوليد لحظياً -->
+                </div>
+            </div>
+
+            <!-- إعدادات المضيف -->
+            <div id="hostLobbyControls" class="hidden space-y-4 pt-4 border-t border-slate-100">
+                <div>
+                    <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">اختر القسم للجولة:</label>
+                    <select id="lobbyCategorySelect" onchange="updateRoomCategorySelection()" class="soft-input w-full rounded-xl px-4 py-3 text-sm font-bold"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="lobbyModeSoloBtn" onclick="setRoomMode('solo')" class="border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-user ml-1"></i> تنافس فردي (نقاط لكل لاعب)
+                    </button>
+                    <button id="lobbyModeTeamBtn" onclick="setRoomMode('team')" class="border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-users ml-1"></i> جماعي (فريقين)
+                    </button>
+                </div>
+                <button onclick="startOnlineGame()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-4 rounded-2xl shadow-lg shadow-indigo-500/25 text-lg flex items-center justify-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-play"></i> ابدأ اللعبة الآن!
+                </button>
+            </div>
+
+            <!-- رسالة للمنضمين -->
+            <div id="guestLobbyWaiting" class="hidden text-center py-4 bg-amber-50 border border-amber-200 rounded-2xl text-amber-800 text-sm font-bold">
+                <i class="fa-solid fa-hourglass-half fa-spin ml-2"></i>
+                في انتظار المضيف لاختيار اللعبة وبدء الجولة...
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================
+         العرض الثالث: شاشة اللعب (Game View)
+         ===================================================== -->
+    <main id="gameView" class="hidden flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 pt-5 pb-16">
+        <!-- شريط علوي داخل اللعبة -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <button onclick="handleBackFromGame()" class="soft-card hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-2 transition active:scale-95">
+                <i class="fa-solid fa-arrow-right"></i> العودة للأقسام
+            </button>
+            <div class="flex items-center gap-2">
+                <span id="onlineRoomBadge" class="hidden bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-3 py-1.5 rounded-lg">
+                    غرفة: <span id="activeRoomCodeBadge"></span>
+                </span>
+                <span id="gameCategoryPill" class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold px-3 py-1.5 rounded-lg">
+                    قسم
+                </span>
+                <button id="switchTurnBtn" onclick="manualSwitchTurn()" class="hidden bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition active:scale-95">
+                    <i class="fa-solid fa-right-left"></i> تبديل الدور
+                </button>
+            </div>
+        </div>
+
+        <!-- لوحة ترتيب اللاعبين المباشرة في الغرف الأونلاين (وضع الفردي) -->
+        <section id="onlineLeaderboard" class="hidden soft-card rounded-2xl p-3.5 mb-4">
+            <div class="text-xs font-bold text-slate-600 mb-2"><i class="fa-solid fa-trophy text-amber-500 ml-1"></i> ترتيب اللاعبين المباشر:</div>
+            <div id="onlineLeaderboardList" class="flex flex-wrap gap-2"></div>
+        </section>
+
+        <!-- لوحة نتائج الفريقين -->
+        <section id="scoreboard" class="hidden grid grid-cols-2 gap-3 mb-4">
+            <div id="team1Card" class="soft-card rounded-2xl p-3 sm:p-4 text-center border-2 border-indigo-500 bg-indigo-50/40 transition">
+                <div id="team1NameDisplay" class="text-xs sm:text-sm font-bold text-slate-700 truncate">فريق 1</div>
+                <div id="team1Score" class="text-2xl sm:text-3xl font-black text-indigo-700 mt-0.5">0</div>
+                <div id="team1TurnBadge" class="text-[11px] font-bold text-indigo-600 mt-1">الدور الحالي</div>
+            </div>
+            <div id="team2Card" class="soft-card rounded-2xl p-3 sm:p-4 text-center border-2 border-transparent transition">
+                <div id="team2NameDisplay" class="text-xs sm:text-sm font-bold text-slate-700 truncate">فريق 2</div>
+                <div id="team2Score" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-0.5">0</div>
+                <div id="team2TurnBadge" class="text-[11px] font-bold text-slate-400 mt-1 hidden">الدور الحالي</div>
+            </div>
+        </section>
+
+        <!-- بطاقة السؤال والإدخال -->
+        <section class="soft-card rounded-3xl p-4 sm:p-6 mb-4">
+            <div class="text-center mb-4">
+                <h2 id="activeQuestionTitle" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug"></h2>
+                <span id="questionCounterPill" class="hidden inline-block mt-2 bg-slate-100 text-slate-600 text-[11px] font-bold px-3 py-0.5 rounded-full"></span>
+            </div>
+
+            <!-- نموذج التخمين -->
+            <form onsubmit="submitGuess(event)" class="flex gap-2 mb-3">
+                <input id="guessInput" type="text" autocomplete="off" placeholder="اكتب إجابتك هنا (عربي أو إنجليزي)..." class="soft-input flex-1 rounded-2xl px-4 py-3 text-sm sm:text-base font-bold">
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black px-5 sm:px-7 rounded-2xl shadow-md shadow-indigo-500/20 text-sm sm:text-base transition active:scale-95">
+                    تخمين
+                </button>
+            </form>
+
+            <!-- رسالة التغذية الراجعة -->
+            <div id="feedbackMsg" class="text-center text-xs sm:text-sm font-bold min-h-[22px] mb-3 text-slate-600"></div>
+
+            <!-- شريط الأخطاء والتقدم -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500">الأخطاء:</span>
+                    <div id="mistakesDots" class="flex items-center gap-1.5"></div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="progressText" class="text-xs font-bold text-indigo-700">0 من 10</span>
+                    <div class="w-24 sm:w-32 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- لوحة الإجابات العشرة (توب 10) -->
+        <section id="answersBoard" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-5">
+            <!-- يتم توليد 10 خانات بالجافاسكربت -->
+        </section>
+
+        <!-- أزرار المساعدة السفلية (التلميح فقط - بدون كشف الكل) -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="giveHint()" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-300 font-bold px-6 py-3 rounded-2xl text-sm flex items-center gap-2 shadow-sm transition active:scale-95">
+                <i class="fa-solid fa-lightbulb text-amber-500"></i> تلميح
+            </button>
+            <button onclick="restartRound()" class="bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 font-bold px-6 py-3 rounded-2xl text-sm flex items-center gap-2 transition active:scale-95">
+                <i class="fa-solid fa-rotate-right"></i> إعادة الجولة
+            </button>
+            <button id="nextQuestionBtn" onclick="playNextInCategory()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-2 border-indigo-200 font-bold px-6 py-3 rounded-2xl text-sm flex items-center gap-2 transition active:scale-95">
+                <i class="fa-solid fa-forward"></i> سؤال آخر بالقسم
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================
+         نافذة إعداد اللعب المحلي (فردي / فريقين)
+         ===================================================== -->
+    <div id="setupModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="soft-card rounded-3xl p-6 max-w-md w-full shadow-2xl pop-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-black text-slate-900"><i class="fa-solid fa-sliders text-indigo-600 ml-1"></i> إعداد الجولة</h3>
+                <button onclick="closeSetupModal()" class="text-slate-400 hover:text-slate-700 text-xl px-2"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="setupCategoryTitle" class="text-sm font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-xl px-3.5 py-2 mb-4 text-center"></div>
+
+            <!-- اختيار الوضع -->
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-slate-600 mb-2">نوع اللعب:</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" id="setupTeamBtn" onclick="selectSetupMode('team')" class="border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-users ml-1"></i> جماعي (فريقين)
+                    </button>
+                    <button type="button" id="setupSoloBtn" onclick="selectSetupMode('solo')" class="border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-user ml-1"></i> لعب فردي
+                    </button>
+                </div>
+            </div>
+
+            <!-- أسماء الفريقين -->
+            <div id="teamNamesFields" class="space-y-3 mb-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">اسم الفريق الأول:</label>
+                    <input id="inputTeam1Name" type="text" value="فريق الصقور" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">اسم الفريق الثاني:</label>
+                    <input id="inputTeam2Name" type="text" value="فريق الأسود" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold">
+                </div>
+            </div>
+
+            <!-- عدد الأخطاء المسموحة -->
+            <div class="mb-5">
+                <label class="block text-xs font-bold text-slate-600 mb-2">عدد الأخطاء المسموحة:</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectMaxMistakes(3)" class="mistake-opt border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold py-2 rounded-xl text-xs" data-val="3">3 أخطاء</button>
+                    <button type="button" onclick="selectMaxMistakes(6)" class="mistake-opt border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold py-2 rounded-xl text-xs" data-val="6">6 أخطاء</button>
+                    <button type="button" onclick="selectMaxMistakes(10)" class="mistake-opt border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold py-2 rounded-xl text-xs" data-val="10">10 أخطاء</button>
+                </div>
+            </div>
+
+            <button onclick="confirmStartLocalGame()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-indigo-500/25 text-base transition active:scale-95">
+                <i class="fa-solid fa-play ml-1"></i> ابدأ اللعب الآن
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         نافذة إنشاء غرفة أونلاين
+         ===================================================== -->
+    <div id="createRoomModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="soft-card rounded-3xl p-6 max-w-md w-full shadow-2xl pop-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-black text-indigo-700"><i class="fa-solid fa-wifi ml-1"></i> إنشاء غرفة أونلاين</h3>
+                <button onclick="closeCreateRoomModal()" class="text-slate-400 hover:text-slate-700 text-xl px-2"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitCreateRoom(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسمك (المضيف):</label>
+                    <input id="createHostName" required type="text" placeholder="مثال: فهد" class="soft-input w-full rounded-xl px-4 py-3 text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">القسم المبدئي:</label>
+                    <select id="createRoomCategory" class="soft-input w-full rounded-xl px-4 py-3 text-sm font-bold"></select>
+                </div>
+                <div id="createRoomError" class="text-xs font-bold text-rose-500 text-center min-h-[16px]"></div>
+                <button type="submit" id="createRoomSubmitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-indigo-500/25 text-base transition active:scale-95">
+                    إنشاء الغرفة وتوليد الكود
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         نافذة دخول إلى غرفة أونلاين
+         ===================================================== -->
+    <div id="joinRoomModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="soft-card rounded-3xl p-6 max-w-md w-full shadow-2xl pop-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-black text-emerald-700"><i class="fa-solid fa-right-to-bracket ml-1"></i> دخول إلى غرفة</h3>
+                <button onclick="closeJoinRoomModal()" class="text-slate-400 hover:text-slate-700 text-xl px-2"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitJoinRoom(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسمك في اللعبة:</label>
+                    <input id="joinPlayerName" required type="text" placeholder="مثال: سارة أو عبدالعزيز" class="soft-input w-full rounded-xl px-4 py-3 text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">كود الغرفة (4 أرقام):</label>
+                    <input id="joinRoomCodeInput" required type="text" maxlength="6" placeholder="مثال: 4829" class="soft-input w-full rounded-xl px-4 py-3 text-center text-2xl tracking-[0.2em] font-black uppercase">
+                </div>
+                <div id="joinRoomError" class="text-xs font-bold text-rose-500 text-center min-h-[16px]"></div>
+                <button type="submit" id="joinRoomSubmitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-emerald-500/25 text-base transition active:scale-95">
+                    دخول للغرفة الآن
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         نافذة رسالة مخصصة (بديل alert)
+         ===================================================== -->
+    <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-xl"></div>
+
+    <script>
+        /* =========================================================
+           1. قاعدة بيانات الأقسام الـ 23 الكاملة (8 أقسام كرة قدم!)
+           ========================================================= */
+        const categoriesData = [
+            // ---------- أقسام كرة القدم (group: 'football') ----------
+            {
+                id: "football_legends",
+                group: "football",
+                name: "أساطير كرة القدم",
+                emoji: "👑",
+                color: "text-emerald-700",
+                bgBadge: "bg-emerald-50 border-emerald-200",
+                desc: "أفضل 10 لاعبين في تاريخ كرة القدم عبر العصور",
+                games: [
+                    {
+                        title: "أفضل 10 لاعبين في تاريخ كرة القدم",
+                        answers: [
+                            { name: "ليونيل ميسي", aliases: ["ميسي", "messi"] },
+                            { name: "كريستيانو رونالدو", aliases: ["رونالدو", "cr7", "ronaldo"] },
+                            { name: "بيليه", aliases: ["pele", "بيليه"] },
+                            { name: "دييغو مارادونا", aliases: ["مارادونا", "maradona"] },
+                            { name: "زين الدين زيدان", aliases: ["زيدان", "zidane"] },
+                            { name: "يوهان كرويف", aliases: ["كرويف", "cruyff"] },
+                            { name: "رونالدو الظاهرة", aliases: ["الظاهرة", "r9", "رونالدو البرازيلي"] },
+                            { name: "رونالدينيو", aliases: ["ronaldinho", "رونالدينهو"] },
+                            { name: "ألفريدو دي ستيفانو", aliases: ["دي ستيفانو", "di stefano"] },
+                            { name: "فرانس بيكنباور", aliases: ["بيكنباور", "beckenbauer", "القيصر"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "ucl",
+                group: "football",
+                name: "دوري أبطال أوروبا",
+                emoji: "🏆",
+                color: "text-indigo-700",
+                bgBadge: "bg-indigo-50 border-indigo-200",
+                desc: "الأندية الأكثر تتويجاً وأفضل الهدافين في البطولة",
+                games: [
+                    {
+                        title: "أكثر 10 أندية تتويجاً بدوري أبطال أوروبا",
+                        answers: [
+                            { name: "ريال مدريد", aliases: ["ريال", "الريال", "real madrid"] },
+                            { name: "إيه سي ميلان", aliases: ["ميلان", "ac milan", "milan"] },
+                            { name: "بايرن ميونخ", aliases: ["بايرن", "البايرن", "bayern"] },
+                            { name: "ليفربول", aliases: ["liverpool", "الليفر"] },
+                            { name: "برشلونة", aliases: ["البرشا", "بارسا", "barcelona", "barca"] },
+                            { name: "أياكس", aliases: ["اياكس", "ajax"] },
+                            { name: "إنتر ميلان", aliases: ["انتر", "الانتر", "inter"] },
+                            { name: "مانشستر يونايتد", aliases: ["اليونايتد", "مان يونايتد", "man utd"] },
+                            { name: "يوفنتوس", aliases: ["يوفي", "اليوفي", "juventus", "juve"] },
+                            { name: "تشيلسي / بنفيكا / بورتو", aliases: ["تشيلسي", "chelsea", "بنفيكا", "بورتو", "نوتنغهام"] }
+                        ]
+                    },
+                    {
+                        title: "أفضل 10 هدافين في تاريخ دوري أبطال أوروبا",
+                        answers: [
+                            { name: "كريستيانو رونالدو", aliases: ["رونالدو", "cr7", "ronaldo"] },
+                            { name: "ليونيل ميسي", aliases: ["ميسي", "messi"] },
+                            { name: "روبرت ليفاندوفسكي", aliases: ["ليفاندوفسكي", "ليفا", "lewandowski"] },
+                            { name: "كريم بنزيما", aliases: ["بنزيما", "benzema"] },
+                            { name: "راؤول غونزاليس", aliases: ["راؤول", "raul"] },
+                            { name: "توماس مولر", aliases: ["مولر", "muller"] },
+                            { name: "رود فان نيستلروي", aliases: ["نيستلروي", "van nistelrooy"] },
+                            { name: "تييري هنري", aliases: ["هنري", "henry"] },
+                            { name: "كيليان مبابي", aliases: ["مبابي", "mbappe"] },
+                            { name: "إرلينغ هالاند", aliases: ["هالاند", "haaland"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "world_cup",
+                group: "football",
+                name: "كأس العالم والمنتخبات",
+                emoji: "🌍",
+                color: "text-amber-700",
+                bgBadge: "bg-amber-50 border-amber-200",
+                desc: "أكثر المنتخبات فوزاً بالمونديال وأسطورة هدافيه",
+                games: [
+                    {
+                        title: "أفضل 10 هدافين في تاريخ كأس العالم",
+                        answers: [
+                            { name: "ميروسلاف كلوزه", aliases: ["كلوزه", "klose"] },
+                            { name: "رونالدو الظاهرة", aliases: ["رونالدو", "الظاهرة", "r9"] },
+                            { name: "غيرد مولر", aliases: ["مولر", "غيرد مولر", "gerd muller"] },
+                            { name: "جوست فونتين", aliases: ["فونتين", "fontaine"] },
+                            { name: "ليونيل ميسي", aliases: ["ميسي", "messi"] },
+                            { name: "كيليان مبابي", aliases: ["مبابي", "mbappe"] },
+                            { name: "بيليه", aliases: ["pele", "بيليه"] },
+                            { name: "ساندور كوتشيس", aliases: ["كوتشيس", "kocsis"] },
+                            { name: "يورغن كلينسمان", aliases: ["كلينسمان", "klinsmann"] },
+                            { name: "هيلموت راهن / غاري لينيكر", aliases: ["لينيكر", "lineker", "راهن", "باتيستوتا"] }
+                        ]
+                    },
+                    {
+                        title: "أكثر المنتخبات فوزاً أو وصولاً لنهائي كأس العالم",
+                        answers: [
+                            { name: "البرازيل", aliases: ["brazil"] },
+                            { name: "ألمانيا", aliases: ["المانيا", "germany"] },
+                            { name: "إيطاليا", aliases: ["ايطاليا", "italy"] },
+                            { name: "الأرجنتين", aliases: ["الارجنتين", "argentina"] },
+                            { name: "فرنسا", aliases: ["france"] },
+                            { name: "أوروغواي", aliases: ["اوروغواي", "uruguay"] },
+                            { name: "إنجلترا", aliases: ["انجلترا", "england"] },
+                            { name: "إسبانيا", aliases: ["اسبانيا", "spain"] },
+                            { name: "هولندا", aliases: ["netherlands", "holland"] },
+                            { name: "كرواتيا", aliases: ["croatia"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "premier_league",
+                group: "football",
+                name: "الدوري الإنجليزي",
+                emoji: "🦁",
+                color: "text-purple-700",
+                bgBadge: "bg-purple-50 border-purple-200",
+                desc: "أندية وهدافو البريميرليغ التاريخيون",
+                games: [
+                    {
+                        title: "أفضل 10 هدافين في تاريخ الدوري الإنجليزي الممتاز",
+                        answers: [
+                            { name: "آلان شيرر", aliases: ["شيرر", "shearer"] },
+                            { name: "هاري كين", aliases: ["كين", "harry kane", "kane"] },
+                            { name: "واين روني", aliases: ["روني", "rooney"] },
+                            { name: "أندي كول", aliases: ["كول", "andy cole"] },
+                            { name: "سيرجيو أغويرو", aliases: ["اغويرو", "أغويرو", "aguero"] },
+                            { name: "فرانك لامبارد", aliases: ["لامبارد", "lampard"] },
+                            { name: "تييري هنري", aliases: ["هنري", "henry"] },
+                            { name: "محمد صلاح", aliases: ["صلاح", "salah", "mo salah"] },
+                            { name: "روبي فاولر", aliases: ["فاولر", "fowler"] },
+                            { name: "جيرمين ديفو", aliases: ["ديفو", "defoe"] }
+                        ]
+                    },
+                    {
+                        title: "أكثر الأندية تتويجاً أو حضوراً في البريميرليغ",
+                        answers: [
+                            { name: "مانشستر يونايتد", aliases: ["اليونايتد", "مان يونايتد", "man utd"] },
+                            { name: "مانشستر سيتي", aliases: ["السيتي", "مان سيتي", "man city"] },
+                            { name: "تشيلسي", aliases: ["chelsea"] },
+                            { name: "أرسنال", aliases: ["ارسنال", "arsenal"] },
+                            { name: "ليفربول", aliases: ["liverpool", "الليفر"] },
+                            { name: "توتنهام", aliases: ["tottenham", "spurs"] },
+                            { name: "نيوكاسل", aliases: ["newcastle"] },
+                            { name: "أستون فيلا", aliases: ["استون فيلا", "aston villa"] },
+                            { name: "إيفرتون", aliases: ["ايفرتون", "everton"] },
+                            { name: "ليستر سيتي", aliases: ["ليستر", "leicester"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "la_liga",
+                group: "football",
+                name: "الدوري الإسباني - الليغا",
+                emoji: "🇪🇸",
+                color: "text-rose-700",
+                bgBadge: "bg-rose-50 border-rose-200",
+                desc: "عمالقة الكلاسيكو وهدافو وأندية الليغا",
+                games: [
+                    {
+                        title: "أشهر 10 هدافين في تاريخ الدوري الإسباني (الليغا)",
+                        answers: [
+                            { name: "ليونيل ميسي", aliases: ["ميسي", "messi"] },
+                            { name: "كريستيانو رونالدو", aliases: ["رونالدو", "cr7", "ronaldo"] },
+                            { name: "تيلمو زارا", aliases: ["زارا", "zarra"] },
+                            { name: "كريم بنزيما", aliases: ["بنزيما", "benzema"] },
+                            { name: "هوغو سانشيز", aliases: ["سانشيز", "hugo sanchez"] },
+                            { name: "راؤول غونزاليس", aliases: ["راؤول", "raul"] },
+                            { name: "ألفريدو دي ستيفانو", aliases: ["دي ستيفانو", "di stefano"] },
+                            { name: "لويس سواريز", aliases: ["سواريز", "suarez"] },
+                            { name: "أنطوان غريزمان", aliases: ["غريزمان", "griezmann"] },
+                            { name: "دافيد فيا", aliases: ["فيا", "david villa"] }
+                        ]
+                    },
+                    {
+                        title: "أشهر 10 أندية في الدوري الإسباني",
+                        answers: [
+                            { name: "ريال مدريد", aliases: ["ريال", "الريال", "real madrid"] },
+                            { name: "برشلونة", aliases: ["البرشا", "بارسا", "barcelona"] },
+                            { name: "أتلتيكو مدريد", aliases: ["اتلتيكو", "atletico"] },
+                            { name: "إشبيلية", aliases: ["اشبيلية", "sevilla"] },
+                            { name: "فالنسيا", aliases: ["valencia"] },
+                            { name: "أتلتيك بيلباو", aliases: ["بيلباو", "bilbao"] },
+                            { name: "ريال سوسيداد", aliases: ["سوسيداد", "sociedad"] },
+                            { name: "فياريال", aliases: ["villarreal"] },
+                            { name: "ريال بيتيس", aliases: ["بيتيس", "betis"] },
+                            { name: "سيلتا فيغو", aliases: ["سيلتا", "celta"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "arab_football",
+                group: "football",
+                name: "الكرة العربية والخليجية",
+                emoji: "🇸🇦",
+                color: "text-teal-700",
+                bgBadge: "bg-teal-50 border-teal-200",
+                desc: "أبرز الأندية الخليجية والسعودية وأساطير العرب",
+                games: [
+                    {
+                        title: "أشهر 10 أندية عربية وخليجية وسعودية",
+                        answers: [
+                            { name: "الهلال السعودي", aliases: ["الهلال", "هلال", "al hilal"] },
+                            { name: "النصر السعودي", aliases: ["النصر", "نصر", "al nassr"] },
+                            { name: "الاتحاد السعودي", aliases: ["الاتحاد", "اتحاد", "al ittihad"] },
+                            { name: "الأهلي السعودي", aliases: ["الاهلي السعودي", "الاهلي", "al ahli"] },
+                            { name: "الأهلي المصري", aliases: ["الاهلي المصري", "نادي القرن"] },
+                            { name: "الزمالك المصري", aliases: ["الزمالك", "زمالك", "zamalek"] },
+                            { name: "القادسية الكويتي", aliases: ["القادسية", "قادسية"] },
+                            { name: "العربي الكويتي", aliases: ["العربي", "نادي العربي"] },
+                            { name: "العين الإماراتي", aliases: ["العين", "عين", "al ain"] },
+                            { name: "السد القطري / الشباب", aliases: ["السد", "الشباب", "الرجاء", "الوداد", "الترجي"] }
+                        ]
+                    },
+                    {
+                        title: "أبرز 10 لاعبين عرب في تاريخ كرة القدم",
+                        answers: [
+                            { name: "محمد صلاح", aliases: ["صلاح", "salah"] },
+                            { name: "رياض محرز", aliases: ["محرز", "mahrez"] },
+                            { name: "أشرف حكيمي", aliases: ["حكيمي", "hakimi"] },
+                            { name: "سالم الدوسري", aliases: ["سالم", "الدوسري", "salem"] },
+                            { name: "سامي الجابر", aliases: ["سامي", "الجابر"] },
+                            { name: "ماجد عبدالله", aliases: ["ماجد", "ماجد عبد الله"] },
+                            { name: "ياسر القحطاني", aliases: ["ياسر", "القحطاني"] },
+                            { name: "محمد أبو تريكة", aliases: ["ابو تريكة", "تريكة"] },
+                            { name: "جاسم يعقوب", aliases: ["جاسم يعقوب", "المرعب"] },
+                            { name: "رابح ماجر / نور الدين نايبت", aliases: ["رابح ماجر", "ماجر", "بونو", "زياش"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "goalkeepers",
+                group: "football",
+                name: "أفضل حراس المرمى",
+                emoji: "🧤",
+                color: "text-cyan-700",
+                bgBadge: "bg-cyan-50 border-cyan-200",
+                desc: "العمالقة الذين حموا العرين في تاريخ كرة القدم",
+                games: [
+                    {
+                        title: "أفضل 10 حراس مرمى في تاريخ كرة القدم",
+                        answers: [
+                            { name: "ليف ياشين", aliases: ["ياشين", "yashin"] },
+                            { name: "جانلويجي بوفون", aliases: ["بوفون", "buffon"] },
+                            { name: "إيكر كاسياس", aliases: ["كاسياس", "casillas"] },
+                            { name: "مانويل نوير", aliases: ["نوير", "neuer"] },
+                            { name: "أوليفر كان", aliases: ["كان", "kahn", "اوليفر كان"] },
+                            { name: "بيتر شمايكل", aliases: ["شمايكل", "schmeichel"] },
+                            { name: "دينو زوف", aliases: ["زوف", "zoff"] },
+                            { name: "تيبو كورتوا", aliases: ["كورتوا", "courtois"] },
+                            { name: "أليسون بيكر", aliases: ["اليسون", "alisson"] },
+                            { name: "بيتر تشيك / فان دير سار", aliases: ["تشيك", "cech", "فان دير سار", "بونو"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "managers",
+                group: "football",
+                name: "مدربون أسطوريون",
+                emoji: "📋",
+                color: "text-slate-800",
+                bgBadge: "bg-slate-100 border-slate-300",
+                desc: "أعظم العقول التكتيكية في تاريخ الساحرة المستديرة",
+                games: [
+                    {
+                        title: "أفضل 10 مدربين في تاريخ كرة القدم",
+                        answers: [
+                            { name: "أليكس فيرغسون", aliases: ["فيرغسون", "ferguson", "السير"] },
+                            { name: "بيب غوارديولا", aliases: ["غوارديولا", "جوارديولا", "pep", "guardiola"] },
+                            { name: "كارلو أنشيلوتي", aliases: ["انشيلوتي", "ancelotti"] },
+                            { name: "جوزيه مورينيو", aliases: ["مورينيو", "mourinho"] },
+                            { name: "يورغن كلوب", aliases: ["كلوب", "klopp"] },
+                            { name: "زين الدين زيدان", aliases: ["زيدان", "zidane"] },
+                            { name: "أريغو ساكي", aliases: ["ساكي", "sacchi"] },
+                            { name: "يوهان كرويف", aliases: ["كرويف", "cruyff"] },
+                            { name: "أرسين فينغر", aliases: ["فينغر", "wenger"] },
+                            { name: "فيسنتي ديل بوسكي", aliases: ["ديل بوسكي", "del bosque", "سيميوني"] }
+                        ]
+                    }
+                ]
+            },
+
+            // ---------- باقي الأقسام الـ 15 السابقة ----------
+            {
+                id: "animals",
+                group: "sports_info",
+                name: "حيوانات",
+                emoji: "🦁",
+                color: "text-amber-600",
+                bgBadge: "bg-amber-50 border-amber-200",
+                desc: "أشهر الحيوانات البرية والبحرية والخطيرة",
+                games: [
+                    {
+                        title: "أشهر 10 حيوانات مفترسة في العالم",
+                        answers: [
+                            { name: "الأسد", aliases: ["اسد", "lion"] },
+                            { name: "النمر", aliases: ["نمر", "tiger"] },
+                            { name: "الفهد", aliases: ["فهد", "cheetah", "leopard"] },
+                            { name: "الذئب", aliases: ["ذئب", "ذيب", "wolf"] },
+                            { name: "الدب", aliases: ["دب", "bear"] },
+                            { name: "التمساح", aliases: ["تمساح", "crocodile"] },
+                            { name: "القرش", aliases: ["قرش", "سمك القرش", "shark"] },
+                            { name: "الضبع", aliases: ["ضبع", "hyena"] },
+                            { name: "النمر الثلجي", aliases: ["فهد ثلجي", "snow leopard"] },
+                            { name: "الجاكوار", aliases: ["جاغوار", "jaguar"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "games",
+                group: "entertainment",
+                name: "ألعاب فيديو",
+                emoji: "🎮",
+                color: "text-indigo-600",
+                bgBadge: "bg-indigo-50 border-indigo-200",
+                desc: "أكثر الألعاب مبيعاً وشهرة في تاريخ القيمنق",
+                games: [
+                    {
+                        title: "أشهر 10 ألعاب فيديو في التاريخ",
+                        answers: [
+                            { name: "ماينكرافت", aliases: ["minecraft", "ماين كرافت"] },
+                            { name: "قراند 5 (GTA V)", aliases: ["gta", "gta 5", "قراند", "جراند"] },
+                            { name: "فورتنايت", aliases: ["fortnite", "فورت نايت"] },
+                            { name: "فيفا (EA FC)", aliases: ["fifa", "فيفا", "ea fc"] },
+                            { name: "كول أوف ديوتي", aliases: ["cod", "كود", "call of duty"] },
+                            { name: "ببجي (PUBG)", aliases: ["pubg", "ببجي"] },
+                            { name: "روبلوكس", aliases: ["roblox", "روبلوكس"] },
+                            { name: "ريد ديد 2", aliases: ["red dead", "rdr2", "ريد ديد"] },
+                            { name: "روكيت ليق", aliases: ["rocket league", "روكيت"] },
+                            { name: "سوبر ماريو", aliases: ["mario", "ماريو"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "celebrities",
+                group: "entertainment",
+                name: "مشاهير",
+                emoji: "🌟",
+                color: "text-purple-600",
+                bgBadge: "bg-purple-50 border-purple-200",
+                desc: "أشهر الشخصيات والفنانين وصناع المحتوى",
+                games: [
+                    {
+                        title: "أشهر 10 مشاهير في السوشيال ميديا عالمياً",
+                        answers: [
+                            { name: "كريستيانو رونالدو", aliases: ["رونالدو", "ronaldo", "cr7"] },
+                            { name: "ليونيل ميسي", aliases: ["ميسي", "messi"] },
+                            { name: "مستر بيست", aliases: ["mrbeast", "mr beast", "مستر بيست"] },
+                            { name: "سيلينا غوميز", aliases: ["سيلينا", "selena gomez"] },
+                            { name: "كايلي جينر", aliases: ["كايلي", "kylie jenner"] },
+                            { name: "ذا روك", aliases: ["the rock", "روك", "دواين جونسون"] },
+                            { name: "أريانا غراندي", aliases: ["اريانا", "ariana grande"] },
+                            { name: "كيم كارداشيان", aliases: ["كيم", "kim kardashian"] },
+                            { name: "تايلور سويفت", aliases: ["تايلور", "taylor swift"] },
+                            { name: "بيونسيه", aliases: ["beyonce", "بيونسي"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "basketball",
+                group: "sports_info",
+                name: "لاعبين كرة سلة",
+                emoji: "🏀",
+                color: "text-orange-600",
+                bgBadge: "bg-orange-50 border-orange-200",
+                desc: "نجوم وأساطير دوري المحترفين NBA",
+                games: [
+                    {
+                        title: "أشهر 10 لاعبين كرة سلة في التاريخ",
+                        answers: [
+                            { name: "مايكل جوردان", aliases: ["جوردان", "jordan", "mj"] },
+                            { name: "ليبرون جيمس", aliases: ["ليبرون", "lebron"] },
+                            { name: "كوبي براينت", aliases: ["كوبي", "kobe"] },
+                            { name: "ستيفن كوري", aliases: ["كوري", "curry", "steph curry"] },
+                            { name: "شاكيل أونيل", aliases: ["شاك", "shaq", "شاكيل"] },
+                            { name: "كيفن دورانت", aliases: ["دورانت", "kd", "durant"] },
+                            { name: "كريم عبدالجبار", aliases: ["كريم", "kareem"] },
+                            { name: "ماجيك جونسون", aliases: ["ماجيك", "magic"] },
+                            { name: "لاري بيرد", aliases: ["لاري", "larry bird"] },
+                            { name: "يانيس أنتيتوكونمبو", aliases: ["يانيس", "giannis"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "plays",
+                group: "entertainment",
+                name: "المسرحيات الخليجية",
+                emoji: "🎭",
+                color: "text-fuchsia-600",
+                bgBadge: "bg-fuchsia-50 border-fuchsia-200",
+                desc: "أشهر المسرحيات الخليجية والكويتية الخالدة",
+                games: [
+                    {
+                        title: "أشهر 10 مسرحيات كويتية وخليجية",
+                        answers: [
+                            { name: "باي باي لندن", aliases: ["باي باي لندن", "باي باي"] },
+                            { name: "سيف العرب", aliases: ["سيف العرب"] },
+                            { name: "حامي الديار", aliases: ["حامي الديار"] },
+                            { name: "لولاكي", aliases: ["لولاكي"] },
+                            { name: "انتخبوا أم علي", aliases: ["ام علي", "انتخبوا ام علي"] },
+                            { name: "الكرة مدورة", aliases: ["الكرة مدورة", "الكوره مدوره"] },
+                            { name: "بني صامت", aliases: ["بني صامت"] },
+                            { name: "مراهق في الخمسين", aliases: ["مراهق في الخمسين"] },
+                            { name: "قناص خيطان", aliases: ["قناص خيطان"] },
+                            { name: "على هامان يا فرعون", aliases: ["على هامان", "هامان يا فرعون"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "countries",
+                group: "sports_info",
+                name: "تخمين الدول",
+                emoji: "🌍",
+                color: "text-teal-600",
+                bgBadge: "bg-teal-50 border-teal-200",
+                desc: "دول العالم من حيث المساحة والسكان والسياحة",
+                games: [
+                    {
+                        title: "أكبر 10 دول في العالم من حيث المساحة",
+                        answers: [
+                            { name: "روسيا", aliases: ["russia", "روسيا"] },
+                            { name: "كندا", aliases: ["canada", "كندا"] },
+                            { name: "الصين", aliases: ["china", "الصين"] },
+                            { name: "أمريكا", aliases: ["usa", "america", "الولايات المتحدة", "امريكا"] },
+                            { name: "البرازيل", aliases: ["brazil", "البرازيل"] },
+                            { name: "أستراليا", aliases: ["australia", "استراليا"] },
+                            { name: "الهند", aliases: ["india", "الهند"] },
+                            { name: "الأرجنتين", aliases: ["argentina", "الارجنتين"] },
+                            { name: "كازاخستان", aliases: ["kazakhstan", "كازاخستان"] },
+                            { name: "الجزائر", aliases: ["algeria", "الجزائر"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "general",
+                group: "sports_info",
+                name: "أسئلة عامة",
+                emoji: "💡",
+                color: "text-yellow-600",
+                bgBadge: "bg-yellow-50 border-yellow-200",
+                desc: "معلومات عامة وثقافية متنوعة للجميع",
+                games: [
+                    {
+                        title: "10 أشياء موجودة في كل بيت",
+                        answers: [
+                            { name: "تلفزيون", aliases: ["شاشة", "تلفاز", "tv"] },
+                            { name: "ثلاجة", aliases: ["براد", "فريزر", "fridge"] },
+                            { name: "مكيف", aliases: ["تكييف", "ac"] },
+                            { name: "كنبة / صوفا", aliases: ["كنب", "غنفة", "صوفا", "sofa"] },
+                            { name: "سرير", aliases: ["فراش", "تخت", "bed"] },
+                            { name: "سجادة", aliases: ["زولية", "موكيت", "carpet"] },
+                            { name: "ميكرويف", aliases: ["ميكروويف", "microwave"] },
+                            { name: "غسالة", aliases: ["غسالة ملابس"] },
+                            { name: "مرآة", aliases: ["مراية", "منظرة", "mirror"] },
+                            { name: "طاولة", aliases: ["ميز", "table"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "brands_girls",
+                group: "brands",
+                name: "ماركات (بنات)",
+                emoji: "💄",
+                color: "text-pink-600",
+                bgBadge: "bg-pink-50 border-pink-200",
+                desc: "أشهر ماركات المكياج والعطور والحقائب الفاخرة",
+                games: [
+                    {
+                        title: "أشهر 10 ماركات مكياج وعطور وحقائب",
+                        answers: [
+                            { name: "شانيل (Chanel)", aliases: ["شانيل", "chanel"] },
+                            { name: "ديور (Dior)", aliases: ["ديور", "dior"] },
+                            { name: "سيفورا (Sephora)", aliases: ["سيفورا", "sephora"] },
+                            { name: "ماك (MAC)", aliases: ["ماك", "mac"] },
+                            { name: "إيف سان لوران (YSL)", aliases: ["سان لوران", "ysl", "ايف سان لوران"] },
+                            { name: "لويس فيتون (LV)", aliases: ["لويس فيتون", "lv", "louis vuitton"] },
+                            { name: "غوتشي (Gucci)", aliases: ["قوتشي", "غوتشي", "gucci"] },
+                            { name: "هيرميس (Hermes)", aliases: ["هيرميس", "هرمز", "hermes"] },
+                            { name: "نارس (NARS)", aliases: ["نارس", "nars"] },
+                            { name: "هودا بيوتي", aliases: ["هودا بيوتي", "هدى بيوتي", "huda beauty"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "brands_boys",
+                group: "brands",
+                name: "ماركات (عيال)",
+                emoji: "👟",
+                color: "text-sky-600",
+                bgBadge: "bg-sky-50 border-sky-200",
+                desc: "أشهر ماركات الرياضة والملابس والساعات الرجالية",
+                games: [
+                    {
+                        title: "أشهر 10 ماركات رياضية وملابس شبابية",
+                        answers: [
+                            { name: "نايكي (Nike)", aliases: ["نايك", "نايكي", "nike"] },
+                            { name: "أديداس (Adidas)", aliases: ["اديداس", "أديداس", "adidas"] },
+                            { name: "بوما (Puma)", aliases: ["بوما", "puma"] },
+                            { name: "رولكس (Rolex)", aliases: ["رولكس", "rolex"] },
+                            { name: "أندر آرمر", aliases: ["اندر ارمر", "under armour"] },
+                            { name: "نيو بالانس", aliases: ["نيوبالانس", "new balance"] },
+                            { name: "تومي هيلفيغر", aliases: ["تومي", "tommy"] },
+                            { name: "رالف لورين (بولو)", aliases: ["بولو", "polo", "ralph lauren"] },
+                            { name: "لاكوست (Lacoste)", aliases: ["لاكوست", "lacoste"] },
+                            { name: "زارا (Zara)", aliases: ["زارا", "zara"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "movies",
+                group: "entertainment",
+                name: "أفلام ومسلسلات",
+                emoji: "🎬",
+                color: "text-rose-600",
+                bgBadge: "bg-rose-50 border-rose-200",
+                desc: "أفلام الفضاء والأكشن والأعمال الأيقونية",
+                games: [
+                    {
+                        title: "أفضل 10 أفلام تدور أحداثها في الفضاء",
+                        answers: [
+                            { name: "إنترستيلر", aliases: ["interstellar", "انترستيلر"] },
+                            { name: "ستار وورز", aliases: ["star wars", "حرب النجوم", "ستار وارز"] },
+                            { name: "ذا مارشن", aliases: ["the martian", "مارشن", "المريخي"] },
+                            { name: "غرافيتي", aliases: ["gravity", "جرافيتي", "الجاذبية"] },
+                            { name: "2001 سبيس أوديسي", aliases: ["2001", "space odyssey"] },
+                            { name: "فيرست مان", aliases: ["first man", "الرجل الاول"] },
+                            { name: "أبولو 13", aliases: ["apollo 13", "ابولو"] },
+                            { name: "أفاتار", aliases: ["avatar", "افاتار"] },
+                            { name: "إلين (Alien)", aliases: ["alien", "الين"] },
+                            { name: "ديون (Dune)", aliases: ["dune", "ديون", "كثيب"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "anime",
+                group: "entertainment",
+                name: "أنمي",
+                emoji: "⛩️",
+                color: "text-red-600",
+                bgBadge: "bg-red-50 border-red-200",
+                desc: "أشهر الأنميات والشخصيات الأسطورية في اليابان",
+                games: [
+                    {
+                        title: "أشهر 10 أنميات في العالم",
+                        answers: [
+                            { name: "ون بيس", aliases: ["one piece", "ونبيس", "لوفي"] },
+                            { name: "ناروتو", aliases: ["naruto", "ناروتو شيبودن"] },
+                            { name: "هجوم العمالقة", aliases: ["attack on titan", "aot", "اتاك", "العمالقة"] },
+                            { name: "دراغون بول", aliases: ["dragon ball", "دراقون بول", "غوكو"] },
+                            { name: "ديث نوت", aliases: ["death note", "مذكرة الموت"] },
+                            { name: "ديمون سلاير", aliases: ["demon slayer", "قاتل الشياطين"] },
+                            { name: "جوجيتسو كايسن", aliases: ["jujutsu kaisen", "جوجيتسو", "غوجو"] },
+                            { name: "هنتر x هنتر", aliases: ["hunter x hunter", "hxh", "القناص", "هنتر"] },
+                            { name: "بليتش", aliases: ["bleach"] },
+                            { name: "بلو لوك", aliases: ["blue lock", "بلولوك"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "cars",
+                group: "brands",
+                name: "سيارات",
+                emoji: "🚗",
+                color: "text-slate-700",
+                bgBadge: "bg-slate-100 border-slate-300",
+                desc: "أشهر شركات السيارات الفاخرة والرياضية",
+                games: [
+                    {
+                        title: "أشهر 10 شركات سيارات في العالم",
+                        answers: [
+                            { name: "تويوتا", aliases: ["toyota", "تايوتا", "لاندكروزر"] },
+                            { name: "مرسيدس", aliases: ["mercedes", "بنز"] },
+                            { name: "بي إم دبليو (BMW)", aliases: ["bmw", "بي ام"] },
+                            { name: "بورش (Porsche)", aliases: ["porsche", "بورشه"] },
+                            { name: "فيراري (Ferrari)", aliases: ["ferrari", "فراري"] },
+                            { name: "لامبورغيني", aliases: ["lamborghini", "لامبو"] },
+                            { name: "نيسان", aliases: ["nissan", "باترول"] },
+                            { name: "لكزس", aliases: ["lexus"] },
+                            { name: "فورد", aliases: ["ford", "موستنغ"] },
+                            { name: "تسلا", aliases: ["tesla", "تيسلا"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "food",
+                group: "sports_info",
+                name: "أكلات خليجية",
+                emoji: "🍽️",
+                color: "text-amber-700",
+                bgBadge: "bg-amber-50 border-amber-200",
+                desc: "أشهر الأكلات الشعبية في الكويت والخليج والعرب",
+                games: [
+                    {
+                        title: "أشهر 10 أكلات خليجية وعربية",
+                        answers: [
+                            { name: "مجبوس / كبسة", aliases: ["مجبوس", "كبسة", "كبسه", "مكبوس"] },
+                            { name: "مندي", aliases: ["mandi"] },
+                            { name: "برياني", aliases: ["biryani"] },
+                            { name: "هريس", aliases: ["هريسه"] },
+                            { name: "جريش", aliases: ["يريش"] },
+                            { name: "شاورما", aliases: ["shawarma", "شاورمة"] },
+                            { name: "منسف", aliases: ["منسف اردني"] },
+                            { name: "مسخن", aliases: ["مسخن"] },
+                            { name: "ورق عنب / محشي", aliases: ["ورق عنب", "محشي", "دولمة"] },
+                            { name: "سمبوسة / مطبق", aliases: ["سمبوسة", "سمبوسه", "مطبق"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "apps",
+                group: "entertainment",
+                name: "تطبيقات ومواقع",
+                emoji: "📱",
+                color: "text-blue-600",
+                bgBadge: "bg-blue-50 border-blue-200",
+                desc: "أكثر التطبيقات استخداماً في حياتنا اليومية",
+                games: [
+                    {
+                        title: "أشهر 10 تطبيقات على الجوال",
+                        answers: [
+                            { name: "واتساب", aliases: ["whatsapp", "واتس"] },
+                            { name: "إنستغرام", aliases: ["instagram", "انستا", "انستقرام"] },
+                            { name: "تيك توك", aliases: ["tiktok", "تيكتوك"] },
+                            { name: "يوتيوب", aliases: ["youtube", "يوتوب"] },
+                            { name: "سناب شات", aliases: ["snapchat", "سناب"] },
+                            { name: "إكس (تويتر)", aliases: ["twitter", "x", "تويتر", "اكس"] },
+                            { name: "تيليجرام", aliases: ["telegram", "تلقرام"] },
+                            { name: "فيسبوك", aliases: ["facebook", "فيس بوك"] },
+                            { name: "نتفليكس", aliases: ["netflix", "نتفلكس"] },
+                            { name: "سبوتيفاي", aliases: ["spotify"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "capitals",
+                group: "sports_info",
+                name: "عواصم ومعالم",
+                emoji: "🏛️",
+                color: "text-cyan-700",
+                bgBadge: "bg-cyan-50 border-cyan-200",
+                desc: "أشهر العواصم السياحية في العالم والمعالم المعروفة",
+                games: [
+                    {
+                        title: "أشهر 10 عواصم سياحية في العالم",
+                        answers: [
+                            { name: "باريس", aliases: ["paris", "برج ايفل"] },
+                            { name: "لندن", aliases: ["london", "بيج بن"] },
+                            { name: "طوكيو", aliases: ["tokyo", "اليابان"] },
+                            { name: "روما", aliases: ["rome", "ايطاليا"] },
+                            { name: "الرياض", aliases: ["riyadh"] },
+                            { name: "القاهرة", aliases: ["cairo", "مصر"] },
+                            { name: "الكويت", aliases: ["kuwait", "مدينة الكويت"] },
+                            { name: "دبي / أبوظبي", aliases: ["دبي", "ابوظبي", "dubai", "abu dhabi"] },
+                            { name: "مدريد", aliases: ["madrid", "اسبانيا"] },
+                            { name: "إسطنبول / أنقرة", aliases: ["اسطنبول", "انقرة", "تركيا", "istanbul"] }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const filterGroups = [
+            { id: 'all', label: 'الكل', icon: 'fa-grip' },
+            { id: 'football', label: 'كرة القدم ⚽', icon: 'fa-futbol' },
+            { id: 'entertainment', label: 'ترفيه وميديا', icon: 'fa-film' },
+            { id: 'sports_info', label: 'رياضة ومعلومات', icon: 'fa-lightbulb' },
+            { id: 'brands', label: 'بنات وعيال', icon: 'fa-bag-shopping' }
+        ];
+
+        /* =========================================================
+           2. متغيرات الحالة
+           ========================================================= */
+        let activeFilter = "all";
+        let pendingCatId = null;
+        let setupMode = "team";
+        let setupMaxMistakes = 6;
+
+        let currentCat = null;
+        let currentGameIdx = 0;
+        let currentGame = null;
+        let gameMode = "team";
+        let teamNames = { 1: "فريق الصقور", 2: "فريق الأسود" };
+        let teamScores = { 1: 0, 2: 0 };
+        let activeTeam = 1;
+        let revealedSet = new Set();
+        let mistakes = 0;
+        let maxMistakes = 6;
+        let soundOn = true;
+        let audioCtx = null;
+
+        // متغيرات الغرفة الأونلاين
+        let isOnlineRoom = false;
+        let onlineRoomCode = null;
+        let onlinePlayerId = 'p_' + Math.random().toString(36).substring(2, 9);
+        let onlinePlayerName = '';
+        let isRoomHost = false;
+        let roomUnsubscribe = null;
+        let fbReady = false;
+        let fbDb = null;
+        let fbAuth = null;
+        let fbModules = {};
+        let lastRevealedCount = 0;
+
+        /* =========================================================
+           3. الصوتيات اللطيفة (Web Audio API)
+           ========================================================= */
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundIcon').className = soundOn ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-rose-500';
+        }
+
+        function playSound(type) {
+            if (!soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(190, now);
+                    osc.frequency.exponentialRampToValueAtTime(120, now + 0.18);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'hint') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(660, now);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+                }
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastBanner');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        /* =========================================================
+           4. تطبيع النصوص العربية والإنجليزية للمقارنة الذكية
+           ========================================================= */
+        function normalizeText(str) {
+            return (str || '')
+                .toString()
+                .toLowerCase()
+                .trim()
+                .replace(/[\u064B-\u065F]/g, '')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/^ال/, '')
+                .replace(/[^a-z0-9\u0600-\u06FF\s]/g, '')
+                .replace(/\s+/g, ' ');
+        }
+
+        /* =========================================================
+           5. عرض الأقسام وشريط الفلترة الأنيق
+           ========================================================= */
+        function showHomeView() {
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('lobbyView').classList.add('hidden');
+            document.getElementById('gameView').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderFilterBar() {
+            const bar = document.getElementById('filterBar');
+            bar.innerHTML = filterGroups.map(grp => {
+                const count = grp.id === 'all' ? categoriesData.length : categoriesData.filter(c => c.group === grp.id).length;
+                const isActive = activeFilter === grp.id;
+                const activeStyle = grp.id === 'football'
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-500/20'
+                    : 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20';
+                const inactiveStyle = 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300';
+                return `
+                    <button onclick="setActiveFilter('${grp.id}')" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border-2 transition flex items-center gap-2 ${isActive ? activeStyle : inactiveStyle}">
+                        <span>${grp.label}</span>
+                        <span class="px-2 py-0.5 rounded-lg text-[11px] ${isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setActiveFilter(groupId) {
+            activeFilter = groupId;
+            renderFilterBar();
+            renderCategories();
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            const list = activeFilter === 'all' ? categoriesData : categoriesData.filter(c => c.group === activeFilter);
+            grid.innerHTML = list.map(cat => {
+                const qCount = cat.games.length;
+                const qBadge = qCount > 1 ? `${qCount} أسئلة` : `10 إجابات`;
+                const isFootball = cat.group === 'football';
+                return `
+                <button onclick="openSetupModal('${cat.id}')" class="soft-card text-right rounded-2xl p-5 hover:border-indigo-400 hover:-translate-y-0.5 transition duration-200 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="w-12 h-12 rounded-2xl ${cat.bgBadge} border flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                            ${cat.emoji}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            ${isFootball ? '<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-md">⚽ كرة قدم</span>' : ''}
+                            <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-lg">${qBadge}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-lg text-slate-900 group-hover:text-indigo-700 transition">${cat.name}</h3>
+                        <p class="text-xs text-slate-500 font-semibold mt-1">${cat.desc}</p>
+                    </div>
+                    <div class="text-xs font-bold ${isFootball ? 'text-emerald-600' : 'text-indigo-600'} flex items-center gap-1.5 pt-2 border-t border-slate-100">
+                        <span>ابدأ التحدي</span>
+                        <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    </div>
+                </button>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================
+           6. إعداد اللعب المحلي (نفس الجهاز)
+           ========================================================= */
+        function openSetupModal(catId) {
+            pendingCatId = catId;
+            const cat = categoriesData.find(c => c.id === catId);
+            if (!cat) return;
+            document.getElementById('setupCategoryTitle').textContent = `${cat.emoji} قسم: ${cat.name}`;
+            document.getElementById('setupModal').classList.remove('hidden');
+        }
+        function closeSetupModal() {
+            document.getElementById('setupModal').classList.add('hidden');
+        }
+        function selectSetupMode(mode) {
+            setupMode = mode;
+            const tBtn = document.getElementById('setupTeamBtn');
+            const sBtn = document.getElementById('setupSoloBtn');
+            const fields = document.getElementById('teamNamesFields');
+            if (mode === 'team') {
+                tBtn.className = 'border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition';
+                sBtn.className = 'border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition';
+                fields.classList.remove('hidden');
+            } else {
+                sBtn.className = 'border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition';
+                tBtn.className = 'border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition';
+                fields.classList.add('hidden');
+            }
+        }
+        function selectMaxMistakes(val) {
+            setupMaxMistakes = val;
+            document.querySelectorAll('.mistake-opt').forEach(btn => {
+                const isSel = Number(btn.dataset.val) === val;
+                btn.className = `mistake-opt border-2 font-bold py-2 rounded-xl text-xs transition ${isSel ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-slate-50 text-slate-700'}`;
+            });
+        }
+        function confirmStartLocalGame() {
+            isOnlineRoom = false;
+            currentCat = categoriesData.find(c => c.id === pendingCatId) || categoriesData[0];
+            currentGameIdx = 0;
+            currentGame = currentCat.games[0];
+            gameMode = setupMode;
+            maxMistakes = setupMaxMistakes;
+            teamNames[1] = document.getElementById('inputTeam1Name').value.trim() || 'فريق 1';
+            teamNames[2] = document.getElementById('inputTeam2Name').value.trim() || 'فريق 2';
+            teamScores = { 1: 0, 2: 0 };
+            activeTeam = 1;
+            closeSetupModal();
+            initGameRound();
+        }
+
+        function initGameRound() {
+            revealedSet = new Set();
+            mistakes = 0;
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('lobbyView').classList.add('hidden');
+            document.getElementById('gameView').classList.remove('hidden');
+            document.getElementById('onlineRoomBadge').classList.add('hidden');
+            document.getElementById('onlineLeaderboard').classList.add('hidden');
+
+            document.getElementById('gameCategoryPill').textContent = `${currentCat.emoji} ${currentCat.name}`;
+            document.getElementById('activeQuestionTitle').textContent = currentGame.title;
+
+            const qPill = document.getElementById('questionCounterPill');
+            if (currentCat.games.length > 1) {
+                qPill.textContent = `سؤال ${currentGameIdx + 1} من ${currentCat.games.length} في هذا القسم`;
+                qPill.classList.remove('hidden');
+                document.getElementById('nextQuestionBtn').classList.remove('hidden');
+            } else {
+                qPill.classList.add('hidden');
+                document.getElementById('nextQuestionBtn').classList.add('hidden');
+            }
+
+            document.getElementById('guessInput').value = '';
+            setFeedback('اكتب تخمينك في الخانة بالأعلى وابدأ التحدي!', 'neutral');
+
+            if (gameMode === 'team') {
+                document.getElementById('scoreboard').classList.remove('hidden');
+                document.getElementById('switchTurnBtn').classList.remove('hidden');
+                updateScoreboardUI();
+            } else {
+                document.getElementById('scoreboard').classList.add('hidden');
+                document.getElementById('switchTurnBtn').classList.add('hidden');
+            }
+
+            renderMistakesDots();
+            renderAnswersBoard(-1);
+            updateProgressUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateScoreboardUI() {
+            document.getElementById('team1NameDisplay').textContent = teamNames[1];
+            document.getElementById('team2NameDisplay').textContent = teamNames[2];
+            document.getElementById('team1Score').textContent = teamScores[1];
+            document.getElementById('team2Score').textContent = teamScores[2];
+            const c1 = document.getElementById('team1Card');
+            const c2 = document.getElementById('team2Card');
+            const b1 = document.getElementById('team1TurnBadge');
+            const b2 = document.getElementById('team2TurnBadge');
+            if (activeTeam === 1) {
+                c1.className = 'soft-card rounded-2xl p-3 sm:p-4 text-center border-2 border-indigo-500 bg-indigo-50/40 transition';
+                c2.className = 'soft-card rounded-2xl p-3 sm:p-4 text-center border-2 border-transparent transition';
+                b1.classList.remove('hidden'); b2.classList.add('hidden');
+            } else {
+                c2.className = 'soft-card rounded-2xl p-3 sm:p-4 text-center border-2 border-emerald-500 bg-emerald-50/40 transition';
+                c1.className = 'soft-card rounded-2xl p-3 sm:p-4 text-center border-2 border-transparent transition';
+                b2.classList.remove('hidden'); b1.classList.add('hidden');
+            }
+        }
+
+        function manualSwitchTurn() {
+            activeTeam = activeTeam === 1 ? 2 : 1;
+            updateScoreboardUI();
+            setFeedback(`انتقل الدور إلى: ${teamNames[activeTeam]}`, 'neutral');
+        }
+
+        function renderMistakesDots() {
+            const box = document.getElementById('mistakesDots');
+            box.innerHTML = '';
+            for (let i = 0; i < maxMistakes; i++) {
+                const dot = document.createElement('span');
+                dot.className = `w-3.5 h-3.5 rounded-full border transition ${i < mistakes ? 'bg-rose-500 border-rose-600' : 'bg-slate-100 border-slate-300'}`;
+                box.appendChild(dot);
+            }
+        }
+
+        function renderAnswersBoard(animateIdx = -1) {
+            const board = document.getElementById('answersBoard');
+            board.innerHTML = currentGame.answers.map((ans, idx) => {
+                const found = revealedSet.has(idx);
+                const animClass = idx === animateIdx ? 'pop-in' : '';
+                if (found) {
+                    return `
+                        <div class="soft-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 border-emerald-300 bg-emerald-50/60 ${animClass}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-8 h-8 shrink-0 rounded-xl bg-amber-400 text-amber-950 font-black text-sm flex items-center justify-center shadow-sm">${idx + 1}</span>
+                                <span class="font-black text-slate-900 text-sm sm:text-base truncate">${ans.name}</span>
+                            </div>
+                            <span class="w-6 h-6 shrink-0 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="soft-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 bg-slate-50/70">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 shrink-0 rounded-xl bg-slate-200 text-slate-600 font-black text-sm flex items-center justify-center">${idx + 1}</span>
+                            <span class="font-bold text-slate-400 tracking-widest text-sm">؟؟؟؟؟؟؟</span>
+                        </div>
+                        <span class="w-6 h-6 shrink-0 rounded-full bg-slate-200/80 text-slate-400 text-xs flex items-center justify-center">
+                            <i class="fa-solid fa-lock text-[10px]"></i>
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateProgressUI() {
+            const count = revealedSet.size;
+            document.getElementById('progressText').textContent = `${count} من 10`;
+            document.getElementById('progressBar').style.width = `${count * 10}%`;
+        }
+
+        function setFeedback(msg, type = 'neutral') {
+            const el = document.getElementById('feedbackMsg');
+            el.textContent = msg;
+            if (type === 'success') el.className = 'text-center text-xs sm:text-sm font-black min-h-[22px] mb-3 text-emerald-600';
+            else if (type === 'error') el.className = 'text-center text-xs sm:text-sm font-black min-h-[22px] mb-3 text-rose-500';
+            else if (type === 'hint') el.className = 'text-center text-xs sm:text-sm font-black min-h-[22px] mb-3 text-amber-600';
+            else el.className = 'text-center text-xs sm:text-sm font-bold min-h-[22px] mb-3 text-slate-600';
+        }
+
+        async function submitGuess(e) {
+            e.preventDefault();
+            const input = document.getElementById('guessInput');
+            const raw = input.value.trim();
+            if (!raw || !currentGame) return;
+
+            const norm = normalizeText(raw);
+            let matchIdx = -1;
+            for (let i = 0; i < currentGame.answers.length; i++) {
+                const ans = currentGame.answers[i];
+                const candidates = [ans.name, ...(ans.aliases || [])];
+                if (candidates.some(c => {
+                    const nc = normalizeText(c);
+                    return nc === norm || (norm.length >= 3 && nc.includes(norm) && nc.length - norm.length <= 4);
+                })) {
+                    matchIdx = i;
+                    break;
+                }
+            }
+
+            if (isOnlineRoom && onlineRoomCode && fbReady) {
+                try {
+                    const ref = getRoomDocRef(onlineRoomCode);
+                    const snap = await fbModules.getDoc(ref);
+                    if (!snap.exists()) return;
+                    const data = snap.data() || {};
+                    if (matchIdx !== -1 && !revealedSet.has(matchIdx)) {
+                        const newRevealed = Array.from(new Set([...(data.revealed || []), matchIdx]));
+                        const players = data.players || {};
+                        if (players[onlinePlayerId]) {
+                            players[onlinePlayerId].score = (players[onlinePlayerId].score || 0) + 1;
+                        }
+                        const newTeamScores = { ...(data.teamScores || { 1: 0, 2: 0 }) };
+                        if (gameMode === 'team') newTeamScores[activeTeam] = (newTeamScores[activeTeam] || 0) + 1;
+                        await fbModules.updateDoc(ref, {
+                            revealed: newRevealed,
+                            players,
+                            teamScores: newTeamScores,
+                            lastFeedback: `كفوو يا ${onlinePlayerName}! كشف رقم ${matchIdx + 1}: ${currentGame.answers[matchIdx].name}`
+                        });
+                    } else if (matchIdx !== -1) {
+                        setFeedback(`"${currentGame.answers[matchIdx].name}" مكتشفة بالفعل!`, 'hint');
+                    } else {
+                        playSound('wrong');
+                        input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+                        const nextMistakes = (data.mistakes || 0) + 1;
+                        const nextTeam = gameMode === 'team' ? (activeTeam === 1 ? 2 : 1) : activeTeam;
+                        await fbModules.updateDoc(ref, {
+                            mistakes: nextMistakes,
+                            activeTeam: nextTeam,
+                            lastFeedback: `تخمين خاطئ من ${onlinePlayerName}: "${raw}"`
+                        });
+                    }
+                } catch (err) {
+                    setFeedback('تعذر إرسال التخمين، تحقق من الاتصال.', 'error');
+                }
+                input.value = '';
+                return;
+            }
+
+            if (matchIdx !== -1) {
+                if (revealedSet.has(matchIdx)) {
+                    setFeedback(`"${currentGame.answers[matchIdx].name}" مكتشفة بالفعل!`, 'hint');
+                } else {
+                    revealedSet.add(matchIdx);
+                    playSound('correct');
+                    if (gameMode === 'team') {
+                        teamScores[activeTeam] += 1;
+                        updateScoreboardUI();
+                        setFeedback(`إجابة صحيحة! +1 لـ ${teamNames[activeTeam]} (${currentGame.answers[matchIdx].name})`, 'success');
+                    } else {
+                        setFeedback(`ممتاز! كشفت رقم ${matchIdx + 1}: ${currentGame.answers[matchIdx].name}`, 'success');
+                    }
+                    renderAnswersBoard(matchIdx);
+                    updateProgressUI();
+                }
+            } else {
+                mistakes += 1;
+                playSound('wrong');
+                input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+                renderMistakesDots();
+                if (gameMode === 'team') {
+                    activeTeam = activeTeam === 1 ? 2 : 1;
+                    updateScoreboardUI();
+                    setFeedback(`إجابة خاطئة! انتقل الدور إلى ${teamNames[activeTeam]}`, 'error');
+                } else {
+                    setFeedback('للأسف إجابة غير موجودة في القائمة! حاول مرة أخرى', 'error');
+                }
+            }
+            input.value = '';
+        }
+
+        function giveHint() {
+            if (!currentGame) return;
+            const hidden = [];
+            for (let i = 0; i < currentGame.answers.length; i++) {
+                if (!revealedSet.has(i)) hidden.push(i);
+            }
+            if (hidden.length === 0) {
+                setFeedback('اكتشفتم جميع الإجابات العشرة! كفو عليكم', 'success');
+                return;
+            }
+            const pick = hidden[Math.floor(Math.random() * hidden.length)];
+            const ansName = currentGame.answers[pick].name;
+            playSound('hint');
+            setFeedback(`تلميح للخانة رقم (${pick + 1}): تبدأ بحرف "${ansName.charAt(0)}"`, 'hint');
+        }
+
+        function restartRound() {
+            if (isOnlineRoom && isRoomHost && onlineRoomCode && fbReady) {
+                fbModules.updateDoc(getRoomDocRef(onlineRoomCode), {
+                    revealed: [], mistakes: 0, lastFeedback: 'تمت إعادة الجولة!'
+                });
+                return;
+            }
+            initGameRound();
+        }
+
+        function playNextInCategory() {
+            if (!currentCat) return;
+            currentGameIdx = (currentGameIdx + 1) % currentCat.games.length;
+            currentGame = currentCat.games[currentGameIdx];
+            initGameRound();
+        }
+
+        function handleBackFromGame() {
+            if (isOnlineRoom) leaveOnlineRoom();
+            else showHomeView();
+        }
+
+        /* =========================================================
+           7. الغرف الأونلاين (Firebase الآمن)
+           ========================================================= */
+        function populateCategorySelects() {
+            ['createRoomCategory', 'lobbyCategorySelect'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerHTML = categoriesData.map(c => `<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+            });
+        }
+
+        async function ensureFirebase() {
+            if (fbReady) return true;
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) return false;
+                const appMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const authMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                fbModules = { ...appMod, ...authMod, ...fsMod };
+                const app = appMod.initializeApp(JSON.parse(__firebase_config));
+                fbDb = fsMod.getFirestore(app);
+                fbAuth = authMod.getAuth(app);
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await authMod.signInWithCustomToken(fbAuth, __initial_auth_token);
+                } else {
+                    await authMod.signInAnonymously(fbAuth);
+                }
+                fbReady = true;
+                return true;
+            } catch (err) {
+                console.warn('Firebase unavailable:', err);
+                return false;
+            }
+        }
+
+        function getRoomDocRef(code) {
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            return fbModules.doc(fbDb, 'artifacts', appId, 'public', 'data', 'top10_rooms', code);
+        }
+
+        function openCreateRoomModal() {
+            populateCategorySelects();
+            document.getElementById('createRoomError').textContent = '';
+            document.getElementById('createRoomModal').classList.remove('hidden');
+        }
+        function closeCreateRoomModal() { document.getElementById('createRoomModal').classList.add('hidden'); }
+        function openJoinRoomModal() {
+            document.getElementById('joinRoomError').textContent = '';
+            document.getElementById('joinRoomModal').classList.remove('hidden');
+        }
+        function closeJoinRoomModal() { document.getElementById('joinRoomModal').classList.add('hidden'); }
+
+        async function submitCreateRoom(e) {
+            e.preventDefault();
+            const hostName = document.getElementById('createHostName').value.trim();
+            const catId = document.getElementById('createRoomCategory').value;
+            const errEl = document.getElementById('createRoomError');
+            const btn = document.getElementById('createRoomSubmitBtn');
+            if (!hostName) return;
+
+            btn.disabled = true; btn.textContent = 'جاري إنشاء الغرفة...';
+            const ok = await ensureFirebase();
+            if (!ok) {
+                errEl.textContent = 'خدمة الغرف الأونلاين غير متصلة حالياً. يمكنك اللعب محلياً على نفس الجهاز!';
+                btn.disabled = false; btn.textContent = 'إنشاء الغرفة وتوليد الكود';
+                return;
+            }
+
+            const code = String(Math.floor(1000 + Math.random() * 9000));
+            onlineRoomCode = code;
+            onlinePlayerName = hostName;
+            isRoomHost = true;
+            isOnlineRoom = true;
+            onlinePlayerId = fbAuth.currentUser?.uid || onlinePlayerId;
+
+            try {
+                await fbModules.setDoc(getRoomDocRef(code), {
+                    code, hostId: onlinePlayerId, status: 'lobby', catId, gameIdx: 0,
+                    mode: 'solo', revealed: [], mistakes: 0, maxMistakes: 6,
+                    teamScores: { 1: 0, 2: 0 }, activeTeam: 1, lastFeedback: '',
+                    players: { [onlinePlayerId]: { name: hostName, score: 0, isHost: true } },
+                    createdAt: Date.now()
+                });
+                closeCreateRoomModal();
+                subscribeToRoom(code);
+            } catch (err) {
+                errEl.textContent = 'تعذر إنشاء الغرفة، حاول مجدداً.';
+            } finally {
+                btn.disabled = false; btn.textContent = 'إنشاء الغرفة وتوليد الكود';
+            }
+        }
+
+        async function submitJoinRoom(e) {
+            e.preventDefault();
+            const name = document.getElementById('joinPlayerName').value.trim();
+            const code = document.getElementById('joinRoomCodeInput').value.trim();
+            const errEl = document.getElementById('joinRoomError');
+            const btn = document.getElementById('joinRoomSubmitBtn');
+            if (!name || !code) return;
+
+            btn.disabled = true; btn.textContent = 'جاري الدخول...';
+            const ok = await ensureFirebase();
+            if (!ok) {
+                errEl.textContent = 'خدمة الغرف الأونلاين غير متصلة حالياً.';
+                btn.disabled = false; btn.textContent = 'دخول للغرفة الآن';
+                return;
+            }
+
+            try {
+                const ref = getRoomDocRef(code);
+                const snap = await fbModules.getDoc(ref);
+                if (!snap.exists()) {
+                    errEl.textContent = 'لم يتم العثور على غرفة بهذا الكود!';
+                    btn.disabled = false; btn.textContent = 'دخول للغرفة الآن';
+                    return;
+                }
+                onlineRoomCode = code;
+                onlinePlayerName = name;
+                isRoomHost = false;
+                isOnlineRoom = true;
+                onlinePlayerId = fbAuth.currentUser?.uid || onlinePlayerId;
+                const players = snap.data().players || {};
+                players[onlinePlayerId] = { name, score: 0, isHost: false };
+                await fbModules.updateDoc(ref, { players });
+                closeJoinRoomModal();
+                subscribeToRoom(code);
+            } catch (err) {
+                errEl.textContent = 'حدث خطأ أثناء الدخول للغرفة.';
+            } finally {
+                btn.disabled = false; btn.textContent = 'دخول للغرفة الآن';
+            }
+        }
+
+        function subscribeToRoom(code) {
+            if (roomUnsubscribe) roomUnsubscribe();
+            roomUnsubscribe = fbModules.onSnapshot(getRoomDocRef(code), (snap) => {
+                if (!snap.exists()) { leaveOnlineRoom(); return; }
+                syncUIWithRoom(snap.data());
+            }, () => {
+                showToast('انقطع الاتصال بالغرفة');
+            });
+        }
+
+        function syncUIWithRoom(data) {
+            document.getElementById('homeView').classList.add('hidden');
+            populateCategorySelects();
+            if (data.status === 'lobby') {
+                document.getElementById('gameView').classList.add('hidden');
+                document.getElementById('lobbyView').classList.remove('hidden');
+                document.getElementById('lobbyRoomCode').textContent = data.code;
+                const playersArr = Object.values(data.players || {});
+                document.getElementById('lobbyPlayersCount').textContent = playersArr.length;
+                document.getElementById('lobbyPlayersList').innerHTML = playersArr.map(p => `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 flex items-center gap-2 text-sm font-bold text-slate-800">
+                        <i class="fa-solid ${p.isHost ? 'fa-crown text-amber-500' : 'fa-user text-indigo-500'}"></i>
+                        <span class="truncate">${p.name}</span>
+                    </div>
+                `).join('');
+                if (isRoomHost) {
+                    document.getElementById('hostLobbyControls').classList.remove('hidden');
+                    document.getElementById('guestLobbyWaiting').classList.add('hidden');
+                    document.getElementById('lobbyCategorySelect').value = data.catId;
+                    const soloBtn = document.getElementById('lobbyModeSoloBtn');
+                    const teamBtn = document.getElementById('lobbyModeTeamBtn');
+                    if ((data.mode || 'solo') === 'solo') {
+                        soloBtn.className = 'border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition';
+                        teamBtn.className = 'border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition';
+                    } else {
+                        teamBtn.className = 'border-2 border-emerald-600 bg-emerald-50 text-emerald-700 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition';
+                        soloBtn.className = 'border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition';
+                    }
+                } else {
+                    document.getElementById('hostLobbyControls').classList.add('hidden');
+                    document.getElementById('guestLobbyWaiting').classList.remove('hidden');
+                }
+                lastRevealedCount = 0;
+            } else if (data.status === 'playing') {
+                document.getElementById('lobbyView').classList.add('hidden');
+                document.getElementById('gameView').classList.remove('hidden');
+                currentCat = categoriesData.find(c => c.id === data.catId) || categoriesData[0];
+                currentGame = currentCat.games[data.gameIdx || 0] || currentCat.games[0];
+                gameMode = data.mode || 'solo';
+                mistakes = data.mistakes || 0;
+                maxMistakes = data.maxMistakes || 6;
+                const newRev = data.revealed || [];
+                const added = newRev.length > lastRevealedCount;
+                revealedSet = new Set(newRev);
+                if (added) playSound('correct');
+                lastRevealedCount = newRev.length;
+
+                document.getElementById('onlineRoomBadge').classList.remove('hidden');
+                document.getElementById('activeRoomCodeBadge').textContent = data.code;
+                document.getElementById('gameCategoryPill').textContent = `${currentCat.emoji} ${currentCat.name}`;
+                document.getElementById('activeQuestionTitle').textContent = currentGame.title;
+                if (data.lastFeedback) setFeedback(data.lastFeedback, 'success');
+
+                const lb = document.getElementById('onlineLeaderboard');
+                if (gameMode === 'solo') {
+                    lb.classList.remove('hidden');
+                    document.getElementById('scoreboard').classList.add('hidden');
+                    document.getElementById('switchTurnBtn').classList.add('hidden');
+                    const sorted = Object.values(data.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
+                    document.getElementById('onlineLeaderboardList').innerHTML = sorted.map((p, i) => `
+                        <div class="bg-slate-50 border ${i === 0 ? 'border-amber-300 bg-amber-50' : 'border-slate-200'} rounded-xl px-3 py-1.5 text-xs font-bold flex items-center gap-2">
+                            <span>${i === 0 ? '👑' : `#${i + 1}`} ${p.name}</span>
+                            <span class="bg-indigo-600 text-white px-2 py-0.5 rounded-md">${p.score || 0}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    lb.classList.add('hidden');
+                    document.getElementById('scoreboard').classList.remove('hidden');
+                    document.getElementById('switchTurnBtn').classList.remove('hidden');
+                    teamScores = data.teamScores || { 1: 0, 2: 0 };
+                    activeTeam = data.activeTeam || 1;
+                    updateScoreboardUI();
+                }
+                renderMistakesDots();
+                renderAnswersBoard(added ? newRev[newRev.length - 1] : -1);
+                updateProgressUI();
+            }
+        }
+
+        function updateRoomCategorySelection() {
+            if (!isOnlineRoom || !isRoomHost || !fbReady) return;
+            const catId = document.getElementById('lobbyCategorySelect').value;
+            fbModules.updateDoc(getRoomDocRef(onlineRoomCode), { catId, gameIdx: 0 });
+        }
+        function setRoomMode(mode) {
+            if (!isOnlineRoom || !isRoomHost || !fbReady) return;
+            fbModules.updateDoc(getRoomDocRef(onlineRoomCode), { mode });
+        }
+        function startOnlineGame() {
+            if (!isOnlineRoom || !isRoomHost || !fbReady) return;
+            const catId = document.getElementById('lobbyCategorySelect').value;
+            fbModules.updateDoc(getRoomDocRef(onlineRoomCode), {
+                status: 'playing', catId, gameIdx: 0, revealed: [], mistakes: 0, lastFeedback: 'بدأت الجولة! أسرعوا بالإجابة!'
+            });
+        }
+        function copyRoomCode() {
+            const code = document.getElementById('lobbyRoomCode').textContent;
+            const el = document.createElement('textarea');
+            el.value = code;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            document.getElementById('copyCodeToast').textContent = 'تم نسخ الكود! أرسله لأصحابك';
+            setTimeout(() => { document.getElementById('copyCodeToast').textContent = ''; }, 2500);
+        }
+        function leaveOnlineRoom() {
+            if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+            isOnlineRoom = false; onlineRoomCode = null; isRoomHost = false;
+            document.getElementById('lobbyView').classList.add('hidden');
+            document.getElementById('onlineRoomBadge').classList.add('hidden');
+            document.getElementById('onlineLeaderboard').classList.add('hidden');
+            showHomeView();
+        }
+
+        // تهيئة التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFilterBar();
+            renderCategories();
+            populateCategorySelects();
+        });
+    </script>
+</body>
+</html>
