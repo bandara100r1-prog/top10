@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>توب 10 برو - تحديات الجلسة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #fdfbf7;
+      --bg-card: #ffffff;
+      --text-main: #1e1b4b;
+      --text-muted: #64748b;
+      --primary: #6d28d9;
+      --primary-light: #ede9fe;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px -10px rgba(30, 27, 75, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: inherit; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.3);
+    }
+    .brand-text h1 { font-size: 18px; font-weight: 900; line-height: 1.1; }
+    .brand-text span { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none; cursor: pointer; border-radius: 12px; padding: 9px 16px;
+      font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #6d28d9, #7c3aed); color: #fff; box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25); }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25); }
+    .btn-outline { background: #fff; color: var(--text-main); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-soft { background: var(--primary-light); color: var(--primary); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 40px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-bg); color: var(--gold);
+      padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 14px;
+    }
+    .hero h2 { font-size: clamp(26px, 4vw, 42px); font-weight: 900; margin-bottom: 10px; color: var(--text-main); }
+    .hero h2 span { color: var(--primary); }
+    .hero p { color: var(--text-muted); max-width: 650px; margin: 0 auto 24px; font-size: 15px; line-height: 1.7; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* Grouped Category Sections */
+    .category-section {
+      margin-bottom: 40px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 18px rgba(30, 27, 75, 0.04);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-header-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #fff;
+    }
+    .section-header h3 { font-size: 21px; font-weight: 900; color: var(--text-main); }
+    .section-header span.count-pill {
+      background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 16px;
+    }
+    .cat-card {
+      background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 20px 16px; cursor: pointer; transition: all 0.22s ease;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .cat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 24px rgba(109, 40, 217, 0.12);
+    }
+    .cat-icon-box {
+      width: 58px; height: 58px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 12px;
+    }
+    .cat-card h4 { font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text-main); }
+    .cat-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+    .cat-tag {
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: #f1f5f9; color: #475569;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Game View */
+    .game-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 24px;
+      padding: 24px; box-shadow: var(--shadow); max-width: 820px; margin: 0 auto;
+    }
+    .game-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+
+    /* Local Team Scoreboard */
+    .scoreboard {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+    }
+    .team-box {
+      border: 2px solid var(--border); border-radius: 16px; padding: 12px 16px;
+      text-align: center; background: #f8fafc; transition: all 0.2s;
+    }
+    .team-box.active-turn {
+      border-color: var(--primary); background: var(--primary-light);
+      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.15);
+    }
+    .team-name { font-weight: 800; font-size: 15px; }
+    .team-score { font-size: 28px; font-weight: 900; color: var(--primary); }
+
+    /* Online Individual Leaderboard */
+    .online-leaderboard {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 18px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .lb-player {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .lb-player.leader {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+    }
+    .lb-score {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .question-box {
+      background: linear-gradient(135deg, #f5f3ff, #fef3c7);
+      border: 1px solid #ddd6fe; border-radius: 18px; padding: 18px;
+      text-align: center; margin-bottom: 18px;
+    }
+    .question-box h2 { font-size: 22px; font-weight: 900; color: var(--text-main); }
+
+    .status-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-weight: 700; font-size: 14px;
+    }
+    .strikes { display: flex; gap: 6px; align-items: center; }
+    .strike-dot {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900;
+    }
+    .strike-dot.used { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .guess-form { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .guess-input {
+      flex: 1; min-width: 200px; padding: 13px 16px; border-radius: 14px;
+      border: 2px solid var(--border); font-size: 16px; font-weight: 700; outline: none;
+    }
+    .guess-input:focus { border-color: var(--primary); }
+
+    .answers-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;
+    }
+    .answer-slot {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f8fafc;
+      font-weight: 700; min-height: 54px; transition: all 0.25s;
+    }
+    .answer-slot.revealed {
+      background: var(--success-bg); border-color: var(--success); color: #065f46;
+    }
+    .answer-left { display: flex; align-items: center; gap: 12px; }
+    .answer-num {
+      width: 30px; height: 30px; border-radius: 10px; background: var(--gold-bg);
+      color: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px; flex-shrink: 0;
+    }
+    .answer-slot.revealed .answer-num { background: var(--success); color: #fff; }
+    .answer-text { font-size: 15px; }
+    .answered-by-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: #ffffff;
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hidden-marks { color: #94a3b8; letter-spacing: 2px; font-size: 14px; }
+
+    .feedback-bar {
+      text-align: center; padding: 10px; border-radius: 12px; font-weight: 800;
+      margin-bottom: 14px; display: none;
+    }
+    .feedback-bar.ok { display: block; background: var(--success-bg); color: #065f46; }
+    .feedback-bar.err { display: block; background: var(--danger-bg); color: var(--danger); }
+    .feedback-bar.hint { display: block; background: var(--gold-bg); color: #92400e; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 22px; width: 100%; max-width: 460px;
+      padding: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+    .modal h3 { font-size: 20px; font-weight: 900; margin-bottom: 14px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 5px; color: var(--text-muted); }
+    .form-control {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
+      font-size: 14px; font-weight: 700; outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+
+    /* Lobby */
+    .lobby-code {
+      font-size: 36px; font-weight: 900; letter-spacing: 6px; color: var(--primary);
+      background: var(--primary-light); padding: 12px 24px; border-radius: 16px;
+      display: inline-block; margin: 10px 0;
+    }
+    .players-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+    .player-pill {
+      background: #f1f5f9; border: 1px solid var(--border); padding: 7px 14px;
+      border-radius: 999px; font-weight: 800; font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .scoreboard { grid-template-columns: 1fr; }
+      .game-card { padding: 16px; }
+      .category-section { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-icon">10</div>
+      <div class="brand-text">
+        <h1>توب 10 برو</h1>
+        <span>منصة تحديات الجلسة</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-soft" onclick="openModal('createRoomModal')"><i class="fa-solid fa-wifi"></i> إنشاء غرفة</button>
+      <button class="btn btn-outline" onclick="openModal('joinRoomModal')"><i class="fa-solid fa-right-to-bracket"></i> دخول غرفة</button>
+      <button class="btn btn-outline" id="soundToggleBtn" onclick="toggleSound()"><i class="fa-solid fa-volume-high"></i></button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- HOME VIEW -->
+    <div id="homeView" class="view active">
+      <div class="hero">
+        <div class="hero-badge"><i class="fa-solid fa-trophy"></i> 25 قسماً متنوعاً • لعب فردي أونلاين وجماعي محلي</div>
+        <h2>تحدي <span>توب 10</span> مع العائلة والأصدقاء</h2>
+        <p>في الغرفة الأونلاين كل لاعب لحاله وبنقاطه: إذا جاوب صح يطلع الجواب عند الكل باسمه وما يقدر أحد يكرر نفس جوابه! وتقدر تنزل تحت وتختار أي قسم مباشرة للعب المحلي.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="document.getElementById('categoriesSectionsContainer').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-arrow-down"></i> تصفح الأقسام والألعاب
+          </button>
+          <button class="btn btn-gold" onclick="startRandomCategory()">
+            <i class="fa-solid fa-shuffle"></i> جولة عشوائية سريعة
+          </button>
+        </div>
+      </div>
+
+      <!-- All sections stacked vertically -->
+      <div id="categoriesSectionsContainer"></div>
+    </div>
+
+    <!-- LOBBY VIEW (ONLINE) -->
+    <div id="lobbyView" class="view">
+      <div class="game-card" style="text-align:center;">
+        <h3><i class="fa-solid fa-users" style="color:var(--primary)"></i> صالة انتظار الغرفة (تحدي فردي)</h3>
+        <p style="color:var(--text-muted); margin-top:6px;">أرسل الكود لأصحابك — كل واحد لحاله ويجاوب من جواله:</p>
+        <div class="lobby-code" id="lobbyCodeDisplay">----</div>
+        <div style="margin-bottom:14px;">
+          <button class="btn btn-soft" onclick="copyRoomCode()"><i class="fa-solid fa-copy"></i> نسخ الكود</button>
+        </div>
+        <div id="lobbyStatus" style="font-weight:700; color:var(--gold); margin-bottom:10px;">جاري الاتصال...</div>
+        <h4 style="margin-top:12px;">اللاعبون الموجودون:</h4>
+        <div class="players-list" id="playersList"></div>
+
+        <div id="hostControls" style="display:none; margin-top:18px; border-top:1px solid var(--border); padding-top:16px;">
+          <div class="form-group" style="max-width:300px; margin:0 auto 12px;">
+            <label>اختر القسم للجولة:</label>
+            <select id="lobbyCategorySelect" class="form-control"></select>
+          </div>
+          <button class="btn btn-primary" onclick="startOnlineGame()"><i class="fa-solid fa-play"></i> ابدأ الجولة للجميع</button>
+        </div>
+        <button class="btn btn-danger" style="margin-top:14px;" onclick="leaveRoom()">مغادرة الغرفة</button>
+      </div>
+    </div>
+
+    <!-- GAME VIEW -->
+    <div id="gameView" class="view">
+      <div class="game-card">
+        <div class="game-header">
+          <button class="btn btn-outline" onclick="backFromGame()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+          <div id="modeBadge" style="font-weight:800; color:var(--primary); font-size:14px;">لعب جماعي</div>
+          <button class="btn btn-soft" onclick="giveHint()"><i class="fa-solid fa-lightbulb"></i> تلميح</button>
+        </div>
+
+        <!-- Local Team Scoreboard -->
+        <div class="scoreboard" id="scoreboard">
+          <div class="team-box active-turn" id="team1Box">
+            <div class="team-name" id="team1Name">الفريق الأول</div>
+            <div class="team-score" id="team1Score">0</div>
+          </div>
+          <div class="team-box" id="team2Box">
+            <div class="team-name" id="team2Name">الفريق الثاني</div>
+            <div class="team-score" id="team2Score">0</div>
+          </div>
+        </div>
+
+        <!-- Online Individual Leaderboard -->
+        <div class="online-leaderboard" id="onlineLeaderboard"></div>
+
+        <div class="question-box">
+          <div id="catBadge" style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:4px;">القسم</div>
+          <h2 id="questionTitle">السؤال</h2>
+        </div>
+
+        <div class="status-row">
+          <div>المكتشفة: <span id="foundCount">0</span> / 10</div>
+          <div class="strikes" id="strikesWrapper">الأخطاء: <span id="strikesContainer" style="display:flex;gap:5px;"></span></div>
+        </div>
+
+        <div id="feedbackBar" class="feedback-bar"></div>
+
+        <form class="guess-form" onsubmit="submitGuess(event)">
+          <input type="text" id="guessInput" class="guess-input" placeholder="اكتب إجابتك هنا (عربي أو إنجليزي)..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> تخمين</button>
+        </form>
+
+        <div class="answers-grid" id="answersGrid"></div>
+
+        <div style="text-align:center; margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-gold" id="nextRoundBtn" onclick="nextRoundSameOrRandom()"><i class="fa-solid fa-forward"></i> جولة جديدة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETUP LOCAL GAME -->
+  <div class="modal-backdrop" id="setupLocalModal">
+    <div class="modal">
+      <h3><i class="fa-solid fa-users-gear" style="color:var(--primary)"></i> إعداد التحدي المحلي</h3>
+      <div class="form-group">
+        <label>اسم الفريق الأول:</label>
+        <input type="text" id="inputTeam1" class="form-control" value="الصقور" />
+      </div>
+      <div class="form-group">
+        <label>اسم الفريق الثاني:</label>
+        <input type="text" id="inputTeam2" class="form-control" value="الذئاب" />
+      </div>
+      <div class="form-group">
+        <label>عدد الأخطاء المسموحة في الجولة:</label>
+        <select id="inputMaxStrikes" class="form-control">
+          <option value="3">3 أخطاء</option>
+          <option value="5" selected>5 أخطاء</option>
+          <option value="7">7 أخطاء</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn btn-outline" onclick="closeModal('setupLocalModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="confirmStartLocal()"><i class="fa-solid fa-play"></i> ابدأ اللعب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE ROOM -->
+  <div class="modal-backdrop" id="createRoomModal">
+    <div class="modal">
+      <h3><i class="fa-solid fa-wifi" style="color:var(--primary)"></i> إنشاء غرفة أونلاين (فردي)</h3>
+      <div class="form-group">
+        <label>اسمك (المضيف):</label>
+        <input type="text" id="hostNameInput" class="form-control" placeholder="مثال: بندر" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn btn-outline" onclick="closeModal('createRoomModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="createOnlineRoom()">إنشاء الغرفة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: JOIN ROOM -->
+  <div class="modal-backdrop" id="joinRoomModal">
+    <div class="modal">
+      <h3><i class="fa-solid fa-right-to-bracket" style="color:var(--primary)"></i> دخول إلى غرفة</h3>
+      <div class="form-group">
+        <label>اسمك:</label>
+        <input type="text" id="guestNameInput" class="form-control" placeholder="مثال: فهد" />
+      </div>
+      <div class="form-group">
+        <label>كود الغرفة (4 أرقام):</label>
+        <input type="text" id="joinCodeInput" class="form-control" placeholder="مثال: 4821" maxlength="4" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn btn-outline" onclick="closeModal('joinRoomModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="joinOnlineRoom()">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======= GROUPS DEFINITION =======
+    const sectionGroups = [
+      { key: "football", title: "قسم كرة القدم", icon: "fa-futbol", color: "linear-gradient(135deg, #059669, #10b981)" },
+      { key: "entertainment", title: "قسم الترفيه والميديا والألعاب", icon: "fa-gamepad", color: "linear-gradient(135deg, #6d28d9, #9333ea)" },
+      { key: "sports_info", title: "قسم الرياضة والمعلومات العامة", icon: "fa-earth-americas", color: "linear-gradient(135deg, #0284c7, #38bdf8)" },
+      { key: "lifestyle", title: "قسم الماركات والأزياء والتقنية (بنات وعيال)", icon: "fa-gem", color: "linear-gradient(135deg, #db2777, #f43f5e)" }
+    ];
+
+    // ======= DATA: 25 CATEGORIES =======
+    const categories = [
+      // Football (8)
+      { id: "fb_legends", group: "football", name: "أساطير كرة القدم", icon: "fa-crown", color: "#d97706", bg: "#fef3c7", desc: "أعظم من لمس الكرة", q: "أفضل 10 لاعبين في تاريخ كرة القدم", answers: [
+        { name: "ليونيل ميسي", aliases: ["ميسي", "messi", "lionel messi"] },
+        { name: "كريستيانو رونالدو", aliases: ["رونالدو", "كريستيانو", "ronaldo", "cr7"] },
+        { name: "بيليه", aliases: ["pele", "بيلي"] },
+        { name: "دييغو مارادونا", aliases: ["مارادونا", "maradona"] },
+        { name: "زين الدين زيدان", aliases: ["زيدان", "zidane"] },
+        { name: "رونالدينيو", aliases: ["ronaldinho"] },
+        { name: "يوهان كرويف", aliases: ["كرويف", "cruyff"] },
+        { name: "الظاهرة رونالدو", aliases: ["رونالدو الظاهرة", "r9"] },
+        { name: "تييري هنري", aliases: ["هنري", "henry"] },
+        { name: "تشافي هيرنانديز", aliases: ["تشافي", "xavi"] }
+      ]},
+      { id: "fb_ucl", group: "football", name: "دوري أبطال أوروبا", icon: "fa-trophy", color: "#1d4ed8", bg: "#dbeafe", desc: "الأندية الأكثر تتويجاً", q: "أكثر 10 أندية تتويجاً بدوري أبطال أوروبا", answers: [
+        { name: "ريال مدريد", aliases: ["الريال", "real madrid"] },
+        { name: "ميلان", aliases: ["اي سي ميلان", "ac milan", "milan"] },
+        { name: "بايرن ميونخ", aliases: ["بايرن", "bayern"] },
+        { name: "ليفربول", aliases: ["liverpool"] },
+        { name: "برشلونة", aliases: ["البرشا", "barcelona", "barca"] },
+        { name: "أياكس", aliases: ["ajax"] },
+        { name: "إنتر ميلان", aliases: ["الانتر", "inter"] },
+        { name: "مانشستر يونايتد", aliases: ["اليونايتد", "man utd", "united"] },
+        { name: "يوفنتوس", aliases: ["اليوفي", "juventus", "juve"] },
+        { name: "تشيلسي", aliases: ["chelsea"] }
+      ]},
+      { id: "fb_wc", group: "football", name: "كأس العالم والمنتخبات", icon: "fa-earth-americas", color: "#059669", bg: "#d1fae5", desc: "أبطال المونديال", q: "أشهر 10 منتخبات فازت أو تألقت في كأس العالم", answers: [
+        { name: "البرازيل", aliases: ["brazil"] },
+        { name: "ألمانيا", aliases: ["germany"] },
+        { name: "إيطاليا", aliases: ["italy"] },
+        { name: "الأرجنتين", aliases: ["argentina"] },
+        { name: "فرنسا", aliases: ["france"] },
+        { name: "الأوروغواي", aliases: ["uruguay", "اوروغواي"] },
+        { name: "إنجلترا", aliases: ["england"] },
+        { name: "إسبانيا", aliases: ["spain"] },
+        { name: "هولندا", aliases: ["netherlands"] },
+        { name: "كرواتيا", aliases: ["croatia"] }
+      ]},
+      { id: "fb_epl", group: "football", name: "الدوري الإنجليزي", icon: "fa-shield-halved", color: "#7c3aed", bg: "#ede9fe", desc: "البريميرليغ", q: "أشهر 10 أندية في الدوري الإنجليزي الممتاز", answers: [
+        { name: "مانشستر سيتي", aliases: ["السيتي", "man city", "city"] },
+        { name: "أرسنال", aliases: ["arsenal"] },
+        { name: "ليفربول", aliases: ["liverpool"] },
+        { name: "مانشستر يونايتد", aliases: ["اليونايتد", "man utd"] },
+        { name: "تشيلسي", aliases: ["chelsea"] },
+        { name: "توتنهام", aliases: ["tottenham", "spurs"] },
+        { name: "نيوكاسل", aliases: ["newcastle"] },
+        { name: "أستون فيلا", aliases: ["aston villa"] },
+        { name: "وست هام", aliases: ["west ham"] },
+        { name: "إيفرتون", aliases: ["everton"] }
+      ]},
+      { id: "fb_laliga", group: "football", name: "الدوري الإسباني", icon: "fa-futbol", color: "#dc2626", bg: "#fee2e2", desc: "الليغا الإسبانية", q: "أشهر 10 أندية في الدوري الإسباني", answers: [
+        { name: "ريال مدريد", aliases: ["real madrid", "الريال"] },
+        { name: "برشلونة", aliases: ["barcelona", "البرشا"] },
+        { name: "أتلتيكو مدريد", aliases: ["اتلتيكو", "atletico"] },
+        { name: "إشبيلية", aliases: ["sevilla"] },
+        { name: "فالنسيا", aliases: ["valencia"] },
+        { name: "أتلتيك بلباو", aliases: ["بلباو", "bilbao"] },
+        { name: "ريال سوسيداد", aliases: ["سوسيداد", "sociedad"] },
+        { name: "فياريال", aliases: ["villarreal"] },
+        { name: "ريال بيتيس", aliases: ["بيتيس", "betis"] },
+        { name: "سيلتا فيغو", aliases: ["celta"] }
+      ]},
+      { id: "fb_arab", group: "football", name: "الكرة العربية والخليجية", icon: "fa-star", color: "#0284c7", bg: "#e0f2fe", desc: "أندية عربية وخليجية", q: "أشهر 10 أندية عربية وخليجية", answers: [
+        { name: "الهلال", aliases: ["al hilal", "الزعيم"] },
+        { name: "النصر", aliases: ["al nassr", "العالمي"] },
+        { name: "الاتحاد", aliases: ["al ittihad"] },
+        { name: "الأهلي السعودي", aliases: ["الاهلي", "al ahli"] },
+        { name: "القادسية الكويتي", aliases: ["القادسية", "قدساوي", "qadsia"] },
+        { name: "العربي الكويتي", aliases: ["العربي", "alarabi"] },
+        { name: "الأهلي المصري", aliases: ["ahly"] },
+        { name: "الزمالك", aliases: ["zamalek"] },
+        { name: "العين الإماراتي", aliases: ["العين", "al ain"] },
+        { name: "السد القطري", aliases: ["السد", "al sadd"] }
+      ]},
+      { id: "fb_gk", group: "football", name: "أفضل حراس المرمى", icon: "fa-hands-clapping", color: "#0f766e", bg: "#ccfbf1", desc: "عمالقة الشباك", q: "أفضل 10 حراس مرمى في تاريخ كرة القدم", answers: [
+        { name: "بوفون", aliases: ["buffon"] },
+        { name: "كاسياس", aliases: ["casillas"] },
+        { name: "نوير", aliases: ["neuer"] },
+        { name: "ليف ياشين", aliases: ["ياشين", "yashin"] },
+        { name: "كورتوا", aliases: ["courtois"] },
+        { name: "أليسون بيكر", aliases: ["اليسون", "alisson"] },
+        { name: "تير شتيغن", aliases: ["ter stegen"] },
+        { name: "أوليفر كان", aliases: ["كان", "kahn"] },
+        { name: "بيتر تشيك", aliases: ["تشيك", "cech"] },
+        { name: "إيدرسون", aliases: ["ederson"] }
+      ]},
+      { id: "fb_coach", group: "football", name: "مدربون أسطوريون", icon: "fa-clipboard-list", color: "#4338ca", bg: "#e0e7ff", desc: "عقول التكتيك", q: "أفضل 10 مدربين في تاريخ كرة القدم", answers: [
+        { name: "بيب غوارديولا", aliases: ["غوارديولا", "guardiola", "pep"] },
+        { name: "أليكس فيرغسون", aliases: ["فيرغسون", "ferguson"] },
+        { name: "كارلو أنشيلوتي", aliases: ["انشيلوتي", "ancelotti"] },
+        { name: "جوزيه مورينيو", aliases: ["مورينيو", "mourinho"] },
+        { name: "يورغن كلوب", aliases: ["كلوب", "klopp"] },
+        { name: "زين الدين زيدان", aliases: ["زيدان", "zidane"] },
+        { name: "يوهان كرويف", aliases: ["كرويف", "cruyff"] },
+        { name: "دييغو سيميوني", aliases: ["سيميوني", "simeone"] },
+        { name: "أرسين فينغر", aliases: ["فينغر", "wenger"] },
+        { name: "فيسنتي ديل بوسكي", aliases: ["ديل بوسكي"] }
+      ]},
+
+      // Entertainment & Media
+      { id: "plays", group: "entertainment", name: "المسرحيات الخليجية", icon: "fa-masks-theater", color: "#be123c", bg: "#ffe4e6", desc: "كلاسيكيات الكويت والخليج", q: "أشهر 10 مسرحيات خليجية وكويتية", answers: [
+        { name: "باي باي لندن", aliases: ["باي باي"] },
+        { name: "العيال كبرت", aliases: ["عيال كبرت"] },
+        { name: "مدرسة المشاغبين", aliases: ["المشاغبين"] },
+        { name: "سيف العرب", aliases: ["سيف العرب"] },
+        { name: "مراهق في الخمسين", aliases: ["مراهق بالخمسين"] },
+        { name: "على هامان يا فرعون", aliases: ["هامان يا فرعون"] },
+        { name: "فرسان المناخ", aliases: ["فرسان المناخ"] },
+        { name: "حامي الديار", aliases: ["حامي الديار"] },
+        { name: "بني صامت", aliases: ["بني صامت"] },
+        { name: "لولاكي", aliases: ["لولاكي"] }
+      ]},
+      { id: "games", group: "entertainment", name: "ألعاب الفيديو", icon: "fa-gamepad", color: "#6d28d9", bg: "#ede9fe", desc: "أشهر ألعاب التاريخ", q: "أشهر 10 ألعاب فيديو عالمية", answers: [
+        { name: "ماين كرافت", aliases: ["minecraft", "ماينكرافت"] },
+        { name: "قراند 5", aliases: ["gta", "gta v", "gta 5", "قراند"] },
+        { name: "فورت نايت", aliases: ["fortnite"] },
+        { name: "روبلوكس", aliases: ["roblox"] },
+        { name: "فيفا", aliases: ["fifa", "fc 24", "fc 25", "fc 26"] },
+        { name: "كول أوف ديوتي", aliases: ["cod", "كود"] },
+        { name: "ريد ديد ريدمبشن 2", aliases: ["rdr2", "ردد", "red dead"] },
+        { name: "ببجي", aliases: ["pubg"] },
+        { name: "فالورانت", aliases: ["valorant"] },
+        { name: "أبكس ليجندز", aliases: ["apex"] }
+      ]},
+      { id: "anime", group: "entertainment", name: "عالم الأنمي", icon: "fa-fire", color: "#ea580c", bg: "#ffedd5", desc: "أقوى الأنميات", q: "أشهر 10 أنميات في العالم", answers: [
+        { name: "ون بيس", aliases: ["one piece", "لوفي"] },
+        { name: "ناروتو", aliases: ["naruto"] },
+        { name: "دراغون بول", aliases: ["dragon ball", "غوكو"] },
+        { name: "هجوم العمالقة", aliases: ["attack on titan", "aot"] },
+        { name: "جوجوتسو كايسن", aliases: ["jujutsu kaisen"] },
+        { name: "قاتل الشياطين", aliases: ["demon slayer"] },
+        { name: "ديث نوت", aliases: ["death note"] },
+        { name: "هنتر x هنتر", aliases: ["hxh", "hunter x hunter"] },
+        { name: "بليتش", aliases: ["bleach"] },
+        { name: "بلو لوك", aliases: ["blue lock"] }
+      ]},
+      { id: "movies", group: "entertainment", name: "أفلام الفضاء", icon: "fa-film", color: "#4f46e5", bg: "#e0e7ff", desc: "أفلام الخيال العلمي", q: "أفضل 10 أفلام تدور أحداثها في الفضاء", answers: [
+        { name: "إنترستيلر", aliases: ["interstellar", "انترستيلر"] },
+        { name: "ستار وورز", aliases: ["star wars", "حرب النجوم"] },
+        { name: "ذا مارشن", aliases: ["the martian", "المريخي"] },
+        { name: "غرافيتي", aliases: ["gravity"] },
+        { name: "2001 سبيس أوديسي", aliases: ["2001", "space odyssey"] },
+        { name: "فيرست مان", aliases: ["first man"] },
+        { name: "أبولو 13", aliases: ["apollo 13"] },
+        { name: "إلين", aliases: ["alien"] },
+        { name: "ديون", aliases: ["dune"] },
+        { name: "أفاتار", aliases: ["avatar"] }
+      ]},
+      { id: "celebs", group: "entertainment", name: "مشاهير وصناع محتوى", icon: "fa-video", color: "#e11d48", bg: "#ffe4e6", desc: "نجوم السوشيال ميديا", q: "أشهر 10 صناع محتوى وستريمرز عرب وعالميين", answers: [
+        { name: "مستر بيست", aliases: ["mrbeast", "mr beast"] },
+        { name: "بندريتا", aliases: ["banderitax"] },
+        { name: "أبو فلة", aliases: ["aboflah", "ابوفله"] },
+        { name: "شونق بونق", aliases: ["شونق", "shongxbong"] },
+        { name: "دربحه", aliases: ["drb7h"] },
+        { name: "سبيد", aliases: ["ishowspeed", "speed"] },
+        { name: "أحمد أبو الرب", aliases: ["ابو الرب"] },
+        { name: "باور", aliases: ["powr"] },
+        { name: "ملزلز", aliases: ["mlz"] },
+        { name: "توبز", aliases: ["topz"] }
+      ]},
+      { id: "apps", group: "entertainment", name: "التطبيقات الشهيرة", icon: "fa-mobile-screen", color: "#2563eb", bg: "#dbeafe", desc: "تطبيقات كل جوال", q: "أكثر 10 تطبيقات استخداماً في الجوال", answers: [
+        { name: "واتساب", aliases: ["whatsapp"] },
+        { name: "تيك توك", aliases: ["tiktok"] },
+        { name: "إنستغرام", aliases: ["instagram", "انستا"] },
+        { name: "سناب شات", aliases: ["snapchat", "سناب"] },
+        { name: "يوتيوب", aliases: ["youtube"] },
+        { name: "إكس (تويتر)", aliases: ["twitter", "x", "تويتر"] },
+        { name: "تيليجرام", aliases: ["telegram"] },
+        { name: "ديسكورد", aliases: ["discord"] },
+        { name: "سبوتيفاي", aliases: ["spotify"] },
+        { name: "نتفليكس", aliases: ["netflix"] }
+      ]},
+
+      // Sports & Info
+      { id: "basketball", group: "sports_info", name: "لاعبو كرة السلة", icon: "fa-basketball", color: "#ea580c", bg: "#ffedd5", desc: "أساطير الـ NBA", q: "أشهر 10 لاعبي كرة سلة في التاريخ", answers: [
+        { name: "مايكل جوردن", aliases: ["جوردن", "jordan"] },
+        { name: "ليبرون جيمس", aliases: ["ليبرون", "lebron"] },
+        { name: "كوبي براينت", aliases: ["كوبي", "kobe"] },
+        { name: "ستيفن كيري", aliases: ["كيري", "curry"] },
+        { name: "شاكيل أونيل", aliases: ["شاك", "shaq"] },
+        { name: "كيفن دورانت", aliases: ["دورانت", "kd"] },
+        { name: "ماجيك جونسون", aliases: ["magic"] },
+        { name: "كريم عبد الجبار", aliases: ["كريم", "kareem"] },
+        { name: "تيم دنكان", aliases: ["duncan"] },
+        { name: "نيكولا يوكيتش", aliases: ["يوكيتش", "jokic"] }
+      ]},
+      { id: "animals", group: "sports_info", name: "عالم الحيوانات", icon: "fa-paw", color: "#059669", bg: "#d1fae5", desc: "مفترسة وأليفة", q: "أشهر 10 حيوانات مفترسة وسريعة في العالم", answers: [
+        { name: "الأسد", aliases: ["اسد", "lion"] },
+        { name: "النمر", aliases: ["نمر", "tiger"] },
+        { name: "الفهد", aliases: ["فهد", "cheetah"] },
+        { name: "الذئب", aliases: ["ذيب", "wolf"] },
+        { name: "التمساح", aliases: ["تمساح", "crocodile"] },
+        { name: "الدب", aliases: ["دب", "bear"] },
+        { name: "القرش", aliases: ["قرش", "shark"] },
+        { name: "الصقر", aliases: ["صقر", "falcon"] },
+        { name: "النسر", aliases: ["نسر", "eagle"] },
+        { name: "الثعبان", aliases: ["افعى", "snake"] }
+      ]},
+      { id: "countries", group: "sports_info", name: "تخمين الدول", icon: "fa-globe", color: "#0284c7", bg: "#e0f2fe", desc: "أكبر دول العالم", q: "أكبر 10 دول في العالم من حيث المساحة أو الشهرة السياحية", answers: [
+        { name: "روسيا", aliases: ["russia"] },
+        { name: "كندا", aliases: ["canada"] },
+        { name: "الصين", aliases: ["china"] },
+        { name: "أمريكا", aliases: ["usa", "الولايات المتحدة"] },
+        { name: "البرازيل", aliases: ["brazil"] },
+        { name: "أستراليا", aliases: ["australia"] },
+        { name: "الهند", aliases: ["india"] },
+        { name: "السعودية", aliases: ["ksa", "saudi"] },
+        { name: "اليابان", aliases: ["japan"] },
+        { name: "تركيا", aliases: ["turkey"] }
+      ]},
+      { id: "cars", group: "sports_info", name: "عالم السيارات", icon: "fa-car", color: "#334155", bg: "#e2e8f0", desc: "شركات السيارات", q: "أشهر 10 شركات سيارات في العالم", answers: [
+        { name: "تويوتا", aliases: ["toyota"] },
+        { name: "مرسيدس", aliases: ["mercedes"] },
+        { name: "بي إم دبليو", aliases: ["bmw"] },
+        { name: "نيسان", aliases: ["nissan"] },
+        { name: "فورد", aliases: ["ford"] },
+        { name: "بورش", aliases: ["porsche"] },
+        { name: "لامبورغيني", aliases: ["lamborghini"] },
+        { name: "فيراري", aliases: ["ferrari"] },
+        { name: "تيسلا", aliases: ["tesla"] },
+        { name: "لكزس", aliases: ["lexus"] }
+      ]},
+      { id: "general", group: "sports_info", name: "أسئلة عامة", icon: "fa-brain", color: "#7c3aed", bg: "#ede9fe", desc: "معلومات متنوعة", q: "أشهر 10 لغات يتحدث بها الناس في العالم", answers: [
+        { name: "الإنجليزية", aliases: ["english", "انجليزي"] },
+        { name: "الصينية", aliases: ["chinese", "ماندرين"] },
+        { name: "الإسبانية", aliases: ["spanish", "اسباني"] },
+        { name: "الهندية", aliases: ["hindi", "هندي"] },
+        { name: "العربية", aliases: ["arabic", "عربي"] },
+        { name: "الفرنسية", aliases: ["french", "فرنسي"] },
+        { name: "الروسية", aliases: ["russian", "روسي"] },
+        { name: "البرتغالية", aliases: ["portuguese"] },
+        { name: "الألمانية", aliases: ["german", "الماني"] },
+        { name: "اليابانية", aliases: ["japanese", "ياباني"] }
+      ]},
+      { id: "food", group: "sports_info", name: "الأكلات الخليجية", icon: "fa-utensils", color: "#d97706", bg: "#fef3c7", desc: "أطباقنا المفضلة", q: "أشهر 10 أكلات خليجية وعربية", answers: [
+        { name: "كبسة", aliases: ["مجبوس", "kabsa"] },
+        { name: "مندي", aliases: ["mandi"] },
+        { name: "مجبوس دجاج", aliases: ["مجبوس", "مكبوس"] },
+        { name: "هريس", aliases: ["harees"] },
+        { name: "جريش", aliases: ["jareesh"] },
+        { name: "مطبق", aliases: ["mutabbaq"] },
+        { name: "شاورما", aliases: ["shawarma"] },
+        { name: "لقيمات", aliases: ["luqaimat"] },
+        { name: "مرقوق", aliases: ["marqooq"] },
+        { name: "برياني", aliases: ["biryani"] }
+      ]},
+      { id: "travel", group: "sports_info", name: "وجهات السفر", icon: "fa-plane", color: "#0891b2", bg: "#cffafe", desc: "مدن السياحة", q: "أشهر 10 مدن سياحية يسافر لها الناس", answers: [
+        { name: "دبي", aliases: ["dubai"] },
+        { name: "لندن", aliases: ["london"] },
+        { name: "باريس", aliases: ["paris"] },
+        { name: "إسطنبول", aliases: ["istanbul", "اسطنبول"] },
+        { name: "طوكيو", aliases: ["tokyo"] },
+        { name: "نيويورك", aliases: ["new york"] },
+        { name: "روما", aliases: ["rome"] },
+        { name: "برشلونة", aliases: ["barcelona"] },
+        { name: "طرابزون", aliases: ["trabzon"] },
+        { name: "جنيف", aliases: ["geneva"] }
+      ]},
+
+      // Lifestyle (Boys & Girls)
+      { id: "brands_boys", group: "lifestyle", name: "ماركات عيال", icon: "fa-shirt", color: "#1e40af", bg: "#dbeafe", desc: "رياضة وكاجوال", q: "أشهر 10 ماركات ملابس وأحذية شبابية", answers: [
+        { name: "نايكي", aliases: ["nike"] },
+        { name: "أديداس", aliases: ["adidas"] },
+        { name: "بوما", aliases: ["puma"] },
+        { name: "جوردن", aliases: ["jordan"] },
+        { name: "بربري", aliases: ["burberry"] },
+        { name: "بالنسياغا", aliases: ["balenciaga"] },
+        { name: "أندر آرمر", aliases: ["under armour"] },
+        { name: "لاكوست", aliases: ["lacoste"] },
+        { name: "تومي هيلفيغر", aliases: ["tommy"] },
+        { name: "نورث فيس", aliases: ["the north face"] }
+      ]},
+      { id: "brands_girls", group: "lifestyle", name: "ماركات بنات", icon: "fa-gem", color: "#db2777", bg: "#fce7f3", desc: "أزياء وتجميل", q: "أشهر 10 ماركات عالمية للبنات والمكياج", answers: [
+        { name: "شانيل", aliases: ["chanel"] },
+        { name: "ديور", aliases: ["dior"] },
+        { name: "سيفورا", aliases: ["sephora"] },
+        { name: "لويس فيتون", aliases: ["lv", "louis vuitton"] },
+        { name: "غوتشي", aliases: ["gucci"] },
+        { name: "إيف سان لوران", aliases: ["ysl"] },
+        { name: "هيرميس", aliases: ["hermes"] },
+        { name: "ماك", aliases: ["mac"] },
+        { name: "هدى بيوتي", aliases: ["huda beauty"] },
+        { name: "نارس", aliases: ["nars"] }
+      ]},
+      { id: "tech", group: "lifestyle", name: "شركات التقنية", icon: "fa-laptop", color: "#475569", bg: "#f1f5f9", desc: "جوالات وأجهزة", q: "أشهر 10 شركات تقنية وهواتف في العالم", answers: [
+        { name: "أبل", aliases: ["apple", "ايفون"] },
+        { name: "سامسونج", aliases: ["samsung"] },
+        { name: "جوجل", aliases: ["google"] },
+        { name: "مايكروسوفت", aliases: ["microsoft"] },
+        { name: "سوني", aliases: ["sony", "بلايستيشن"] },
+        { name: "إنفيديا", aliases: ["nvidia"] },
+        { name: "إنتل", aliases: ["intel"] },
+        { name: "هواوي", aliases: ["huawei"] },
+        { name: "شاومي", aliases: ["xiaomi"] },
+        { name: "أمازون", aliases: ["amazon"] }
+      ]},
+      { id: "perfumes", group: "lifestyle", name: "عالم العطور", icon: "fa-spray-can-sparkles", color: "#9333ea", bg: "#f3e8ff", desc: "أشهر العطور", q: "أشهر 10 ماركات عطور عالمية وخليجية", answers: [
+        { name: "سوفاج (ديور)", aliases: ["سوفاج", "sauvage"] },
+        { name: "بلو دو شانيل", aliases: ["بلو شانيل", "bleu de chanel"] },
+        { name: "كريد أفينتوس", aliases: ["كريد", "creed"] },
+        { name: "توم فورد", aliases: ["tom ford"] },
+        { name: "أرماني", aliases: ["armani"] },
+        { name: "العربية للعود", aliases: ["العربية للعود"] },
+        { name: "عبدالصمد القرشي", aliases: ["القرشي"] },
+        { name: "عساف", aliases: ["assaf"] },
+        { name: "إبراهيم القرشي", aliases: ["ابراهيم القرشي"] },
+        { name: "ماجد للعود", aliases: ["ماجد للعود"] }
+      ]}
+    ];
+
+    // ======= STATE =======
+    let soundOn = true;
+    let selectedCategory = null;
+    let currentMode = 'local'; // 'local' | 'online' (Individual FFA)
+    let team1 = { name: "الصقور", score: 0 };
+    let team2 = { name: "الذئاب", score: 0 };
+    let currentTurn = 1;
+    let maxStrikes = 5;
+    let strikes = 0;
+    let revealed = [];
+    let answeredBy = []; // tracks which player solved each slot in online mode
+
+    // Online PeerJS State
+    let peer = null;
+    let conn = null;
+    let conns = [];
+    let isHost = false;
+    let roomCode = '';
+    let myName = '';
+    let players = [];
+    let playerScores = {}; // { playerName: score }
+    let lastFeedback = { msg: '', type: '' };
+
+    // ======= SOUND =======
+    function playTone(freq, type = 'sine', dur = 0.15) {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+      } catch(e) {}
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundToggleBtn').innerHTML = soundOn
+        ? '<i class="fa-solid fa-volume-high"></i>'
+        : '<i class="fa-solid fa-volume-xmark"></i>';
+    }
+
+    // ======= RENDER STACKED SECTIONS =======
+    function renderAllSections() {
+      const container = document.getElementById('categoriesSectionsContainer');
+      const select = document.getElementById('lobbyCategorySelect');
+      container.innerHTML = '';
+      select.innerHTML = '';
+
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat.id;
+        opt.textContent = cat.name;
+        select.appendChild(opt);
+      });
+
+      sectionGroups.forEach(grp => {
+        const items = categories.filter(c => c.group === grp.key);
+        const sec = document.createElement('section');
+        sec.className = 'category-section';
+
+        const cardsHtml = items.map(cat => `
+          <div class="cat-card" onclick="openLocalSetup('${cat.id}')">
+            <div class="cat-icon-box" style="background:${cat.bg}; color:${cat.color};">
+              <i class="fa-solid ${cat.icon}"></i>
+            </div>
+            <h4>${cat.name}</h4>
+            <p>${cat.desc}</p>
+            <span class="cat-tag">10 إجابات</span>
+          </div>
+        `).join('');
+
+        sec.innerHTML = `
+          <div class="section-header">
+            <div class="section-header-title">
+              <div class="section-icon" style="background:${grp.color};">
+                <i class="fa-solid ${grp.icon}"></i>
+              </div>
+              <h3>${grp.title}</h3>
+            </div>
+            <span class="count-pill">${items.length} ألعاب</span>
+          </div>
+          <div class="grid">${cardsHtml}</div>
+        `;
+        container.appendChild(sec);
+      });
+    }
+
+    // ======= VIEWS & MODALS =======
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goHome() { showView('homeView'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // ======= LOCAL GAME =======
+    function openLocalSetup(catId) {
+      currentMode = 'local';
+      selectedCategory = categories.find(c => c.id === catId);
+      openModal('setupLocalModal');
+    }
+    function startRandomCategory() {
+      const cat = categories[Math.floor(Math.random() * categories.length)];
+      openLocalSetup(cat.id);
+    }
+    function confirmStartLocal() {
+      team1.name = document.getElementById('inputTeam1').value.trim() || "الفريق الأول";
+      team2.name = document.getElementById('inputTeam2').value.trim() || "الفريق الثاني";
+      team1.score = 0; team2.score = 0;
+      maxStrikes = parseInt(document.getElementById('inputMaxStrikes').value, 10) || 5;
+      closeModal('setupLocalModal');
+      initRound(selectedCategory);
+      showView('gameView');
+    }
+
+    function initRound(cat) {
+      selectedCategory = cat;
+      strikes = 0;
+      revealed = Array(10).fill(false);
+      answeredBy = Array(10).fill('');
+      currentTurn = 1;
+      document.getElementById('catBadge').textContent = cat.name;
+      document.getElementById('questionTitle').textContent = cat.q;
+      document.getElementById('modeBadge').textContent = currentMode === 'online'
+        ? `غرفة فردية #${roomCode}`
+        : 'لعب جماعي محلي';
+      hideFeedback();
+      renderGameBoard();
+    }
+
+    function renderGameBoard() {
+      const teamBoard = document.getElementById('scoreboard');
+      const onlineBoard = document.getElementById('onlineLeaderboard');
+      const strikesWrapper = document.getElementById('strikesWrapper');
+      const nextRoundBtn = document.getElementById('nextRoundBtn');
+
+      if (currentMode === 'online') {
+        teamBoard.style.display = 'none';
+        strikesWrapper.style.display = 'none';
+        onlineBoard.style.display = 'flex';
+        nextRoundBtn.style.display = isHost ? 'inline-flex' : 'none';
+
+        // Sort players by score descending
+        const sorted = [...players].sort((a, b) => (playerScores[b] || 0) - (playerScores[a] || 0));
+        const maxScore = sorted.length ? (playerScores[sorted[0]] || 0) : 0;
+        onlineBoard.innerHTML = sorted.map(name => {
+          const sc = playerScores[name] || 0;
+          const isLeader = sc > 0 && sc === maxScore;
+          return `
+            <div class="lb-player ${isLeader ? 'leader' : ''}">
+              <i class="fa-solid ${isLeader ? 'fa-crown' : 'fa-user'}" style="color:${isLeader ? '#d97706' : '#64748b'}"></i>
+              <span>${name}</span>
+              <span class="lb-score">${sc}</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        teamBoard.style.display = 'grid';
+        strikesWrapper.style.display = 'flex';
+        onlineBoard.style.display = 'none';
+        nextRoundBtn.style.display = 'inline-flex';
+
+        document.getElementById('team1Name').textContent = team1.name;
+        document.getElementById('team2Name').textContent = team2.name;
+        document.getElementById('team1Score').textContent = team1.score;
+        document.getElementById('team2Score').textContent = team2.score;
+        document.getElementById('team1Box').classList.toggle('active-turn', currentTurn === 1);
+        document.getElementById('team2Box').classList.toggle('active-turn', currentTurn === 2);
+
+        const sContainer = document.getElementById('strikesContainer');
+        sContainer.innerHTML = '';
+        for (let i = 0; i < maxStrikes; i++) {
+          const d = document.createElement('div');
+          d.className = 'strike-dot' + (i < strikes ? ' used' : '');
+          d.textContent = i < strikes ? '✕' : '';
+          sContainer.appendChild(d);
+        }
+      }
+
+      const found = revealed.filter(Boolean).length;
+      document.getElementById('foundCount').textContent = found;
+
+      const grid = document.getElementById('answersGrid');
+      grid.innerHTML = '';
+      selectedCategory.answers.forEach((ans, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'answer-slot' + (revealed[idx] ? ' revealed' : '');
+        const tagHtml = (revealed[idx] && answeredBy[idx])
+          ? `<span class="answered-by-tag"><i class="fa-solid fa-check"></i> ${answeredBy[idx]}</span>`
+          : '';
+        slot.innerHTML = `
+          <div class="answer-left">
+            <div class="answer-num">${idx + 1}</div>
+            <div class="answer-text">${revealed[idx] ? ans.name : '<span class="hidden-marks">؟؟؟؟؟؟؟؟</span>'}</div>
+          </div>
+          ${tagHtml}
+        `;
+        grid.appendChild(slot);
+      });
+    }
+
+    function normalize(str) {
+      return str.toLowerCase().trim()
+        .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+        .replace(/[ً-ْ]/g, '').replace(/\s+/g, ' ');
+    }
+
+    function showFeedback(msg, type) {
+      const bar = document.getElementById('feedbackBar');
+      bar.textContent = msg;
+      bar.className = 'feedback-bar ' + type;
+      lastFeedback = { msg, type };
+    }
+    function hideFeedback() {
+      document.getElementById('feedbackBar').className = 'feedback-bar';
+      lastFeedback = { msg: '', type: '' };
+    }
+
+    function submitGuess(e) {
+      e.preventDefault();
+      const input = document.getElementById('guessInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+      input.value = '';
+
+      if (currentMode === 'online' && !isHost) {
+        if (conn && conn.open) conn.send({ type: 'guess', guess: raw, player: myName });
+        return;
+      }
+      processGuess(raw, currentMode === 'online' ? myName : null);
+    }
+
+    function processGuess(raw, playerName) {
+      const g = normalize(raw);
+      let foundIdx = -1;
+      let alreadyTakenIdx = -1;
+
+      selectedCategory.answers.forEach((ans, idx) => {
+        const candidates = [ans.name, ...(ans.aliases || [])].map(normalize);
+        const matches = candidates.some(c => c === g || (g.length >= 3 && (c.includes(g) || g.includes(c))));
+        if (matches) {
+          if (revealed[idx]) {
+            if (alreadyTakenIdx === -1) alreadyTakenIdx = idx;
+          } else if (foundIdx === -1) {
+            foundIdx = idx;
+          }
+        }
+      });
+
+      if (foundIdx !== -1) {
+        revealed[foundIdx] = true;
+        if (currentMode === 'online') {
+          const pName = playerName || myName;
+          answeredBy[foundIdx] = pName;
+          playerScores[pName] = (playerScores[pName] || 0) + 1;
+          playTone(660, 'sine', 0.16);
+          showFeedback(`أجاب ${pName} إجابة صحيحة: ${selectedCategory.answers[foundIdx].name} (+1)`, 'ok');
+        } else {
+          if (currentTurn === 1) team1.score += 1; else team2.score += 1;
+          playTone(660, 'sine', 0.16);
+          showFeedback(`إجابة صحيحة! ${selectedCategory.answers[foundIdx].name}`, 'ok');
+        }
+
+        if (revealed.every(Boolean)) {
+          confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+        }
+      } else if (alreadyTakenIdx !== -1) {
+        playTone(300, 'triangle', 0.15);
+        const who = answeredBy[alreadyTakenIdx] ? ` (اختارها ${answeredBy[alreadyTakenIdx]})` : '';
+        showFeedback(`هذا الجواب تم اختياره من قبل${who}! اختر إجابة أخرى.`, 'hint');
+      } else {
+        if (currentMode === 'online') {
+          playTone(180, 'sawtooth', 0.22);
+          showFeedback(`${playerName || myName} خمّن خطأ: (${raw})`, 'err');
+        } else {
+          strikes += 1;
+          currentTurn = currentTurn === 1 ? 2 : 1;
+          playTone(180, 'sawtooth', 0.25);
+          showFeedback(`خطأ! (${raw}) — الدور انتقل للفريق الآخر`, 'err');
+          if (strikes >= maxStrikes) {
+            showFeedback(`انتهت الأخطاء المسموحة! اضغط "جولة جديدة" للمتابعة.`, 'err');
+          }
+        }
+      }
+
+      renderGameBoard();
+      if (currentMode === 'online' && isHost) broadcastState();
+    }
+
+    function giveHint() {
+      const hiddenIdxs = revealed.map((v, i) => v ? -1 : i).filter(i => i !== -1);
+      if (!hiddenIdxs.length) return;
+      const idx = hiddenIdxs[Math.floor(Math.random() * hiddenIdxs.length)];
+      const ans = selectedCategory.answers[idx].name;
+      playTone(520, 'triangle', 0.15);
+      showFeedback(`تلميح رقم ${idx + 1}: تبدأ بحرف "${ans.charAt(0)}"`, 'hint');
+    }
+
+    function nextRoundSameOrRandom() {
+      const next = categories[Math.floor(Math.random() * categories.length)];
+      initRound(next);
+      if (currentMode === 'online' && isHost) broadcastState('start');
+    }
+
+    function backFromGame() {
+      if (currentMode === 'online') showView('lobbyView');
+      else showView('homeView');
+    }
+
+    // ======= ONLINE (PeerJS) =======
+    function createOnlineRoom() {
+      myName = document.getElementById('hostNameInput').value.trim() || "المضيف";
+      roomCode = String(Math.floor(1000 + Math.random() * 9000));
+      isHost = true;
+      currentMode = 'online';
+      players = [myName];
+      playerScores = { [myName]: 0 };
+      closeModal('createRoomModal');
+      showView('lobbyView');
+      document.getElementById('lobbyCodeDisplay').textContent = roomCode;
+      document.getElementById('lobbyStatus').textContent = "جاري إنشاء الغرفة...";
+      document.getElementById('hostControls').style.display = 'block';
+      renderPlayers();
+
+      if (peer) peer.destroy();
+      peer = new Peer('top10pro-' + roomCode);
+      peer.on('open', () => {
+        document.getElementById('lobbyStatus').textContent = "الغرفة جاهزة! بانتظار اللاعبين.";
+      });
+      peer.on('connection', c => {
+        conns.push(c);
+        c.on('data', data => {
+          if (data.type === 'join') {
+            if (!players.includes(data.name)) {
+              players.push(data.name);
+              playerScores[data.name] = 0;
+            }
+            renderPlayers();
+            broadcastLobby();
+          } else if (data.type === 'guess') {
+            processGuess(data.guess, data.player);
+          }
+        });
+      });
+      peer.on('error', err => {
+        document.getElementById('lobbyStatus').textContent = "حدث خطأ في الاتصال: " + err.type;
+      });
+    }
+
+    function joinOnlineRoom() {
+      myName = document.getElementById('guestNameInput').value.trim() || "لاعب";
+      roomCode = document.getElementById('joinCodeInput').value.trim();
+      if (roomCode.length !== 4) return alert("اكتب كود الغرفة المكون من 4 أرقام");
+      isHost = false;
+      currentMode = 'online';
+      closeModal('joinRoomModal');
+      showView('lobbyView');
+      document.getElementById('lobbyCodeDisplay').textContent = roomCode;
+      document.getElementById('lobbyStatus').textContent = "جاري الاتصال بالمضيف...";
+      document.getElementById('hostControls').style.display = 'none';
+
+      if (peer) peer.destroy();
+      peer = new Peer();
+      peer.on('open', () => {
+        conn = peer.connect('top10pro-' + roomCode);
+        conn.on('open', () => {
+          document.getElementById('lobbyStatus').textContent = "تم الدخول بنجاح! بانتظار بدء الجولة.";
+          conn.send({ type: 'join', name: myName });
+        });
+        conn.on('data', data => {
+          if (data.type === 'lobby') {
+            players = data.players;
+            playerScores = data.playerScores || {};
+            renderPlayers();
+          } else if (data.type === 'start' || data.type === 'state') {
+            selectedCategory = categories.find(c => c.id === data.catId);
+            players = data.players || players;
+            playerScores = data.playerScores || playerScores;
+            revealed = data.revealed;
+            answeredBy = data.answeredBy || Array(10).fill('');
+            document.getElementById('catBadge').textContent = selectedCategory.name;
+            document.getElementById('questionTitle').textContent = selectedCategory.q;
+            document.getElementById('modeBadge').textContent = `غرفة فردية #${roomCode}`;
+            if (data.feedback && data.feedback.msg) {
+              showFeedback(data.feedback.msg, data.feedback.type);
+            }
+            renderGameBoard();
+            if (data.type === 'start') {
+              hideFeedback();
+              showView('gameView');
+            }
+          }
+        });
+      });
+      peer.on('error', err => {
+        document.getElementById('lobbyStatus').textContent = "تعذر الاتصال بالغرفة. تأكد من الكود.";
+      });
+    }
+
+    function renderPlayers() {
+      const box = document.getElementById('playersList');
+      box.innerHTML = players.map(p => `<div class="player-pill"><i class="fa-solid fa-user"></i> ${p}</div>`).join('');
+    }
+    function broadcastLobby() {
+      conns.forEach(c => { if (c.open) c.send({ type: 'lobby', players, playerScores }); });
+    }
+    function broadcastState(type = 'state') {
+      const payload = {
+        type,
+        catId: selectedCategory.id,
+        players,
+        playerScores,
+        revealed,
+        answeredBy,
+        feedback: lastFeedback
+      };
+      conns.forEach(c => { if (c.open) c.send(payload); });
+    }
+    function startOnlineGame() {
+      const catId = document.getElementById('lobbyCategorySelect').value;
+      const cat = categories.find(c => c.id === catId);
+      players.forEach(p => { if (playerScores[p] === undefined) playerScores[p] = 0; });
+      initRound(cat);
+      showView('gameView');
+      broadcastState('start');
+    }
+    function copyRoomCode() {
+      navigator.clipboard?.writeText(roomCode);
+      alert("تم نسخ الكود: " + roomCode);
+    }
+    function leaveRoom() {
+      if (peer) { peer.destroy(); peer = null; }
+      conns = []; conn = null; currentMode = 'local';
+      showView('homeView');
+    }
+
+    // Init
+    renderAllSections();
+  </script>
+</body>
+</html>
