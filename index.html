@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صح وغلط — تحديات الجلسة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --sj-orange: #f97316;
+      --sj-orange-dark: #ea580c;
+      --sj-blue: #1ea7fd;
+      --sj-blue-dark: #0284c7;
+      --sj-ink: #1e293b;
+      --sj-muted: #64748b;
+      --sj-card-bg: #f3f4f6;
+      --sj-border: #e2e8f0;
+      --sj-t1: #2563eb;
+      --sj-t2: #e11d48;
+      --sj-both: #7c3aed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: #f4f6f9;
+      color: var(--sj-ink);
+      overflow-x: hidden;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid #f1f5f9;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f47a38, #f59e0b);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #1e293b;
+      box-shadow: 0 4px 0 #1e293b;
+    }
+
+    .brand h1 { font-size: 19px; font-weight: 900; color: var(--sj-ink); line-height: 1.1; }
+    .brand span { font-size: 11px; color: var(--sj-muted); font-weight: 700; display: block; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: 2px solid transparent;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #ff8f4d, #f47a38);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--sj-orange-dark);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0369a1;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      color: #1e293b;
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .btn-light-outline {
+      background: #ffffff;
+      color: var(--sj-ink);
+      border-color: #cbd5e1;
+      box-shadow: 0 3px 0 #e2e8f0;
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #047857;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+      box-shadow: 0 3px 0 #fca5a5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 16px 70px;
+    }
+
+    /* الهيدر العلوي */
+    .hero {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+      border: 2px solid #fed7aa;
+      border-radius: 28px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(244, 122, 56, 0.08);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffedd5;
+      border: 1.5px solid #fdba74;
+      color: #c2410c;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: clamp(24px, 3.8vw, 36px);
+      font-weight: 900;
+      color: var(--sj-ink);
+      margin-bottom: 8px;
+    }
+
+    .hero h2 span { color: var(--sj-orange); }
+
+    .hero p {
+      color: var(--sj-muted);
+      max-width: 720px;
+      margin: 0 auto 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .hero-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      background: #ffffff;
+      border: 2px solid var(--sj-orange);
+      border-radius: 999px;
+      padding: 9px 18px;
+      color: var(--sj-ink);
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-box::placeholder { color: #94a3b8; }
+
+    /* شريط التنقل بين الأقسام */
+    .jump-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .jump-pill {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .jump-pill:hover {
+      background: #fff7ed;
+      border-color: var(--sj-orange);
+      color: var(--sj-orange-dark);
+    }
+
+    /* شريط اختيار الفريقين */
+    .picker-bar {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 16px 18px;
+      margin-bottom: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .team-slots-wrap { display: flex; gap: 12px; flex-wrap: wrap; flex: 1; }
+
+    .team-slot-box {
+      flex: 1;
+      min-width: 240px;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .team-slot-box.active-team-1 {
+      border-color: var(--sj-t1);
+      background: #eff6ff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    .team-slot-box.active-team-2 {
+      border-color: var(--sj-t2);
+      background: #fff1f2;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.14);
+    }
+
+    .team-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .team-name-input {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--sj-ink);
+      background: #ffffff;
+      width: 150px;
+    }
+
+    .picked-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .picked-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .picked-chip.filled-1 { background: #dbeafe; color: #1d4ed8; }
+    .picked-chip.filled-2 { background: #ffe4e6; color: #be123c; }
+
+    /* ============================================
+       تصميم الأقسام والبطاقات بستايل "سين جيم"
+       ============================================ */
+    .sj-section-wrapper {
+      position: relative;
+      background: var(--sj-card-bg);
+      border: 2px solid #e5e7eb;
+      border-radius: 26px;
+      padding: 36px 20px 24px;
+      margin-bottom: 42px;
+      box-shadow: 0 6px 0 #e5e7eb;
+    }
+
+    .sj-section-pill {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ff8f4d, #f47a38);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 6px 28px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(244, 122, 56, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sj-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 16px;
+    }
+
+    .sj-cat-card {
+      position: relative;
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 4px 0 #cbd5e1;
+      user-select: none;
+    }
+
+    .sj-cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 0 #94a3b8;
+    }
+
+    .sj-cat-card.selected-t1 {
+      border-color: var(--sj-t1);
+      box-shadow: 0 5px 0 var(--sj-t1);
+    }
+
+    .sj-cat-card.selected-t2 {
+      border-color: var(--sj-t2);
+      box-shadow: 0 5px 0 var(--sj-t2);
+    }
+
+    .sj-cat-card.selected-both {
+      border-color: var(--sj-both);
+      box-shadow: 0 5px 0 var(--sj-both);
+    }
+
+    /* زر i الأزرق الدائري في أعلى يسار البطاقة */
+    .sj-info-btn {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--sj-blue);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .sj-info-btn:hover {
+      transform: scale(1.14);
+      background: var(--sj-blue-dark);
+    }
+
+    .sj-pick-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+    /* مساحة الصورة الحقيقية داخل البطاقة */
+    .sj-art-box {
+      width: 100%;
+      height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px 6px;
+      position: relative;
+      overflow: hidden;
+      background: #e0f2fe;
+    }
+
+    .sj-art-box svg {
+      width: 100px;
+      height: 100px;
+      filter: drop-shadow(0 3px 0 rgba(17, 24, 39, 0.12));
+      transition: transform 0.22s ease;
+    }
+
+    .sj-cat-card:hover .sj-art-box svg {
+      transform: scale(1.09) rotate(-2deg);
+    }
+
+    /* الشريط البرتقالي العريض أسفل البطاقة */
+    .sj-title-bar {
+      background: var(--sj-orange);
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top: 2px solid rgba(30, 41, 59, 0.14);
+    }
+
+    .sj-cat-card.selected-t1 .sj-title-bar { background: var(--sj-t1); }
+    .sj-cat-card.selected-t2 .sj-title-bar { background: var(--sj-t2); }
+    .sj-cat-card.selected-both .sj-title-bar { background: var(--sj-both); }
+
+    /* شاشة اللعب */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp 0.22s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .board-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 8px 0 #e2e8f0;
+    }
+
+    .scores-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .score-panel {
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .score-panel.active-turn {
+      border-color: var(--sj-orange);
+      background: #fff7ed;
+      box-shadow: 0 5px 0 rgba(244, 122, 56, 0.25);
+    }
+
+    .score-val { font-size: 30px; font-weight: 900; color: var(--sj-orange-dark); }
+
+    .lifelines-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .life-btn {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--sj-ink);
+      cursor: pointer;
+    }
+
+    .life-btn.used {
+      opacity: 0.4;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .sj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .sj-col {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sj-col-title {
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #f1f5f9;
+      color: var(--sj-ink);
+    }
+
+    .q-tile {
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 9px 8px;
+      font-weight: 900;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.14s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .q-tile:hover:not(:disabled) { transform: scale(1.03); }
+    .q-tile.easy { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .q-tile.medium { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .q-tile.hard { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .q-tile:disabled,
+    .q-tile.used {
+      background: #e2e8f0 !important;
+      color: #64748b !important;
+      border-color: #cbd5e1 !important;
+      opacity: 0.35 !important;
+      filter: grayscale(1) !important;
+      pointer-events: none !important;
+      cursor: not-allowed !important;
+      text-decoration: line-through;
+    }
+
+    .q-tile:hover:not(:disabled) { transform: scale(1.03); }
+    .q-tile.easy { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .q-tile.medium { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .q-tile.hard { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .q-tile:disabled { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; cursor: not-allowed; }
+
+    .q-stage {
+      background: #ffffff;
+      border: 2px solid var(--sj-orange);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 16px;
+      box-shadow: 0 6px 0 #fed7aa;
+    }
+
+    .timer-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 16px;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #f47a38);
+      transition: width 0.5s linear;
+    }
+
+    .answer-box {
+      display: none;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 14px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .answer-box.show { display: block; }
+
+    /* قسم التعريف والحقوق والدعم */
+    .info-footer-section {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 26px;
+      padding: 24px 20px;
+      margin-top: 28px;
+    }
+
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .info-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .info-box h4 { font-size: 15px; font-weight: 900; margin-bottom: 6px; color: var(--sj-ink); }
+    .info-box p { font-size: 13px; color: var(--sj-muted); line-height: 1.7; font-weight: 600; }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      color: var(--sj-ink);
+      border: 3px solid #1e293b;
+      border-radius: 24px;
+      padding: 22px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 10px 0 #1e293b;
+    }
+
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 12px; font-weight: 800; color: var(--sj-muted); margin-bottom: 4px; }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sj-ink);
+    }
+
+    @media (max-width: 640px) {
+      .scores-row { grid-template-columns: 1fr; }
+      .sj-cards-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .sj-section-pill { font-size: 14px; padding: 5px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-badge">10</div>
+      <div>
+        <h1>صح وغلط</h1>
+        <span>تحديات الجلسة • ستايل سين جيم</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="#infoSection" class="btn btn-light-outline"><i class="fa-solid fa-circle-info"></i> التعريف والحقوق</a>
+      <button class="btn btn-light-outline" type="button" onclick="openSupportModal()"><i class="fa-solid fa-headset"></i> الدعم الفني</button>
+      <button class="btn btn-light-outline" type="button" id="soundBtn" onclick="toggleSound()"><i class="fa-solid fa-volume-high"></i></button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- الصفحة الرئيسية -->
+    <div id="homeView" class="view active">
+      <section class="hero">
+        <div class="hero-tag"><i class="fa-solid fa-palette"></i> 8 أقسام منفصلة • 60 فئة برسومات كرتونية • مع قسم البنات</div>
+        <h2>تحدي <span>صح وغلط</span> للجلسات والجمعات</h2>
+        <p>اختر 3 فئات لكل فريق (ومسموح اختيار نفس الفئة للفريقين)، واضغط على زر <strong>(i)</strong> الأزرق لمعرفة وصف كل فئة قبل اختيارها، مع مؤقت 60 ثانية ووسائل مساعدة كاملة.</p>
+        <div class="hero-controls">
+          <input type="text" id="catSearchInput" class="search-box" placeholder="ابحث باسم الفئة..." oninput="renderSections()" />
+          <button class="btn btn-orange" type="button" onclick="quickRandomMatch()"><i class="fa-solid fa-shuffle"></i> اختر فئات عشوائية</button>
+          <button class="btn btn-sky" type="button" id="startMatchBtn" onclick="startSelectedMatch()" disabled>
+            <i class="fa-solid fa-play"></i> ابدأ المباراة (<span id="pickedTotalLabel">0</span>/6)
+          </button>
+        </div>
+      </section>
+
+      <div class="jump-bar" id="jumpBar"></div>
+
+      <section class="picker-bar">
+        <div class="team-slots-wrap">
+          <div class="team-slot-box active-team-1" id="teamBox1" onclick="setActivePickerTeam(1)">
+            <div class="team-slot-top">
+              <input type="text" id="teamName1Input" class="team-name-input" value="الفريق الأول" onchange="syncTeamNames()" />
+              <span style="font-size:12px;font-weight:900;color:#2563eb;"><span id="t1Count">0</span>/3 فئات</span>
+            </div>
+            <div class="picked-chips" id="t1Chips"></div>
+          </div>
+
+          <div class="team-slot-box" id="teamBox2" onclick="setActivePickerTeam(2)">
+            <div class="team-slot-top">
+              <input type="text" id="teamName2Input" class="team-name-input" value="الفريق الثاني" onchange="syncTeamNames()" />
+              <span style="font-size:12px;font-weight:900;color:#e11d48;"><span id="t2Count">0</span>/3 فئات</span>
+            </div>
+            <div class="picked-chips" id="t2Chips"></div>
+          </div>
+        </div>
+        <button class="btn btn-light-outline" type="button" onclick="clearPicks()">
+          <i class="fa-solid fa-rotate-left"></i> مسح الاختيارات
+        </button>
+      </section>
+
+      <!-- حاويات الأقسام الـ 8 -->
+      <div id="sectionsContainer"></div>
+    </div>
+
+    <!-- شاشة اللعب -->
+    <div id="gameView" class="view">
+      <div class="board-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <button class="btn btn-light-outline" type="button" onclick="goHome()"><i class="fa-solid fa-arrow-right"></i> العودة للفئات</button>
+          <span id="roundStatusBadge" style="font-size:13px;font-weight:900;color:#c2410c;background:#ffedd5;border:1.5px solid #fdba74;padding:6px 14px;border-radius:999px;">لوحة التحدي</span>
+        </div>
+
+        <div class="scores-row">
+          <div class="score-panel active-turn" id="scoreCard1">
+            <div style="font-weight:900;font-size:16px;" id="boardTeam1Name">الفريق الأول</div>
+            <div class="score-val" id="boardTeam1Score">0</div>
+            <div class="lifelines-row" id="lifelines1"></div>
+          </div>
+          <div class="score-panel" id="scoreCard2">
+            <div style="font-weight:900;font-size:16px;" id="boardTeam2Name">الفريق الثاني</div>
+            <div class="score-val" id="boardTeam2Score">0</div>
+            <div class="lifelines-row" id="lifelines2"></div>
+          </div>
+        </div>
+
+        <div class="sj-grid" id="sjBoardGrid"></div>
+
+        <div class="q-stage" id="questionStage" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span id="qMetaLabel" style="font-size:13px;font-weight:900;color:#f47a38;">---</span>
+            <span id="qTimerText" style="font-size:18px;font-weight:900;color:#1e293b;">01:00</span>
+          </div>
+          <div class="timer-track"><div class="timer-fill" id="timerFillBar"></div></div>
+          <h3 id="activeQuestionText" style="font-size:21px;font-weight:900;color:#1e293b;margin-bottom:12px;">---</h3>
+          <div id="hintTextBox" style="font-size:13px;font-weight:800;color:#b45309;margin-bottom:10px;"></div>
+
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-sky" type="button" onclick="revealCurrentAnswer()"><i class="fa-solid fa-eye"></i> إظهار الجواب</button>
+            <button class="btn btn-success" type="button" id="award1Btn" onclick="awardQuestion(1)">نقاط للفريق 1</button>
+            <button class="btn btn-success" type="button" id="award2Btn" onclick="awardQuestion(2)">نقاط للفريق 2</button>
+            <button class="btn btn-danger" type="button" onclick="skipQuestionNoPoints()">ولا أحد</button>
+          </div>
+
+          <div class="answer-box" id="activeAnswerBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- التعريف والحقوق والدعم -->
+    <section class="info-footer-section" id="infoSection">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h3 style="font-size:19px;font-weight:900;"><i class="fa-solid fa-shield-halved" style="color:#f47a38;"></i> التعريف باللعبة والحقوق والدعم الفني</h3>
+        <button class="btn btn-orange" type="button" onclick="openSupportModal()"><i class="fa-solid fa-headset"></i> تواصل مع الدعم الفني</button>
+      </div>
+      <div class="info-cards-grid">
+        <div class="info-box">
+          <h4><i class="fa-solid fa-circle-info" style="color:#1ea7fd;"></i> التعريف باللعبة</h4>
+          <p>منصة «صح وغلط» لعبة تفاعلية للجلسات والعائلة تجمع بين 8 أقسام و60 فئة برسومات كرتونية ممتعة، مع نظام اختيار 3 فئات لكل فريق وإمكانية تكرار نفس القسم بين الفريقين.</p>
+        </div>
+        <div class="info-box">
+          <h4><i class="fa-solid fa-copyright" style="color:#f47a38;"></i> الحقوق والملكية</h4>
+          <p>جميع حقوق تصميم الواجهة وتجربة اللعب محفوظة لمنصة «صح وغلط»، وتُستخدم الأسماء والبطولات والماركات لأغراض الترفيه والأسئلة الثقافية فقط.</p>
+        </div>
+        <div class="info-box">
+          <h4><i class="fa-solid fa-headset" style="color:#10b981;"></i> الدعم الفني</h4>
+          <p>لإرسال اقتراح قسم أو سؤال جديد أو الإبلاغ عن أي ملاحظة تقنية أثناء اللعب، اضغط على زر الدعم الفني لإرسال رسالتك مباشرة.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة وصف الفئة عند الضغط على (i) -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card" style="text-align:center;">
+      <div id="infoModalArt" style="margin:0 auto 10px;width:110px;height:110px;border-radius:20px;display:flex;align-items:center;justify-content:center;border:2px solid #cbd5e1;"></div>
+      <h3 id="infoModalTitle" style="font-size:20px;font-weight:900;margin-bottom:6px;">اسم الفئة</h3>
+      <p id="infoModalDesc" style="font-size:14px;color:#475569;font-weight:700;line-height:1.7;margin-bottom:16px;"></p>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button type="button" class="btn btn-orange" id="infoModalPickBtn">اختر هذه الفئة</button>
+        <button type="button" class="btn btn-light-outline" onclick="closeInfoModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الدعم الفني -->
+  <div class="modal-backdrop" id="supportModal">
+    <div class="modal-card">
+      <h3 style="font-size:18px;font-weight:900;margin-bottom:12px;"><i class="fa-solid fa-headset" style="color:#f47a38;"></i> الدعم الفني — إرسال بلاغ أو اقتراح</h3>
+      <form onsubmit="submitSupportForm(event)">
+        <div class="form-field">
+          <label>الاسم</label>
+          <input type="text" id="supName" class="form-input" required placeholder="اكتب اسمك..." />
+        </div>
+        <div class="form-field">
+          <label>نوع الرسالة</label>
+          <select id="supType" class="form-input">
+            <option value="اقتراح قسم أو سؤال">اقتراح قسم أو سؤال</option>
+            <option value="إبلاغ عن مشكلة تقنية">إبلاغ عن مشكلة تقنية</option>
+            <option value="ملاحظة عامة">ملاحظة عامة</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>التفاصيل</label>
+          <textarea id="supMsg" class="form-input" rows="3" required placeholder="اكتب رسالتك هنا..."></textarea>
+        </div>
+        <div id="supConfirmMsg" style="font-size:13px;font-weight:800;color:#059669;margin-bottom:10px;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-light-outline" onclick="closeSupportModal()">إغلاق</button>
+          <button type="submit" class="btn btn-orange"><i class="fa-solid fa-paper-plane"></i> إرسال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تنبيه بديلة لـ alert() -->
+  <div class="modal-backdrop" id="noticeModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:36px;color:#f47a38;margin-bottom:8px;"><i class="fa-solid fa-circle-exclamation"></i></div>
+      <h4 id="noticeText" style="font-size:16px;font-weight:900;margin-bottom:16px;">تنبيه</h4>
+      <button type="button" class="btn btn-orange" onclick="closeNotice()">حسناً</button>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      { id: "people", title: "قسم الأشخاص والمشاهير", icon: "fa-user-group" },
+      { id: "football", title: "قسم كرة القدم والرياضة", icon: "fa-futbol" },
+      { id: "culture", title: "قسم الثقافة والمعلومات العامة", icon: "fa-brain" },
+      { id: "geo", title: "قسم الجغرافيا والسفر", icon: "fa-earth-americas" },
+      { id: "islam", title: "قسم الإسلاميات", icon: "fa-moon" },
+      { id: "media", title: "قسم الفن والمسلسلات والأنمي والألعاب", icon: "fa-clapperboard" },
+      { id: "lifestyle", title: "قسم لايف ستايل وماركات وتحديات", icon: "fa-gem" },
+      { id: "girls", title: "قسم البنات", icon: "fa-sparkles" }
+    ];
+
+    const CATS = [
+      { id: "p_celeb", sec: "people", name: "مشاهير عالميون", bg: "#dbeafe", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=70", desc: "نجوم الفن والرياضة والتأثير العالمي" },
+      { id: "p_creators", sec: "people", name: "صناع محتوى ويوتيوبرز", bg: "#ffe4e6", img: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=400&q=70", desc: "مشاهير السوشيال ميديا والبثوث" },
+      { id: "p_arab_actors", sec: "people", name: "ممثلون عرب وخليجيون", bg: "#d1fae5", img: "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=400&q=70", desc: "رموز الدراما والمسرح الخليجي والعربي" },
+      { id: "p_foreign_actors", sec: "people", name: "ممثلون وممثلات أجانب", bg: "#ede9fe", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=400&q=70", desc: "نجوم السينما العالمية" },
+      { id: "p_history", sec: "people", name: "شخصيات تاريخية", bg: "#fef3c7", img: "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=400&q=70", desc: "أعلام وقادة عبر التاريخ" },
+      { id: "p_scientists", sec: "people", name: "علماء ومخترعون", bg: "#e0f2fe", img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=70", desc: "مبتكرون غيروا وجه العلم والتقنية" },
+      { id: "p_leaders", sec: "people", name: "ملوك وقادة ورؤساء", bg: "#e0e7ff", img: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=70", desc: "شخصيات حكم وقيادة مؤثرة" },
+      { id: "p_writers", sec: "people", name: "شعراء وأدباء ومفكرون", bg: "#ccfbf1", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=400&q=70", desc: "أصحاب الأقلام والقصائد والكتب" },
+      { id: "p_athletes", sec: "people", name: "أبطال أولمبيون ورياضيون", bg: "#ffedd5", img: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=400&q=70", desc: "أرقام قياسية ومنصات تتويج" },
+      { id: "p_who_am_i", sec: "people", name: "من هو الشخص؟ (تلميحات)", bg: "#e2e8f0", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=400&q=70", desc: "خمّن الشخصية من 3 تلميحات ذكية" },
+
+      { id: "fb_world", sec: "football", name: "كرة قدم عالمية", bg: "#d1fae5", img: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=400&q=70", desc: "بطولات وأندية ولاعبون كبار" },
+      { id: "fb_wc", sec: "football", name: "كأس العالم", bg: "#fef3c7", img: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=400&q=70", desc: "تاريخ المونديال والمنتخبات" },
+      { id: "fb_ucl", sec: "football", name: "دوري أبطال أوروبا", bg: "#dbeafe", img: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=400&q=70", desc: "ليالي الأبطال والنهائيات" },
+      { id: "fb_epl", sec: "football", name: "الدوري الإنجليزي", bg: "#ede9fe", img: "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=400&q=70", desc: "أندية وهدافو البريميرليغ" },
+      { id: "fb_laliga", sec: "football", name: "الدوري الإسباني", bg: "#fee2e2", img: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=400&q=70", desc: "كلاسيكو وأندية الليغا" },
+      { id: "fb_saudi", sec: "football", name: "الدوري السعودي", bg: "#dcfce7", desc: "دوري روشن والأندية السعودية الكبرى" },
+      { id: "fb_gulf_kw", sec: "football", name: "الكرة الكويتية والخليجية", bg: "#dbeafe", desc: "كأس الخليج والأندية الكويتية والخليجية" },
+      { id: "fb_gk_coach", sec: "football", name: "حراس المرمى والمدربون", bg: "#e0e7ff", desc: "أساطير الحراسة والتدريب" },
+      { id: "sp_other", sec: "football", name: "رياضات أخرى", bg: "#ffedd5", desc: "السلة والتنس والمصارعة والرياضات المتنوعة" },
+
+      { id: "cu_gen", sec: "culture", name: "معلومات عامة", bg: "#fef9c3", desc: "ثقافة عامة وعلوم وتاريخ" },
+      { id: "cu_riddles", sec: "culture", name: "ألغاز وأحاجي", bg: "#dbeafe", desc: "ألغاز ذكاء وتفكير سريع" },
+      { id: "cu_tech", sec: "culture", name: "تقنية وحاسوب", bg: "#e0f2fe", desc: "برمجة وذكاء اصطناعي وشركات تقنية" },
+      { id: "cu_cars", sec: "culture", name: "عالم السيارات", bg: "#fee2e2", desc: "شركات وموديلات وسرعات" },
+      { id: "cu_lang", sec: "culture", name: "لغة ومعاني", bg: "#d1fae5", desc: "معاني كلمات وجمع وتصحيح لغوي" },
+      { id: "cu_proverbs", sec: "culture", name: "أمثال شعبية وعربية", bg: "#fef3c7", desc: "أكمل المثل واعرف معناه" },
+      { id: "cu_desert_sea", sec: "culture", name: "البر والبحر والتراث", bg: "#ffedd5", desc: "الغوص والكشتات والتراث الخليجي" },
+      { id: "cu_animals", sec: "culture", name: "عالم الحيوانات", bg: "#dcfce7", desc: "حقائق سريعة عن الحيوانات" },
+
+      { id: "geo_capitals", sec: "geo", name: "عواصم الدول", bg: "#e0f2fe", desc: "اختبر معرفتك بعواصم العالم" },
+      { id: "geo_flags", sec: "geo", name: "أعلام الدول", bg: "#dcfce7", desc: "ألوان ورموز أعلام العالم" },
+      { id: "geo_world", sec: "geo", name: "جغرافيا العالم", bg: "#dbeafe", desc: "قارات ومحيطات وأنهار وجبال" },
+      { id: "geo_travel", sec: "geo", name: "سفر وعملات", bg: "#ede9fe", desc: "مدن سياحية وعملات دولية" },
+      { id: "geo_arab_cities", sec: "geo", name: "مدن عربية وخليجية", bg: "#fef3c7", desc: "معالم ومدن الوطن العربي" },
+      { id: "geo_landmarks", sec: "geo", name: "معالم شهيرة", bg: "#e0f2fe", desc: "أشهر الأبراج والمعالم العالمية" },
+      { id: "geo_aviation", sec: "geo", name: "طيران ومطارات", bg: "#dbeafe", desc: "شركات طيران ورموز مطارات" },
+
+      { id: "is_prophets", sec: "islam", name: "قصص الأنبياء", bg: "#fef3c7", desc: "معجزات وسير الأنبياء عليهم السلام" },
+      { id: "is_companions", sec: "islam", name: "الصحابة رضوان الله عليهم", bg: "#d1fae5", desc: "ألقاب ومواقف الصحابة" },
+      { id: "is_quran_words", sec: "islam", name: "معاني كلمات القرآن", bg: "#ccfbf1", desc: "تفسير ومعاني الكلمات القرآنية" },
+      { id: "is_surahs", sec: "islam", name: "سور وآيات", bg: "#cffafe", desc: "أطول وأقصر السور ومعلومات عنها" },
+      { id: "is_hadith", sec: "islam", name: "أكمل الحديث الشريف", bg: "#e2e8f0", desc: "أحاديث نبوية شريفة صحيحة" },
+      { id: "is_battles", sec: "islam", name: "غزوات ومعارك إسلامية", bg: "#fef3c7", desc: "بدر وأُحد واليرموك والقادسية" },
+      { id: "is_pillars", sec: "islam", name: "أركان وعبادات", bg: "#d1fae5", desc: "أركان الإسلام والإيمان والصلوات" },
+
+      { id: "m_gulf_series", sec: "media", name: "مسلسلات خليجية", bg: "#fef3c7", desc: "درب الزلق وخالتي قماشة وأم البنات" },
+      { id: "m_plays", sec: "media", name: "مسرحيات خليجية وعربية", bg: "#ffe4e6", desc: "باي باي لندن وسيف العرب ومدرسة المشاغبين" },
+      { id: "m_foreign_series", sec: "media", name: "مسلسلات أجنبية وكورية", bg: "#dbeafe", desc: "لا كاسا دي بابيل ولعبة الحبار وغيرها" },
+      { id: "m_movies", sec: "media", name: "أفلام عالمية", bg: "#fee2e2", desc: "تيتانيك وهاري بوتر وديزني" },
+      { id: "m_turkish", sec: "media", name: "تركيا والمسلسلات التركية", bg: "#ffe4e6", desc: "مسلسلات تاريخية وثقافة تركية" },
+      { id: "m_anime", sec: "media", name: "عالم الأنمي", bg: "#fef9c3", desc: "ون بيس وناروتو ودراغون بول" },
+      { id: "m_games", sec: "media", name: "ألعاب الفيديو", bg: "#e0e7ff", desc: "قراند وفورت نايت وماين كرافت" },
+
+      { id: "l_brands", sec: "lifestyle", name: "ماركات عالمية", bg: "#fef3c7", desc: "شعارات وأشهر الماركات العالمية" },
+      { id: "l_perfumes", sec: "lifestyle", name: "عالم العطور والعود", bg: "#ede9fe", desc: "عود وعنبر وعطور شرقية وغربية" },
+      { id: "l_beauty", sec: "lifestyle", name: "عناية وأناقة", bg: "#fce7f3", desc: "عناية بالبشرة وأزياء وموضة" },
+      { id: "l_food", sec: "lifestyle", name: "أكلات وحلويات", bg: "#ffedd5", desc: "أكلات خليجية وعالمية وحلويات" },
+      { id: "l_letters", sec: "lifestyle", name: "تحدي الحروف", bg: "#dbeafe", desc: "أسرع إجابة بنفس الحرف" },
+      { id: "l_reverse", sec: "lifestyle", name: "كلمات معكوسة", bg: "#ffe4e6", desc: "اقرأ الكلمة بالعكس بسرعة" },
+
+      { id: "g_makeup_brands", sec: "girls", name: "ميك أب وماركات", bg: "#fce7f3", desc: "ديور وسيفورا وشارلوت تيلبوري" },
+      { id: "g_fashion_bags", sec: "girls", name: "شنط وأزياء وموضة", bg: "#ede9fe", desc: "هيرميس ولويس فيتون وتنسيق الألوان" },
+      { id: "g_skincare_hair", sec: "girls", name: "عناية بالبشرة والشعر", bg: "#ffe4e6", desc: "سيرومات وزيوت وأجهزة تصفيف" },
+      { id: "g_nails_accessories", sec: "girls", name: "مناكير وإكسسوارات", bg: "#fce7f3", desc: "أظافر وخواتم وأساور ولؤلؤ" },
+      { id: "g_sweets_drinks", sec: "girls", name: "حلا وهبة ماتشا", bg: "#dcfce7", desc: "ماتشا وتشيز كيك وتيراميسو" },
+      { id: "g_girls_trivia", sec: "girls", name: "تحدي البنات", bg: "#ffe4e6", desc: "أسئلة خفيفة وممتعة للبنات" }
+    ];
+
+    /* رسومات SVG كرتونية مخصصة وفريدة لكل فئة من الفئات الـ 60 بحدود سوداء واضحة (#111827) */
+    function getCartoonSVG(cat) {
+      const s = 'stroke="#111827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"';
+      const byId = {
+        /* 1. قسم الأشخاص والمشاهير */
+        p_celeb: `<svg viewBox="0 0 100 100"><polygon points="50,12 60,36 86,38 66,55 72,82 50,68 28,82 34,55 14,38 40,36" fill="#facc15" ${s}/><circle cx="43" cy="48" r="2.8" fill="#111827"/><circle cx="57" cy="48" r="2.8" fill="#111827"/><path d="M43 56 Q50 62 57 56" fill="none" ${s}/></svg>`,
+        p_creators: `<svg viewBox="0 0 100 100"><rect x="16" y="28" width="68" height="44" rx="12" fill="#ef4444" ${s}/><polygon points="43,40 63,50 43,60" fill="#ffffff" ${s}/><circle cx="78" cy="24" r="9" fill="#38bdf8" ${s}/><circle cx="78" cy="24" r="3" fill="#ffffff"/></svg>`,
+        p_arab_actors: `<svg viewBox="0 0 100 100"><path d="M18 28 C18 28 34 20 50 28 L46 66 C40 76 22 72 18 58 Z" fill="#fef08a" ${s}/><path d="M82 32 C82 32 66 24 50 32 L54 70 C60 80 78 76 82 62 Z" fill="#60a5fa" ${s}/><circle cx="30" cy="44" r="2.8" fill="#111827"/><circle cx="40" cy="44" r="2.8" fill="#111827"/><path d="M27 56 Q34 62 41 55" fill="none" ${s}/><circle cx="62" cy="48" r="2.8" fill="#111827"/><circle cx="72" cy="48" r="2.8" fill="#111827"/><path d="M60 62 Q67 56 74 62" fill="none" ${s}/></svg>`,
+        p_foreign_actors: `<svg viewBox="0 0 100 100"><rect x="18" y="34" width="64" height="44" rx="8" fill="#1e293b" ${s}/><rect x="18" y="22" width="64" height="14" rx="4" fill="#f8fafc" ${s}/><path d="M28 22 L38 36 M48 22 L58 36 M68 22 L78 36" stroke="#111827" stroke-width="4"/><polygon points="50,45 55,54 65,55 57,62 59,72 50,67 41,72 43,62 35,55 45,54" fill="#fbbf24" stroke="#111827" stroke-width="2"/></svg>`,
+        p_history: `<svg viewBox="0 0 100 100"><path d="M26 24 H74 V76 H26 Z" fill="#fef3c7" ${s}/><rect x="20" y="18" width="60" height="12" rx="6" fill="#d97706" ${s}/><rect x="20" y="70" width="60" height="12" rx="6" fill="#d97706" ${s}/><path d="M36 40 H64 M36 50 H64 M36 60 H54" ${s}/></svg>`,
+        p_scientists: `<svg viewBox="0 0 100 100"><path d="M38 22 H62 V40 L78 76 Q80 84 72 84 H28 Q20 84 22 76 L38 40 Z" fill="#e0f2fe" ${s}/><path d="M30 62 L24 76 Q23 81 29 81 H71 Q77 81 76 76 L70 62 Z" fill="#22c55e" ${s}/><circle cx="44" cy="70" r="3" fill="#ffffff"/><circle cx="58" cy="74" r="4" fill="#ffffff"/><circle cx="52" cy="14" r="4" fill="#38bdf8" stroke="#111827" stroke-width="2"/></svg>`,
+        p_leaders: `<svg viewBox="0 0 100 100"><path d="M16 74 L22 32 L38 50 L50 24 L62 50 L78 32 L84 74 Z" fill="#fbbf24" ${s}/><rect x="16" y="70" width="68" height="10" rx="4" fill="#f59e0b" ${s}/><circle cx="50" cy="58" r="5" fill="#ef4444" stroke="#111827" stroke-width="2"/></svg>`,
+        p_writers: `<svg viewBox="0 0 100 100"><path d="M78 18 C52 20 30 42 22 74 L30 78 C46 58 64 46 80 28 Z" fill="#14b8a6" ${s}/><path d="M22 74 L16 86 L28 80" fill="#111827"/><path d="M38 64 H78" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></svg>`,
+        p_athletes: `<svg viewBox="0 0 100 100"><path d="M32 14 L46 44 M68 14 L54 44" stroke="#ef4444" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="60" r="24" fill="#fbbf24" ${s}/><circle cx="50" cy="60" r="16" fill="#fde047" stroke="#111827" stroke-width="2.5"/><text x="50" y="67" text-anchor="middle" font-size="20" font-weight="900" fill="#111827">1</text></svg>`,
+        p_who_am_i: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="28" fill="#334155" ${s}/><path d="M24 44 Q50 18 76 44 Z" fill="#1e293b" ${s}/><rect x="20" y="42" width="60" height="7" rx="3.5" fill="#0f172a" ${s}/><text x="50" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#fbbf24">؟</text></svg>`,
+
+        /* 2. قسم كرة القدم والرياضة */
+        fb_world: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#ffffff" ${s}/><polygon points="50,30 64,40 59,56 41,56 36,40" fill="#111827"/><path d="M50 30 V16 M64 40 L78 34 M59 56 L70 72 M41 56 L30 72 M36 40 L22 34" stroke="#111827" stroke-width="3"/></svg>`,
+        fb_wc: `<svg viewBox="0 0 100 100"><path d="M30 22 H70 V42 C70 58 30 58 30 42 Z" fill="#fbbf24" ${s}/><path d="M30 28 H18 C18 46 28 46 30 46 M70 28 H82 C82 46 72 46 70 46" fill="none" ${s}/><rect x="44" y="54" width="12" height="18" fill="#f59e0b" ${s}/><rect x="30" y="72" width="40" height="12" rx="4" fill="#b45309" ${s}/></svg>`,
+        fb_ucl: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#1d4ed8" ${s}/><polygon points="50,22 57,40 76,40 60,52 66,70 50,59 34,70 40,52 24,40 43,40" fill="#ffffff" stroke="#111827" stroke-width="2"/></svg>`,
+        fb_epl: `<svg viewBox="0 0 100 100"><path d="M50 14 L80 28 V52 C80 72 50 86 50 86 C50 86 20 72 20 52 V28 Z" fill="#7c3aed" ${s}/><path d="M34 38 L42 28 L50 38 L58 28 L66 38 V52 H34 Z" fill="#fde047" ${s}/></svg>`,
+        fb_laliga: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#f97316" ${s}/><circle cx="50" cy="50" r="18" fill="#ef4444" stroke="#111827" stroke-width="2.5"/><path d="M50 10 V20 M50 80 V90 M10 50 H20 M80 50 H90" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>`,
+        fb_saudi: `<svg viewBox="0 0 100 100"><path d="M50 16 L78 28 V52 C78 72 50 86 50 86 C50 86 22 72 22 52 V28 Z" fill="#16a34a" ${s}/><circle cx="50" cy="48" r="16" fill="#ffffff" ${s}/><path d="M40 48 H60 M50 38 V58" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/></svg>`,
+        fb_gulf_kw: `<svg viewBox="0 0 100 100"><rect x="16" y="24" width="68" height="16" fill="#16a34a" ${s}/><rect x="16" y="40" width="68" height="16" fill="#ffffff" ${s}/><rect x="16" y="56" width="68" height="16" fill="#dc2626" ${s}/><polygon points="16,24 36,40 36,56 16,72" fill="#111827" ${s}/><circle cx="66" cy="48" r="10" fill="#ffffff" ${s}/></svg>`,
+        fb_gk_coach: `<svg viewBox="0 0 100 100"><rect x="26" y="20" width="48" height="62" rx="6" fill="#f8fafc" ${s}/><rect x="38" y="14" width="24" height="12" rx="3" fill="#334155" ${s}/><circle cx="40" cy="42" r="4" fill="#ef4444"/><circle cx="60" cy="60" r="4" fill="#2563eb"/><path d="M44 46 L56 56" stroke="#111827" stroke-width="3" stroke-dasharray="4 3"/></svg>`,
+        sp_other: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#f97316" ${s}/><path d="M18 50 H82 M50 18 V82" stroke="#111827" stroke-width="2.5"/><path d="M27 27 Q50 50 27 73 M73 27 Q50 50 73 73" fill="none" stroke="#111827" stroke-width="2.5"/></svg>`,
+
+        /* 3. قسم الثقافة والمعلومات العامة */
+        cu_gen: `<svg viewBox="0 0 100 100"><circle cx="50" cy="44" r="24" fill="#fde047" ${s}/><rect x="38" y="68" width="24" height="14" rx="4" fill="#94a3b8" ${s}/><path d="M50 10 V16 M20 44 H14 M86 44 H80 M28 22 L24 18 M72 22 L76 18" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></svg>`,
+        cu_riddles: `<svg viewBox="0 0 100 100"><path d="M26 30 H44 C44 20 56 20 56 30 H74 V48 C84 48 84 60 74 60 V78 H56 C56 68 44 68 44 78 H26 V60 C36 60 36 48 26 48 Z" fill="#60a5fa" ${s}/></svg>`,
+        cu_tech: `<svg viewBox="0 0 100 100"><rect x="28" y="28" width="44" height="44" rx="8" fill="#0ea5e9" ${s}/><rect x="40" y="40" width="20" height="20" rx="3" fill="#e0f2fe" ${s}/><path d="M40 16 V28 M50 16 V28 M60 16 V28 M40 72 V84 M50 72 V84 M60 72 V84 M16 40 H28 M16 50 H28 M16 60 H28 M72 40 H84 M72 50 H84 M72 60 H84" stroke="#111827" stroke-width="3" stroke-linecap="round"/></svg>`,
+        cu_cars: `<svg viewBox="0 0 100 100"><path d="M16 56 L26 36 H74 L84 56 Z" fill="#ef4444" ${s}/><rect x="10" y="54" width="80" height="22" rx="6" fill="#dc2626" ${s}/><circle cx="28" cy="76" r="10" fill="#334155" ${s}/><circle cx="72" cy="76" r="10" fill="#334155" ${s}/><rect x="30" y="41" width="40" height="12" rx="3" fill="#bae6fd" stroke="#111827" stroke-width="2.5"/></svg>`,
+        cu_lang: `<svg viewBox="0 0 100 100"><rect x="16" y="22" width="44" height="36" rx="10" fill="#34d399" ${s}/><rect x="40" y="42" width="44" height="36" rx="10" fill="#fbbf24" ${s}/><text x="38" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#111827">ض</text><text x="62" y="67" text-anchor="middle" font-size="18" font-weight="900" fill="#111827">A</text></svg>`,
+        cu_proverbs: `<svg viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" rx="14" fill="#fef08a" ${s}/><text x="50" y="66" text-anchor="middle" font-size="52" font-weight="900" fill="#ea580c">«»</text></svg>`,
+        cu_desert_sea: `<svg viewBox="0 0 100 100"><circle cx="72" cy="28" r="12" fill="#facc15" ${s}/><path d="M10 66 Q30 42 54 62 Q72 48 90 66 V84 H10 Z" fill="#f59e0b" ${s}/><path d="M10 74 Q30 68 50 74 T90 74 V86 H10 Z" fill="#38bdf8" ${s}/></svg>`,
+        cu_animals: `<svg viewBox="0 0 100 100"><circle cx="50" cy="60" r="18" fill="#4ade80" ${s}/><circle cx="28" cy="40" r="9" fill="#4ade80" ${s}/><circle cx="42" cy="28" r="9" fill="#4ade80" ${s}/><circle cx="58" cy="28" r="9" fill="#4ade80" ${s}/><circle cx="72" cy="40" r="9" fill="#4ade80" ${s}/></svg>`,
+
+        /* 4. قسم الجغرافيا والسفر */
+        geo_capitals: `<svg viewBox="0 0 100 100"><rect x="16" y="42" width="22" height="42" fill="#94a3b8" ${s}/><rect x="38" y="20" width="26" height="64" fill="#38bdf8" ${s}/><rect x="64" y="34" width="20" height="50" fill="#60a5fa" ${s}/><path d="M46 32 H56 M46 44 H56 M46 56 H56" stroke="#ffffff" stroke-width="3"/></svg>`,
+        geo_flags: `<svg viewBox="0 0 100 100"><path d="M14 28 L38 20 L62 28 L86 20 V74 L62 82 L38 74 L14 82 Z" fill="#bbf7d0" ${s}/><path d="M38 20 V74 M62 28 V82" stroke="#111827" stroke-width="2.5"/><path d="M50 12 C42 12 36 18 36 26 C36 36 50 48 50 48 C50 48 64 36 64 26 C64 18 58 12 50 12 Z" fill="#ef4444" ${s}/><circle cx="50" cy="26" r="5" fill="#ffffff"/></svg>`,
+        geo_world: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#38bdf8" ${s}/><path d="M32 34 Q46 42 40 58 Q28 60 26 46 Z" fill="#4ade80" ${s}/><path d="M58 36 Q72 40 74 56 Q62 64 56 52 Z" fill="#4ade80" ${s}/></svg>`,
+        geo_travel: `<svg viewBox="0 0 100 100"><rect x="24" y="30" width="52" height="50" rx="8" fill="#a855f7" ${s}/><path d="M38 30 V18 H62 V30" fill="none" ${s}/><circle cx="34" cy="82" r="5" fill="#111827"/><circle cx="66" cy="82" r="5" fill="#111827"/><rect x="34" y="42" width="32" height="10" rx="3" fill="#fde047" stroke="#111827" stroke-width="2"/></svg>`,
+        geo_arab_cities: `<svg viewBox="0 0 100 100"><rect x="18" y="54" width="64" height="30" fill="#fde68a" ${s}/><path d="M26 54 Q50 20 74 54 Z" fill="#14b8a6" ${s}/><rect x="74" y="24" width="10" height="60" fill="#f59e0b" ${s}/><circle cx="50" cy="18" r="4" fill="#fbbf24" stroke="#111827" stroke-width="2"/></svg>`,
+        geo_landmarks: `<svg viewBox="0 0 100 100"><rect x="30" y="14" width="4" height="72" fill="#94a3b8" ${s}/><circle cx="32" cy="40" r="14" fill="#0ea5e9" ${s}/><circle cx="32" cy="64" r="9" fill="#38bdf8" ${s}/><rect x="60" y="24" width="4" height="62" fill="#94a3b8" ${s}/><circle cx="62" cy="52" r="12" fill="#0ea5e9" ${s}/><rect x="14" y="82" width="72" height="6" rx="3" fill="#334155"/></svg>`,
+        geo_aviation: `<svg viewBox="0 0 100 100"><path d="M12 58 L44 46 L52 14 L60 14 L58 44 L86 40 L90 48 L58 56 L54 84 L46 84 L44 58 L18 66 Z" fill="#38bdf8" ${s}/></svg>`,
+
+        /* 5. قسم الإسلاميات */
+        is_prophets: `<svg viewBox="0 0 100 100"><path d="M14 28 Q32 22 50 32 Q68 22 86 28 V76 Q68 70 50 80 Q32 70 14 76 Z" fill="#fef3c7" ${s}/><path d="M50 32 V80" ${s}/></svg>`,
+        is_companions: `<svg viewBox="0 0 100 100"><path d="M50 16 L80 28 V52 C80 72 50 86 50 86 C50 86 20 72 20 52 V28 Z" fill="#10b981" ${s}/><path d="M50 28 V72 M34 48 H66" stroke="#fde047" stroke-width="5" stroke-linecap="round"/></svg>`,
+        is_quran_words: `<svg viewBox="0 0 100 100"><rect x="24" y="18" width="52" height="64" rx="8" fill="#0f766e" ${s}/><circle cx="50" cy="50" r="14" fill="#fbbf24" ${s}/><circle cx="50" cy="50" r="7" fill="#0f766e"/></svg>`,
+        is_surahs: `<svg viewBox="0 0 100 100"><path d="M56 16 A32 32 0 1 0 84 64 A26 26 0 1 1 56 16 Z" fill="#14b8a6" ${s}/><polygon points="70,22 73,30 81,30 75,35 77,43 70,38 63,43 65,35 59,30 67,30" fill="#fbbf24" stroke="#111827" stroke-width="2"/></svg>`,
+        is_hadith: `<svg viewBox="0 0 100 100"><rect x="18" y="48" width="64" height="34" fill="#e2e8f0" ${s}/><path d="M26 48 Q50 18 74 48 Z" fill="#22c55e" ${s}/><rect x="44" y="62" width="12" height="20" rx="6" fill="#0f766e" ${s}/></svg>`,
+        is_battles: `<svg viewBox="0 0 100 100"><path d="M24 76 L76 24 M76 76 L24 24" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/><path d="M50 22 L72 32 V52 C72 68 50 78 50 78 C50 78 28 68 28 52 V32 Z" fill="#f59e0b" ${s}/></svg>`,
+        is_pillars: `<svg viewBox="0 0 100 100"><rect x="28" y="24" width="44" height="58" rx="4" fill="#1e293b" ${s}/><rect x="28" y="34" width="44" height="8" fill="#fbbf24"/><rect x="44" y="54" width="12" height="16" rx="2" fill="#d97706"/></svg>`,
+
+        /* 6. قسم الفن والمسلسلات والأنمي والألعاب */
+        m_gulf_series: `<svg viewBox="0 0 100 100"><path d="M34 14 L50 28 L66 14" fill="none" ${s}/><rect x="16" y="28" width="68" height="48" rx="10" fill="#d97706" ${s}/><rect x="24" y="36" width="40" height="32" rx="6" fill="#7dd3fc" ${s}/><circle cx="74" cy="44" r="4" fill="#fef08a" stroke="#111827" stroke-width="2"/><circle cx="74" cy="58" r="4" fill="#ef4444" stroke="#111827" stroke-width="2"/></svg>`,
+        m_plays: `<svg viewBox="0 0 100 100"><path d="M16 20 H84 V80 H16 Z" fill="#7e22ce" ${s}/><path d="M16 20 Q34 50 16 80 Z" fill="#ec4899" ${s}/><path d="M84 20 Q66 50 84 80 Z" fill="#ec4899" ${s}/><circle cx="50" cy="48" r="14" fill="#fde047" ${s}/></svg>`,
+        m_foreign_series: `<svg viewBox="0 0 100 100"><rect x="14" y="26" width="72" height="46" rx="8" fill="#1e293b" ${s}/><rect x="20" y="32" width="60" height="34" rx="4" fill="#38bdf8" ${s}/><polygon points="44,40 60,49 44,58" fill="#ef4444" stroke="#111827" stroke-width="2"/><rect x="38" y="72" width="24" height="8" rx="3" fill="#475569" ${s}/></svg>`,
+        m_movies: `<svg viewBox="0 0 100 100"><rect x="26" y="42" width="48" height="40" rx="6" fill="#ef4444" ${s}/><path d="M36 42 V82 M50 42 V82 M64 42 V82" stroke="#ffffff" stroke-width="5"/><circle cx="38" cy="34" r="10" fill="#fef08a" ${s}/><circle cx="52" cy="28" r="11" fill="#fef08a" ${s}/><circle cx="64" cy="34" r="10" fill="#fef08a" ${s}/></svg>`,
+        m_turkish: `<svg viewBox="0 0 100 100"><path d="M50 82 C50 82 16 58 16 36 C16 24 27 16 38 16 C44 16 48 20 50 24 C52 20 56 16 62 16 C73 16 84 24 84 36 C84 58 50 82 50 82 Z" fill="#f43f5e" ${s}/><path d="M34 38 Q42 30 50 38" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>`,
+        m_anime: `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="24" fill="#fde68a" ${s}/><path d="M26 48 Q50 22 74 48 Z" fill="#facc15" ${s}/><rect x="16" y="46" width="68" height="8" rx="4" fill="#fbbf24" ${s}/><rect x="27" y="40" width="46" height="6" fill="#ef4444" stroke="#111827" stroke-width="2"/></svg>`,
+        m_games: `<svg viewBox="0 0 100 100"><rect x="14" y="34" width="72" height="38" rx="18" fill="#6366f1" ${s}/><path d="M28 53 H42 M35 46 V60" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><circle cx="64" cy="48" r="3.5" fill="#fde047"/><circle cx="73" cy="56" r="3.5" fill="#f43f5e"/><circle cx="64" cy="60" r="3.5" fill="#4ade80"/></svg>`,
+
+        /* 7. قسم لايف ستايل وماركات وتحديات */
+        l_brands: `<svg viewBox="0 0 100 100"><path d="M32 34 C32 16 68 16 68 34" fill="none" ${s}/><path d="M20 34 H80 L74 82 H26 Z" fill="#f59e0b" ${s}/><circle cx="50" cy="58" r="10" fill="#ffffff" ${s}/></svg>`,
+        l_perfumes: `<svg viewBox="0 0 100 100"><rect x="30" y="36" width="40" height="46" rx="10" fill="#c084fc" ${s}/><rect x="40" y="20" width="20" height="16" rx="4" fill="#fbbf24" ${s}/><rect x="38" y="50" width="24" height="18" rx="4" fill="#ffffff" ${s}/></svg>`,
+        l_beauty: `<svg viewBox="0 0 100 100"><polygon points="50,18 82,42 50,84 18,42" fill="#f472b6" ${s}/><polyline points="18,42 82,42" stroke="#111827" stroke-width="2.5"/><polygon points="50,18 64,42 50,84 36,42" fill="#fbcfe8" stroke="#111827" stroke-width="2"/></svg>`,
+        l_food: `<svg viewBox="0 0 100 100"><path d="M20 48 C20 24 80 24 80 48 Z" fill="#f59e0b" ${s}/><rect x="16" y="48" width="68" height="8" rx="4" fill="#22c55e" ${s}/><rect x="18" y="56" width="64" height="10" rx="4" fill="#92400e" ${s}/><rect x="20" y="66" width="60" height="12" rx="6" fill="#f59e0b" ${s}/></svg>`,
+        l_letters: `<svg viewBox="0 0 100 100"><rect x="18" y="20" width="64" height="60" rx="14" fill="#3b82f6" ${s}/><text x="50" y="62" text-anchor="middle" font-size="38" font-weight="900" fill="#ffffff">أ ب</text></svg>`,
+        l_reverse: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#f43f5e" ${s}/><path d="M36 42 H64 L54 32 M64 58 H36 L46 68" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+
+        /* 8. قسم البنات */
+        g_makeup_brands: `<svg viewBox="0 0 100 100"><rect x="18" y="42" width="24" height="42" rx="4" fill="#1e293b" ${s}/><rect x="22" y="22" width="16" height="22" rx="3" fill="#ec4899" ${s}/><path d="M22 24 L38 14 L38 24 Z" fill="#f43f5e" ${s}/><rect x="50" y="34" width="34" height="50" rx="8" fill="#fbcfe8" ${s}/><rect x="59" y="22" width="16" height="12" rx="3" fill="#fbbf24" ${s}/><rect x="57" y="48" width="20" height="20" rx="4" fill="#ffffff" ${s}/></svg>`,
+        g_fashion_bags: `<svg viewBox="0 0 100 100"><path d="M32 36 C32 14 68 14 68 36" fill="none" ${s}/><path d="M18 36 H82 L76 84 H24 Z" fill="#a855f7" ${s}/><rect x="42" y="52" width="16" height="12" rx="3" fill="#fbbf24" ${s}/><circle cx="28" cy="44" r="3" fill="#fde047"/><circle cx="72" cy="44" r="3" fill="#fde047"/></svg>`,
+        g_skincare_hair: `<svg viewBox="0 0 100 100"><rect x="28" y="32" width="44" height="52" rx="14" fill="#ffe4e6" ${s}/><rect x="38" y="16" width="24" height="16" rx="4" fill="#38bdf8" ${s}/><circle cx="50" cy="58" r="13" fill="#ffffff" ${s}/><path d="M44 58 L48 62 L57 53" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/></svg>`,
+        g_nails_accessories: `<svg viewBox="0 0 100 100"><rect x="36" y="42" width="32" height="42" rx="8" fill="#f472b6" ${s}/><rect x="44" y="14" width="16" height="28" rx="3" fill="#1e293b" ${s}/><circle cx="22" cy="64" r="11" fill="none" stroke="#fbbf24" stroke-width="5"/><polygon points="22,42 15,52 29,52" fill="#38bdf8" stroke="#111827" stroke-width="2.5"/></svg>`,
+        g_sweets_drinks: `<svg viewBox="0 0 100 100"><path d="M26 36 L74 36 L66 84 L34 84 Z" fill="#86efac" ${s}/><ellipse cx="50" cy="36" rx="26" ry="7" fill="#dcfce7" ${s}/><path d="M56 34 L66 10" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="58" r="3" fill="#111827"/><circle cx="58" cy="58" r="3" fill="#111827"/><path d="M44 66 Q50 72 56 66" fill="none" ${s}/></svg>`,
+        g_girls_trivia: `<svg viewBox="0 0 100 100"><path d="M50 84 C50 84 16 62 16 37 C16 24 27 16 38 16 C44 16 48 20 50 24 C52 20 56 16 62 16 C73 16 84 24 84 37 C84 62 50 84 50 84 Z" fill="#fb7185" ${s}/><text x="50" y="56" text-anchor="middle" font-size="28" font-weight="900" fill="#ffffff">؟</text></svg>`
+      };
+      return byId[cat.id] || byId.cu_gen;
+    }
+
+    const QUESTION_BANK = {
+      "p_celeb": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو اللاعب البرتغالي اللي اشتهر برقم 7 ولعب مع ريال مدريد واليونايتد والنصر؟", "a": "كريستيانو رونالدو", "hint": "الدون — ماديرا" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: إيلون ماسك هو مؤسس شركة أبل؟", "a": "غلط — أبل أسسها ستيف جوبز وستيف وزنياك ورونالد واين", "hint": "ماسك مرتبط بتيسلا وسبيس إكس" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الملاكم الأسطوري اللي قال جملته الشهيرة «أطير كالفراشة وألسع كالنحلة»؟", "a": "محمد علي كلاي", "hint": "بطل الوزن الثقيل" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم المنصة الاجتماعية اللي أطلقها مارك زوكربيرغ سنة 2004؟", "a": "فيسبوك (Facebook)", "hint": "تبدأ بحرف الفاء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي شخصية عالمية حصلت على جائزة نوبل مرتين في مجالين مختلفين (الفيزياء والكيمياء)؟", "a": "ماري كوري", "hint": "عالمة مشهورة بالنشاط الإشعاعي" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "كم مرة فاز ليونيل ميسي بالكرة الذهبية حتى نهاية 2024؟", "a": "8 مرات", "hint": "رقم زوجي أعلى من 6" }
+      ],
+      "p_creators": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو أشهر صانع محتوى على يوتيوب معروف بالتحديات الضخمة وتوزيع الجوائز الكبيرة؟", "a": "مستر بيست (MrBeast)", "hint": "اسمه بالانقليزي يبدأ بحرف M" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: منصة تيك توك مملوكة لشركة ميتا؟", "a": "غلط — مملوكة لشركة بايت دانس (ByteDance)", "hint": "شركة صينية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم برنامج البودكاست الأشهر عالمياً اللي يقدمه جو روغان؟", "a": "ذا جو روغان إكسبيرينس (The Joe Rogan Experience)", "hint": "اسمه يبدأ بـ The Joe Rogan" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو أشهر منصتين للبث المباشر للقيمنق والستريمنج حالياً؟", "a": "تويتش (Twitch) وكيك (Kick)", "hint": "منصات لايف ستريم" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو معنى مصطلح «Clickbait» في عالم صناعة المحتوى؟", "a": "عنوان أو صورة جذابة ومبالغ فيها لجذب النقرات", "hint": "طُعم النقرات" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي سنة تأسس موقع يوتيوب رسمياً؟", "a": "2005", "hint": "منتصف العقد الأول من الألفينات" }
+      ],
+      "p_arab_actors": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو الفنان الكويتي الكبير اللي لُقّب بـ «بو عدنان»؟", "a": "عبدالحسين عبدالرضا", "hint": "مسرحية باي باي لندن وسيف العرب" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: الفنانة حياة الفهد ممثلة وكاتبة كويتية؟", "a": "صح", "hint": "سيدة الشاشة الخليجية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الفنان الكويتي اللي اشتهر بدور «حنظلة» في درب الزلق؟", "a": "خالد النفيسي", "hint": "مع بو عدنان وسعد الفرج" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي ممثل كويتي اشتهر بشخصية «داوود» في مسلسل خالتي قماشة؟", "a": "خليل إسماعيل", "hint": "مع حياة الفهد وسعاد عبدالله" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو الفنان اللي أبدع في دور «حسين بن عاقول» في مسلسل درب الزلق؟", "a": "عبدالحسين عبدالرضا", "hint": "نفسه بو عدنان" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم المسلسل الكويتي الشهير اللي جمع سعاد عبدالله وحياة الفهد بدور الأختين؟", "a": "رقية وسبيجة", "hint": "اسمين لبنتين بحرف الراء والسين" }
+      ],
+      "p_foreign_actors": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو الممثل اللي لعب دور «توني ستارك / آيرون مان» في أفلام مارفل؟", "a": "روبرت داوني جونيور", "hint": "الرجل الحديدي" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: توم كروز هو بطل سلسلة أفلام Mission: Impossible؟", "a": "صح", "hint": "إيثان هانت" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الممثل اللي قام ببطولة فيلم «تيتانيك» و«إنسبشن»؟", "a": "ليوناردو دي كابريو", "hint": "فاز بالأوسكار عن The Revenant" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم الممثل اللي لعب شخصية «جون ويك» في سلسلة الأكشن المعروفة؟", "a": "كيانو ريفز", "hint": "بطل ماتريكس أيضاً" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي ممثل لعب دور «الجوكر» في فيلم The Dark Knight سنة 2008؟", "a": "هيث ليدجر", "hint": "فاز بأوسكار أفضل ممثل مساعد بعد وفاته" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو الممثلة اللي لعبت دور «كليوباترا» في الفيلم الكلاسيكي الشهير سنة 1963؟", "a": "إليزابيث تايلور", "hint": "نجمة هوليوود الكلاسيكية" }
+      ],
+      "p_history": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو القائد المسلم اللي فتح القدس وانتصر في معركة حطين؟", "a": "صلاح الدين الأيوبي", "hint": "سنة 583 هـ / 1187 م" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: الحضارة الفرعونية قامت على ضفاف نهر النيل؟", "a": "صح", "hint": "في مصر" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الرحالة المسلم اللي لُقّب بـ «أمير الرحالة المسلمين» وكتب «تحفة النظار»؟", "a": "ابن بطوطة", "hint": "من طنجة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم القائد القرطاجي اللي عبر جبال الألب بالفيلة لمحاربة الرومان؟", "a": "حنبعل (هانيبال)", "hint": "يبدأ بحرف الحاء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي معركة انتصر المسلمون بقيادة طارق بن زياد وفتحوا الأندلس؟", "a": "معركة وادي لكة (شذونة)", "hint": "سنة 92 هـ" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو المؤرخ العربي مؤسس علم الاجتماع وصاحب «المقدمة»؟", "a": "عبدالرحمن بن خلدون", "hint": "ابن خلدون" }
+      ],
+      "p_scientists": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو العالم اللي وضع قانون الجاذبية الأرضية؟", "a": "إسحاق نيوتن", "hint": "قصة التفاحة المشهورة" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: ألكسندر غراهام بيل معروف باختراع الهاتف؟", "a": "صح", "hint": "تلفون" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو العالم اللي طور نظرية النسبية العامة والخاصة؟", "a": "ألبرت أينشتاين", "hint": "E = mc²" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو العالم المسلم اللي يُعد من رواد علم البصريات وكتب «المناظر»؟", "a": "الحسن بن الهيثم", "hint": "من البصرة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو المخترع اللي ساهم في تطوير التيار المتناوب (AC) وتُسمى وحدة الحث المغناطيسي باسمه؟", "a": "نيكولا تيسلا", "hint": "اسم ماركة سيارات كهربائية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو العالم اللي اكتشف البنسلين عام 1928؟", "a": "ألكسندر فليمنغ", "hint": "أول مضاد حيوي واسع الانتشار" }
+      ],
+      "p_leaders": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: الكويت دولة عربية تقع في شمال غرب الخليج العربي؟", "a": "صح", "hint": "جغرافيا الخليج" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو الشيخ اللي يُلقّب بـ «مؤسس الكويت الحديثة» وحاكم الكويت السابع؟", "a": "الشيخ مبارك الصباح", "hint": "مبارك الكبير" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الزعيم الجنوب أفريقي اللي حارب نظام الفصل العنصري وأصبح أول رئيس منتخب ديمقراطياً هناك؟", "a": "نيلسون مانديلا", "hint": "قضى 27 سنة في السجن" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "في أي سنة استقلت دولة الكويت رسمياً؟", "a": "1961م (19 يونيو 1961)", "hint": "بداية الستينات" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو أمير الكويت اللي صدر في عهده دستور الكويت عام 1962؟", "a": "الشيخ عبدالله السالم الصباح", "hint": "أبو الدستور" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو أول رئيس للولايات المتحدة الأمريكية؟", "a": "جورج واشنطن", "hint": "عاصمة أمريكا على اسمه" }
+      ],
+      "p_writers": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو الأديب الإنجليزي مؤلف مسرحية «روميو وجولييت»؟", "a": "ويليام شكسبير", "hint": "أشهر كاتب مسرحي إنجليزي" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: المتنبي يُعد من أشهر شعراء العصر العباسي؟", "a": "صح", "hint": "أبو الطيب المتنبي" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الشاعر اللي قال: «الخيل والليل والبيداء تعرفني»؟", "a": "أبو الطيب المتنبي", "hint": "ملأ الدنيا وشغل الناس" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الأديب المصري اللي حصل على جائزة نوبل في الأدب سنة 1988؟", "a": "نجيب محفوظ", "hint": "صاحب الثلاثية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو شاعر المعلقات اللي لُقّب بـ «الملك الضلّيل»؟", "a": "امرؤ القيس", "hint": "قفا نبك من ذكرى حبيب ومنزل" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم الرواية المشهورة للكاتب باولو كويلو عن الراعي الأندلسي؟", "a": "الخيميائي", "hint": "تبدأ بحرف الألف واللام" }
+      ],
+      "p_athletes": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو العداء الجامايكي الأسرع في التاريخ وصاحب الرقم القياسي لـ 100 متر؟", "a": "يوسين بولت", "hint": "9.58 ثانية" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: تُقام الألعاب الأولمبية الصيفية كل 4 سنوات؟", "a": "صح", "hint": "دورة أولمبية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو السباح الأمريكي الأكثر تتويجاً بالميداليات الأولمبية في التاريخ؟", "a": "مايكل فيلبس", "hint": "28 ميدالية أولمبية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الرامي الكويتي الذهبي اللي حقق ذهبية أولمبية في الرماية؟", "a": "فهيد الديحاني", "hint": "أول ميدالية ذهبية أولمبية للكويت" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي مدينة أُقيمت أول دورة أولمبية حديثة سنة 1896؟", "a": "أثينا", "hint": "عاصمة اليونان" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو أسطورة كرة السلة اللي لُقّب بـ «إير جوردان»؟", "a": "مايكل جوردان", "hint": "رقم 23 مع شيكاغو بولز" }
+      ],
+      "p_who_am_i": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "من أنا؟ أرجنتيني، فزت بكأس العالم 2022، وألقب بـ «البرغوث».", "a": "ليونيل ميسي", "hint": "رقم 10" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "من أنا؟ كوكب أحمر في المجموعة الشمسية.", "a": "كوكب المريخ", "hint": "يبدأ بحرف الميم" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "من أنا؟ خليفة راشدي، لُقّبت بـ «الفاروق»، وفي عهدي فُتحت بلاد الشام والعراق ومصر.", "a": "عمر بن الخطاب رضي الله عنه", "hint": "ثاني الخلفاء الراشدين" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "من أنا؟ لوحة فنية مشهورة جداً في متحف اللوفر بباريس، رسمها ليوناردو دا فينشي.", "a": "الموناليزا", "hint": "ابتسامتها غامضة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "من أنا؟ اسمي مأخوذ من «كوت» وهو الحصن الصغير بُني على الساحل قديماً؟", "a": "الكويت", "hint": "تصغير كلمة كوت" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "من أنا؟ عنصر كيميائي رمزه Au ووزنه الذري 79، ولمعتي لا تصدأ؟", "a": "الذهب", "hint": "معدن نفيس" }
+      ],
+      "fb_world": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "كم عدد لاعبي كل فريق داخل الملعب في كرة القدم؟", "a": "11 لاعباً", "hint": "من ضمنهم الحارس" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: مدة شوط المباراة الأصلي في كرة القدم 45 دقيقة؟", "a": "صح", "hint": "الشوطين 90 دقيقة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو اللاعب اللي سجل «هدف اليد» الشهير في كأس العالم 1986؟", "a": "دييغو أرماندو مارادونا", "hint": "أسطورة الأرجنتين" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم البطاقة اللي يشهرها الحكم للاعب فتطرده من المباراة مباشرة؟", "a": "البطاقة الحمراء", "hint": "لونها أحمر" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي منتخب فاز بأول بطولة لكأس أمم آسيا سنة 1956؟", "a": "كوريا الجنوبية", "hint": "منتخب آسيوي" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو أول لاعب في التاريخ سجل في 5 نسخ مختلفة من كأس العالم؟", "a": "كريستيانو رونالدو", "hint": "مرتبط بالبرتغال" }
+      ],
+      "fb_wc": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "أي منتخب هو الأكثر تتويجاً بكأس العالم عبر التاريخ؟", "a": "البرازيل (5 ألقاب)", "hint": "السامبا" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: أُقيم كأس العالم 2022 في دولة قطر؟", "a": "صح", "hint": "أول مونديال في الشرق الأوسط" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "في أي سنة تأهل منتخب الكويت إلى كأس العالم لأول مرة؟", "a": "1982 (في إسبانيا)", "hint": "بداية الثمانينات" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو هداف كأس العالم التاريخي؟", "a": "ميروسلاف كلوزه (16 هدفاً)", "hint": "لاعب ألماني سابق" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي منتخب فاز بأول كأس عالم في التاريخ عام 1930؟", "a": "الأوروغواي", "hint": "استضافت البطولة وفازت بها" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو المدرب اللي قاد منتخب إسبانيا للفوز بكأس العالم 2010؟", "a": "فيسنتي ديل بوسكي", "hint": "مدرب إسباني مخضرم" }
+      ],
+      "fb_ucl": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو النادي الأكثر تتويجاً بلقب دوري أبطال أوروبا؟", "a": "ريال مدريد", "hint": "الملكي الإسباني" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: نشيد دوري أبطال أوروبا يُغنى باللغات الإنجليزية والفرنسية والألمانية؟", "a": "صح", "hint": "لغات الاتحاد الأوروبي الرسمية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي نادي إنجليزي حقق ثلاثية تاريخية في موسم 1998-1999؟", "a": "مانشستر يونايتد", "hint": "بقيادة أليكس فيرغسون" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الهداف التاريخي لدوري أبطال أوروبا؟", "a": "كريستيانو رونالدو", "hint": "مستر تشامبيونزليغ" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي مدينة أُقيم نهائي دوري أبطال أوروبا 2005 الشهير بين ليفربول وميلان؟", "a": "إسطنبول", "hint": "في تركيا" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي نادي إنجليزي فاز بأول لقب له في دوري أبطال أوروبا سنة 2012 في ميونخ؟", "a": "تشيلسي", "hint": "أمام بايرن ميونخ بركلات الترجيح" }
+      ],
+      "fb_epl": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو الهداف التاريخي للدوري الإنجليزي الممتاز؟", "a": "آلان شيرر (260 هدفاً)", "hint": "مهاجم نيوكاسل وبلاكبيرن السابق" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: نادي ليفربول ملعبه هو أنفيلد؟", "a": "صح", "hint": "الريدز" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي نادي إنجليزي أنهى موسم 2003-2004 بدون أي خسارة؟", "a": "آرسنال (اللا مهزومين)", "hint": "المدفعجية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي نادي فاجأ الجميع وحقق لقب الدوري الإنجليزي موسم 2015-2016؟", "a": "ليستر سيتي", "hint": "بقيادة رانييري ومحرز وفاردي" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو اللاعب اللي سجل أسرع هاتريك في تاريخ الدوري الإنجليزي الممتاز (في دقيقتين و56 ثانية)؟", "a": "ساديو ماني", "hint": "مع ساوثهامبتون ضد أستون فيلا" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "كم عدد النقاط اللي جمعها مانشستر سيتي في موسم «المائة» 2017-2018؟", "a": "100 نقطة", "hint": "واضحة من اسم الموسم" }
+      ],
+      "fb_laliga": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو يُسمى لقاء ريال مدريد وبرشلونة؟", "a": "الكلاسيكو (El Clásico)", "hint": "أشهر ديربي في العالم" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: ملعب كامب نو هو ملعب نادي برشلونة؟", "a": "صح", "hint": "في كتالونيا" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الهداف التاريخي للدوري الإسباني؟", "a": "ليونيل ميسي", "hint": "سجل أكثر من 470 هدفاً في الليغا" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي نادي يُلقّب بـ «الروخي بلانكوس» في مدريد؟", "a": "أتلتيكو مدريد", "hint": "أحمر وأبيض" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو المدرب اللي قاد أتلتيكو مدريد لسنوات طويلة وحقق معهم الدوري الإسباني؟", "a": "دييغو سيميوني", "hint": "أرجنتيني" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي نادي إسباني يُلقّب بـ «الغواصة الصفراء»؟", "a": "فياريال", "hint": "لونه أصفر بالكامل" }
+      ],
+      "fb_saudi": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو لقب نادي الهلال السعودي؟", "a": "الزعيم", "hint": "لونهم الأزرق" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: نادي الاتحاد السعودي تأسس في مدينة جدة؟", "a": "صح", "hint": "العميد" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو لقب نادي النصر السعودي؟", "a": "العالمي", "hint": "أصفر وأزرق" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الهداف التاريخي لدوري روشن/الدوري السعودي للمحترفين؟", "a": "عمر السومة (وبالتاريخ العام ماجد عبدالله)", "hint": "سجل أرقاماً تهديفية كبيرة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي نادي يُلقّب بـ «الراقي» في الدوري السعودي؟", "a": "الأهلي السعودي", "hint": "أخضر وأبيض" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي نادي سعودي يُلقّب بـ «الليث»؟", "a": "الشباب السعودي", "hint": "أبيض وأسود" }
+      ],
+      "fb_gulf_kw": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو لقب منتخب الكويت الوطني لكرة القدم؟", "a": "الأزرق", "hint": "أزرق الكويت" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: الكويت هي الأكثر تتويجاً بكأس الخليج العربي؟", "a": "صح (10 ألقاب)", "hint": "زعيم الخليج" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو أسطورة الكرة الكويتية اللي لُقّب بـ «المرعب»؟", "a": "جاسم يعقوب", "hint": "القادسية والمنتخب" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم ملعب نادي القادسية الكويتي؟", "a": "استاد محمد الحمد", "hint": "في منطقة حولي" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي سنة أُقيمت أول بطولة لكأس الخليج العربي وفي أي دولة؟", "a": "1970 في البحرين", "hint": "بداية السبعينات" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو اللاعب الكويتي اللي سجل هدف الكويت الوحيد في نهائيات كأس العالم 1982؟", "a": "فيصل الدخيل", "hint": "أمام تشيكوسلوفاكيا" }
+      ],
+      "fb_gk_coach": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو حارس المرمى الألماني الشهير اللي لعب لبايرن ميونخ؟", "a": "مانويل نوير", "hint": "حارس كاسح (Sweeper Keeper)" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: بيب غوارديولا درّب برشلونة وبايرن ميونخ ومانشستر سيتي؟", "a": "صح", "hint": "مدرب إسباني" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو حارس المرمى الإيطالي الأسطوري اللي توج بكأس العالم 2006؟", "a": "جانلويجي بوفون", "hint": "يوفنتوس والمنتخب الإيطالي" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو المدرب البرتغالي اللي لُقّب بـ «السبيشل وان»؟", "a": "جوزيه مورينيو", "hint": "درّب بورتو وتشيلسي والإنتر وريال مدريد" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو حارس المرمى الوحيد اللي فاز بالكرة الذهبية (بالون دور)؟", "a": "ليف ياشين (العنكبوت الأسود)", "hint": "حارس سوفيتي سابق" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو المدرب الأكثر تتويجاً بلقب دوري أبطال أوروبا كمدرب؟", "a": "كارلو أنشيلوتي (5 ألقاب)", "hint": "مدرب إيطالي" }
+      ],
+      "sp_other": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "كم لاعب في كل فريق داخل الملعب في كرة السلة؟", "a": "5 لاعبين", "hint": "خماسية" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: في التنس، تُحسب النقاط بـ 15 و30 و40؟", "a": "صح", "hint": "نظام عد معروف في التنس" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم بطولة التنس الكبرى اللي تُلعب على الملاعب الترابية في باريس؟", "a": "رولان غاروس (فرنسا المفتوحة)", "hint": "تبدأ بحرف الراء" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو نجم المصارعة الحرة المعروف بـ «أندرتيكر»؟", "a": "مارك كالاواي (The Undertaker)", "hint": "سلسلة ريسلمانيا" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "كم نقطة تُحسب الرمية من خلف القوس في كرة السلة؟", "a": "3 نقاط", "hint": "الثلاثية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي لاعب تنس يُلقّب بـ «ملك الملاعب الترابية»؟", "a": "رافاييل نادال", "hint": "إسباني" }
+      ],
+      "cu_gen": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "كم عدد ألوان قوس المطر الأساسية؟", "a": "7 ألوان", "hint": "أحمر برتقالي أصفر أخضر أزرق نيلي بنفسجي" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: الماء يغلي عند 100 درجة مئوية في الظروف القياسية؟", "a": "صح", "hint": "درجة الغليان" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو أسرع حيوان بري في العالم؟", "a": "الفهد الصياد (الشيتاه)", "hint": "تصل سرعته لأكثر من 100 كم/س" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "كم عدد عظام جسم الإنسان البالغ؟", "a": "206 عظمة", "hint": "أكثر من 200 بشوي" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو أصلب مادة طبيعية معروفة على سطح الأرض؟", "a": "الألماس", "hint": "10 على مقياس موس" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي كوكب في المجموعة الشمسية يشتهر بحلقاته الواضحة؟", "a": "زحل", "hint": "الكوكب السادس من الشمس" }
+      ],
+      "cu_riddles": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شيء يمشي بلا رجلين ويدخل الأذنين بلا استئذان؟", "a": "الصوت", "hint": "تسمعه ولا تراه" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: كيلو الحديد أثقل من كيلو الريش؟", "a": "غلط — الاثنين نفس الوزن (كيلو واحد)", "hint": "ركّز بالكلمة الأولى" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "له أوراق وما هو بنبات، وله جلد وما هو بحيوان، ويعلمك وهو بلا لسان؟", "a": "الكتاب", "hint": "تقرأ فيه" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "إذا كان معك 3 تفاحات وأخذت منهم 2، كم تفاحة معك؟", "a": "تفاحتان (2) لأنك أنت اللي أخذتهم", "hint": "اقرأ السؤال بتركيز" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "ما الشيء اللي كل ما زاد نقص؟", "a": "العمر", "hint": "يمر مع الزمن" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شيء تراه في الليل ثلاث مرات وفي النهار مرة واحدة؟", "a": "حرف اللام", "hint": "فكر بعدد الحروف في الكلمتين" }
+      ],
+      "cu_tech": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو تعني اختصاراً كلمة AI في التقنية؟", "a": "الذكاء الاصطناعي (Artificial Intelligence)", "hint": "ترند التقنية الحالي" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: نظام أندرويد طورته شركة غوغل؟", "a": "صح", "hint": "نظام هواتف ذكية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم الجهاز اللي يربط الشبكة المنزلية بالإنترنت ويوزع الواي فاي؟", "a": "الراوتر (Router)", "hint": "جهاز الإنترنت في البيت" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "كم بت (Bit) يساوي البايت (Byte) الواحد؟", "a": "8 بت", "hint": "رقم مضاعف للـ 4" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم اللغة الأشهر لبناء هيكل صفحات الويب؟", "a": "HTML", "hint": "HyperText Markup Language" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي شركة أطلقت سلسلة معالجات «Ryzen» الشهيرة؟", "a": "AMD", "hint": "منافس إنتل في المعالجات" }
+      ],
+      "cu_cars": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "أي شركة يابانية تصنع سيارة «لاند كروزر»؟", "a": "تويوتا", "hint": "من أشهر سيارات البر والخليج" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: شعار بورش يضم حصاناً؟", "a": "صح", "hint": "ماركة ألمانية رياضية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو معنى اختصار SUV في عالم السيارات؟", "a": "مركبة رياضية متعددة الاستخدامات (Sport Utility Vehicle)", "hint": "فئة الجيوب" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي شركة تصنع سيارة «جي كلاس / G-Class»؟", "a": "مرسيدس بنز", "hint": "ألمانية فاخرة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم الشركة الإيطالية اللي شعارها ثور هائج؟", "a": "لامبورغيني", "hint": "سيارات سوبر كار إيطالية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي بلد تأسست شركة «بي إم دبليو (BMW)»؟", "a": "ألمانيا", "hint": "في ميونخ" }
+      ],
+      "cu_lang": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو معنى كلمة «الوجل» في اللغة العربية؟", "a": "الخوف والفزع", "hint": "تأتي بمعنى الخوف" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: اللغة العربية فيها 28 حرفاً هجائياً؟", "a": "صح", "hint": "الحروف الهجائية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "ما جمع كلمة «عالم» إذا قصدنا بها الكون والخلائق؟", "a": "عالمون أو عوالم", "hint": "تُجمع جمع مذكر سالم أو تكسير" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو معنى كلمة «الحبور»؟", "a": "السرور والفرح الشديد", "hint": "عكس الحزن" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو يُسمى صوت الأسد في اللغة العربية؟", "a": "الزئير", "hint": "يبدأ بحرف الزاي" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو معنى كلمة «التريّث»؟", "a": "التأنّي وعدم العجلة", "hint": "الهدوء والتأني" }
+      ],
+      "cu_proverbs": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "أكمل المثل: «من جدّ وجد ومن زرع...»؟", "a": "حصد", "hint": "مقابل الزرع" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: المثل «العجلة من الشيطان وفي التأني السلامة» يدعو للتسرع؟", "a": "غلط — يدعو للتأني وعدم التسرع", "hint": "التأني فيه السلامة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أكمل المثل الكويتي: «اللي ما يعرف الصقر...»؟", "a": "يشويه", "hint": "مثل خليجي مشهور جداً" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أكمل المثل: «ربّ ضارة...»؟", "a": "نافعة", "hint": "عكس الضارة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أكمل المثل الكويتي: «مدّ ريولك على قد...»؟", "a": "لحافك", "hint": "على قد الغطا" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو المقصود بالمثل: «رجع بخفّي حنين»؟", "a": "رجع خائباً صفر اليدين بلا فائدة", "hint": "قصة حنين المشهورة" }
+      ],
+      "cu_desert_sea": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "في تراث الغوص على اللؤلؤ، شنو يُسمى الشخص اللي ينزل قاع البحر لجمع المحار؟", "a": "الغواص", "hint": "مع السيب اللي يسحبه بالحبل" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: «السيب» هو الشخص اللي يمسك حبل الغواص من فوق القارب؟", "a": "صح", "hint": "في رحلة الغوص" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "في البر والكشتات، شنو يُسمى أشهر حطب جاف يُستخدم للنار؟", "a": "السمر أو الرمث", "hint": "نار الكشتة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم موسم الغوص الكبير في الخليج العربي؟", "a": "الغوص العود", "hint": "يستمر عدة أشهر في الصيف" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو يُسمى المشبك أو الأداة اللي يضعها الغواص على أنفه أثناء الغوص؟", "a": "الفطام", "hint": "يبدأ بحرف الفاء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم أشهر سفينة خشبية كويتية كانت تسافر للتجارة؟", "a": "البوم (أو السنبوك)", "hint": "سفينة تراثية خليجية" }
+      ],
+      "cu_animals": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو أسرع طائر في العالم أثناء الانقضاض؟", "a": "الصقر الشاهين", "hint": "من أشهر الصقور" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: الحوت الأزرق هو أكبر حيوان عاش على الأرض؟", "a": "صح", "hint": "من الثدييات البحرية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "كم قلب يمتلك الأخطبوط؟", "a": "3 قلوب", "hint": "رقم فردي أقل من 5" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي حيوان يُلقّب بـ «سفينة الصحراء»؟", "a": "الجمل", "hint": "يتحمل العطش والصحراء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو أطول حيوان بري على وجه الأرض؟", "a": "الزرافة", "hint": "رقبتها طويلة جداً" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "كم ذراعاً يمتلك الأخطبوط عادةً؟", "a": "8 أذرع", "hint": "رقم زوجي" }
+      ],
+      "geo_capitals": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو عاصمة دولة الكويت؟", "a": "مدينة الكويت", "hint": "نفس اسم الدولة" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: الرياض هي عاصمة المملكة العربية السعودية؟", "a": "صح", "hint": "عاصمة السعودية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو عاصمة اليابان؟", "a": "طوكيو", "hint": "تبدأ بحرف الطاء" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو عاصمة أستراليا؟", "a": "كانبرا (وليس سيدني)", "hint": "ليست سيدني ولا ملبورن" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو عاصمة كندا؟", "a": "أوتاوا", "hint": "تبدأ بحرف الألف" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو عاصمة البرازيل؟", "a": "برازيليا", "hint": "قريبة من اسم الدولة" }
+      ],
+      "geo_flags": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو الألوان الأربعة الموجودة في علم الكويت؟", "a": "الأخضر والأبيض والأحمر والأسود", "hint": "ألوان العلم العربي" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: علم كندا يحتوي على ورقة القيقب الحمراء؟", "a": "صح", "hint": "في وسط العلم الأبيض" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي دولة علمها يتكون من دائرة حمراء في وسط خلفية بيضاء؟", "a": "اليابان", "hint": "أرض الشمس المشرقة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي دولة عربية علمها أخضر وفيه سيف ونخلة؟", "a": "المملكة العربية السعودية (شهادة التوحيد وسيف)", "hint": "لا يُنكّس علمها" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي دولة علمها الوحيد في العالم غير مستطيل أو مربع؟", "a": "نيبال", "hint": "شكل مثلثين متراكبين" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "كم نجمة موجودة في علم الولايات المتحدة الأمريكية؟", "a": "50 نجمة", "hint": "على عدد الولايات" }
+      ],
+      "geo_world": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو أكبر قارة في العالم من حيث المساحة؟", "a": "قارة آسيا", "hint": "تضم دولاً كثيرة منها الخليج" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: البحر الميت هو أخفض نقطة على سطح اليابسة؟", "a": "صح", "hint": "أكثر من 400 متر تحت مستوى البحر" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو أطول نهر في أفريقيا؟", "a": "نهر النيل", "hint": "يمر بمصر والسودان وغيرها" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو أعلى جبل في العالم؟", "a": "جبل إيفرست", "hint": "في سلسلة الهيمالايا" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو أكبر محيط في العالم؟", "a": "المحيط الهادئ", "hint": "يغطي ثلث مساحة الأرض تقريباً" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي مضيق يفصل بين آسيا وأوروبا في إسطنبول؟", "a": "مضيق البوسفور", "hint": "يربط البحر الأسود ببحر مرمرة" }
+      ],
+      "geo_travel": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "أي دولة تُعرف بـ «أرض الفراعنة» والأهرامات؟", "a": "مصر", "hint": "الجيزة والقاهرة" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: برج إيفل يقع في مدينة لندن؟", "a": "غلط — يقع في باريس بفرنسا", "hint": "عاصمة فرنسا" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو العملة الرسمية في دولة الإمارات العربية المتحدة؟", "a": "الدرهم الإماراتي", "hint": "يبدأ بحرف الدال" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي مدينة أوروبية تُلقّب بـ «مدينة النور»؟", "a": "باريس", "hint": "عاصمة فرنسية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو العملة الرسمية في المملكة المتحدة (بريطانيا)؟", "a": "الجنيه الإسترليني (الباوند)", "hint": "رمزه £" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي دولة تقع مدينة «البتراء» الأثرية الوردية؟", "a": "الأردن", "hint": "من عجائب الدنيا السبع الجديدة" }
+      ],
+      "geo_arab_cities": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو لقب مدينة «الإسكندرية» في مصر؟", "a": "عروس البحر الأبيض المتوسط", "hint": "ساحلية على المتوسط" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: جدة تقع على ساحل البحر الأحمر؟", "a": "صح", "hint": "عروس البحر الأحمر" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "في أي دولة خليجية تقع مدينة «صلالة» المعروفة بموسم الخريف؟", "a": "سلطنة عُمان", "hint": "جنوب عُمان" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "اذكر اسم إحدى أشهر الجزر الكويتية التاريخية؟", "a": "فيلكا (أو بوبيان ووربة وكبر)", "hint": "تبدأ بحرف الفاء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي مدينة عربية تُلقّب بـ «الفيحاء»؟", "a": "دمشق (أو البصرة)", "hint": "عاصمة سوريا" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي دولة عربية تقع مدينة «فاس» ومراكش؟", "a": "المغرب", "hint": "في شمال أفريقيا" }
+      ],
+      "geo_landmarks": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو أشهر معلم في الكويت يرمز للمياه والنهضة؟", "a": "أبراج الكويت", "hint": "ثلاثة أبراج على الخليج" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: الكولوسيوم يقع في إيطاليا؟", "a": "صح", "hint": "في روما" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو أطول برج في العالم ويقع في دبي؟", "a": "برج خليفة", "hint": "في الإمارات" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم الساعة الشهيرة في لندن؟", "a": "ساعة بيغ بن", "hint": "إليزابيث تاور" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في أي مدينة يقع «برج بيزا المائل»؟", "a": "بيزا في إيطاليا", "hint": "يبدأ بحرف الباء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم السد الشهير في مصر على نهر النيل؟", "a": "السد العالي", "hint": "في أسوان" }
+      ],
+      "geo_aviation": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو الناقل الجوي الوطني الرسمي لدولة الكويت؟", "a": "الخطوط الجوية الكويتية", "hint": "الطائر الأزرق" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: رمز مطار الكويت الدولي في الطيران هو KWI؟", "a": "صح", "hint": "كود إياتا" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو أكبر طائرة ركاب مدنية في العالم من شركة إيرباص بطابقين؟", "a": "إيرباص A380", "hint": "A380" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم شركة الطيران الوطنية في قطر ومقرها الدوحة؟", "a": "الخطوط الجوية القطرية", "hint": "في الدوحة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو معنى اختصار IATA في عالم الطيران؟", "a": "اتحاد النقل الجوي الدولي (International Air Transport Association)", "hint": "منظمة الطيران العالمية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو رمز مطار دبي الدولي في الطيران؟", "a": "DXB", "hint": "ثلاثة أحرف" }
+      ],
+      "is_prophets": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو النبي اللي ابتلعه الحوت ثم تاب ودعا في الظلمات؟", "a": "يونس عليه السلام", "hint": "ذو النون" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: سيدنا إبراهيم عليه السلام هو «خليل الله»؟", "a": "صح", "hint": "أبو الأنبياء" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو النبي اللي أُوتي معجزة العصا وانفلق له البحر؟", "a": "موسى عليه السلام", "hint": "كليم الله" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو النبي اللي أُوتي ملكاً عظيماً وسُخّرت له الريح والجن؟", "a": "سليمان عليه السلام", "hint": "ابن داود عليهما السلام" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو النبي اللي لُقّب بـ «الصديق» في القرآن الكريم؟", "a": "إدريس عليه السلام", "hint": "«واذكر في الكتاب إدريس إنه كان صديقاً نبياً»" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو النبي اللي أُرسل إلى قوم ثمود وكانت معجزته الناقة؟", "a": "صالح عليه السلام", "hint": "ناقة الله" }
+      ],
+      "is_companions": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو أول الخلفاء الراشدين وصاحب النبي ﷺ في الغار؟", "a": "أبو بكر الصديق رضي الله عنه", "hint": "ثاني اثنين إذ هما في الغار" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: عثمان بن عفان رضي الله عنه لُقّب بـ «ذي النورين»؟", "a": "صح", "hint": "تزوج ابنتي النبي ﷺ" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الصحابي الجليل اللي لُقّب بـ «سيف الله المسلول»؟", "a": "خالد بن الوليد رضي الله عنه", "hint": "قائد عسكري فذ" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الصحابي اللي أشار بحفر الخندق في غزوة الأحزاب؟", "a": "سلمان الفارسي رضي الله عنه", "hint": "من أهل الفرس" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو الصحابي الجليل اللي كان أمين سر النبي ﷺ؟", "a": "حذيفة بن اليمان رضي الله عنه", "hint": "يبدأ بحرف الحاء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو الصحابي الجليل اللي لُقّب بـ «حبر الأمة» و«ترجمان القرآن»؟", "a": "عبدالله بن عباس رضي الله عنهما", "hint": "ابن عم النبي ﷺ" }
+      ],
+      "is_quran_words": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو معنى كلمة «الصمد» في سورة الإخلاص؟", "a": "المقصود في الحوائج، الكامل الذي لا يحتاج لغيره", "hint": "«الله الصمد»" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: «الضحى» تعني صدر النهار وارتفاع الشمس؟", "a": "صح", "hint": "سورة الضحى" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو معنى كلمة «الوصيد» في سورة الكهف؟", "a": "فناء الكهف أو عتبته أو بابه", "hint": "«وكلبهم باسط ذراعيه بالوصيد»" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو معنى «الفلق» في سورة الفلق؟", "a": "الصبح أو ما ينفلق من الخلق", "hint": "«قل أعوذ برب الفلق»" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو معنى «اليم» في قصة موسى عليه السلام؟", "a": "البحر", "hint": "«فألقيه في اليم»" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو معنى «العاديات» في أول سورة العاديات؟", "a": "الخيل التي تعدو وتسرع في الغزو", "hint": "«والعاديات ضبحاً»" }
+      ],
+      "is_surahs": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو أطول سورة في القرآن الكريم؟", "a": "سورة البقرة", "hint": "تبدأ بـ «الم»" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: سورة الفاتحة تُسمى أيضاً «السبع المثاني»؟", "a": "صح", "hint": "سبع آيات" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو السورة اللي تُلقّب بـ «قلب القرآن»؟", "a": "سورة يس", "hint": "حرفان" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو السورة اللي لا تبدأ بالبسملة؟", "a": "سورة التوبة", "hint": "تبدأ بـ «براءة»" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو السورة اللي ذُكرت فيها البسملة مرتين؟", "a": "سورة النمل", "hint": "في قصة سليمان وبلقيس" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو السورة اللي تُسمى «المنجية» وتُستحب قراءتها قبل النوم؟", "a": "سورة الملك", "hint": "«تبارك الذي بيده الملك»" }
+      ],
+      "is_hadith": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "أكمل الحديث: «إنما الأعمال...»؟", "a": "بالنيات", "hint": "أول حديث في صحيح البخاري" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: «الكلمة الطيبة صدقة» حديث صحيح؟", "a": "صح", "hint": "البر والإحسان" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أكمل الحديث: «خيركم من تعلم القرآن...»؟", "a": "وعلّمه", "hint": "فضل تعلم القرآن وتعليمه" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أكمل الحديث: «من كان يؤمن بالله واليوم الآخر فليقل خيراً...»؟", "a": "أو ليصمت", "hint": "حفظ اللسان" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أكمل الحديث: «المسلم من سلم المسلمون من...»؟", "a": "لسانه ويده", "hint": "سلامة اللسان واليد" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أكمل الحديث: «لا يؤمن أحدكم حتى يحب لأخيه ما يحب...»؟", "a": "لنفسه", "hint": "محبة الخير للغير" }
+      ],
+      "is_battles": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو أول غزوة كبرى في الإسلام؟", "a": "غزوة بدر الكبرى", "hint": "في السنة الثانية للهجرة" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: غزوة الخندق سُمّيت أيضاً بغزوة الأحزاب؟", "a": "صح", "hint": "تحزب القبائل" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "في أي سنة هجرية كان فتح مكة؟", "a": "السنة الثامنة للهجرة (8 هـ)", "hint": "في رمضان" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "في أي غزوة استُشهد الصحابي الجليل حمزة بن عبدالمطلب رضي الله عنه؟", "a": "غزوة أُحد", "hint": "أسد الله" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو قائد المسلمين في معركة اليرموك؟", "a": "خالد بن الوليد رضي الله عنه", "hint": "سيف الله المسلول" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو قائد المسلمين في معركة القادسية؟", "a": "سعد بن أبي وقاص رضي الله عنه", "hint": "أول من رمى بسهم في سبيل الله" }
+      ],
+      "is_pillars": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "كم عدد أركان الإسلام؟", "a": "5 أركان", "hint": "الشهادتان والصلاة والزكاة والصوم والحج" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: صلاة الفجر ركعتان؟", "a": "صح", "hint": "ركعتان جهرية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "كم عدد ركعات صلاة المغرب؟", "a": "3 ركعات", "hint": "رقم فردي" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو الركن اللي يُؤدى في ذي الحجة؟", "a": "الحج", "hint": "قصد بيت الله الحرام" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "كم عدد أركان الإيمان؟", "a": "6 أركان", "hint": "الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "كم عدد الصلوات المفروضة في اليوم والليلة؟", "a": "5 صلوات", "hint": "الفجر والظهر والعصر والمغرب والعشاء" }
+      ],
+      "m_gulf_series": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو اسم المسلسل الكويتي الكلاسيكي الشهير اللي فيه «حسين بن عاقول»؟", "a": "درب الزلق", "hint": "سنة 1977" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: «خالتي قماشة» من أشهر المسلسلات الخليجية؟", "a": "صح", "hint": "سنة 1983" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم المسلسل الكويتي اللي جمع سعاد عبدالله مع بناتها الست في «أم البنات»؟", "a": "أم البنات", "hint": "رمضان 2009" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو المسلسل السعودي الكوميدي الشهير اللي استمر لسنوات طويلة؟", "a": "طاش ما طاش", "hint": "مع ناصر القصبي وعبدالله السدحان" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في مسلسل «درب الزلق»، منو لعب دور «سعد» أخو حسين بن عاقول؟", "a": "سعد الفرج", "hint": "فنان كويتي قدير" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم مسلسل هدى حسين «موضي قطعة من...»؟", "a": "ذهب", "hint": "معدن ثمين" }
+      ],
+      "m_plays": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو اسم المسرحية الكويتية الشهيرة اللي فيها «سيف العرب»؟", "a": "سيف العرب", "hint": "من مسرحيات بو عدنان" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: مسرحية «باي باي لندن» من أشهر المسرحيات الخليجية؟", "a": "صح", "hint": "في لندن" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الفنان المصري اللي اشتهر بمسرحية «مدرسة المشاغبين»؟", "a": "عادل إمام (مع سعيد صالح وأحمد زكي ويونس شلبي)", "hint": "مسرحية مصرية كلاسيكية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو الفنان الكويتي اللي اشتهر بمسرحية «تحت الصفر» و«لن أعيش في جلباب زوجتي»؟", "a": "طارق العلي", "hint": "نجم الكوميديا المسرحية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم المسرحية الشهيرة لعادل إمام «الواد سيد...»؟", "a": "الشغال", "hint": "كوميديا مصرية خالدة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم المسرحية الكويتية التراثية القديمة اللي شارك فيها كبار الرواد: «بني...»؟", "a": "صامت", "hint": "تبدأ بحرف الصاد" }
+      ],
+      "m_foreign_series": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو اسم المسلسل الشهير عن البروفيسور والعصابة بالبدلة الحمراء؟", "a": "لا كاسا دي بابيل (Money Heist)", "hint": "قناع دالي" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: مسلسل Stranger Things تدور أحداثه في بلدة هوكينز؟", "a": "صح", "hint": "العالم المقلوب" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم المسلسل الشهير عن الهروب من السجن وبطله مايكل سكوفيلد؟", "a": "بريزون بريك (Prison Break)", "hint": "وشم الخريطة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم المسلسل الكوري الشهير على نتفليكس عن ألعاب الطفولة؟", "a": "لعبة الحبار (Squid Game)", "hint": "الدمية والبدلات الخضراء والوردية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم المسلسل الشهير عن العروش والممالك السبع؟", "a": "صراع العروش (Game of Thrones)", "hint": "الشتاء قادم" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم شخصية والتر وايت السرية في مسلسل Breaking Bad؟", "a": "هايزنبرغ (Heisenberg)", "hint": "يبدأ بحرف الهاء" }
+      ],
+      "m_movies": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو اسم الفيلم الشهير اللي غرقت فيه السفينة العملاقة سنة 1912؟", "a": "تيتانيك (Titanic)", "hint": "جاك وروز" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: فيلم «إنسبشن» من إخراج كريستوفر نولان؟", "a": "صح", "hint": "الأحلام داخل الأحلام" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم مدرسة السحر في سلسلة أفلام هاري بوتر؟", "a": "هوغوورتس (Hogwarts)", "hint": "تبدأ بحرف الهاء" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم فيلم ديزني عن الأسد الصغير «سيمبا»؟", "a": "الأسد الملك (The Lion King)", "hint": "هاكونا ماتاتا" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "منو مخرج فيلم «باراسايت (Parasite)» الكوري الفائز بالأوسكار؟", "a": "بونغ جون هو", "hint": "مخرج كوري جنوبي" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم الفيلم اللي لعب فيه توم هانكس شخصية «فوريست غامب»؟", "a": "فوريست غامب (Forrest Gump)", "hint": "«الحياة مثل علبة الشوكولاتة»" }
+      ],
+      "m_turkish": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: اللغة التركية تُكتب بالأبجدية اللاتينية الحديثة؟", "a": "صح", "hint": "منذ إصلاحات أتاتورك" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو اسم المشروب التركي الساخن الشهير اللي يُزين بالقرفة؟", "a": "السحلب", "hint": "يُشرب في الشتاء" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم المسلسل التاريخي التركي الشهير عن والد عثمان الغازي؟", "a": "قيامة أرطغرل", "hint": "قبيلة الكايي" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم المسلسل التاريخي التركي عن تأسيس الدولة العثمانية؟", "a": "المؤسس عثمان", "hint": "عثمان بن أرطغرل" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم المدينة التركية اللي تمتد بين قارتين وتُعد العاصمة الثقافية؟", "a": "إسطنبول", "hint": "بين آسيا وأوروبا" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم الحلوى التركية الشهيرة بالفستق والشيرة؟", "a": "البقلاوة", "hint": "طبقات رقيقة ومقرمشة" }
+      ],
+      "m_anime": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو بطل أنمي «ون بيس» اللي يطمح يصير ملك القراصنة؟", "a": "مونكي دي لوفي", "hint": "قبعة القش وفاكهة المطاط" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: غوكو هو بطل سلسلة دراغون بول؟", "a": "صح", "hint": "السوبر سايان" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "منو بطل أنمي «ناروتو» اللي يحلم يصير الهوكاغي؟", "a": "ناروتو أوزوماكي", "hint": "قرية كونوها" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم الأنمي الشهير اللي فيه العمالقة والأسوار؟", "a": "هجوم العمالقة (Attack on Titan)", "hint": "إيرين وميكاسا وأرمين" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم الدفتر الشهير في أنمي Death Note؟", "a": "مذكرة الموت (Death Note)", "hint": "لايت ياغامي و إل" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم السفينة الأولى اللي أبحر فيها لوفي وطاقم قبعة القش؟", "a": "غوينغ ميري (Going Merry)", "hint": "قبل ثاوزند ساني" }
+      ],
+      "m_games": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "أي شركة طورت لعبتي GTA وRed Dead Redemption؟", "a": "روكستار (Rockstar Games)", "hint": "حرف R مع نجمة" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: لعبة Minecraft مبنية بالكامل من المكعبات؟", "a": "صح", "hint": "بناء واستكشاف" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم الشخصية الإيطالية الشهيرة بقبعة حمراء في ألعاب نينتندو؟", "a": "ماريو (Mario)", "hint": "سوبر ماريو" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "في لعبة Fortnite، شنو اسم الطور اللي يبني فيه اللاعبون جزرهم الخاصة؟", "a": "الطور الإبداعي (Creative / UEFN)", "hint": "بناء الجزر" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم لغة البرمجة المستخدمة في روبلوكس ستوديو؟", "a": "Luau (مبنية على Lua)", "hint": "تبدأ بحرف اللام" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "في Red Dead Redemption 2، شنو اسم بطل القصة الرئيسي؟", "a": "آرثر مورغان (Arthur Morgan)", "hint": "عصابة داتش" }
+      ],
+      "l_brands": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو شعار شركة «نايك (Nike)» الرياضي؟", "a": "علامة الصح / السووش (Swoosh)", "hint": "«Just Do It»" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: أديداس شركة رياضية ألمانية؟", "a": "صح", "hint": "الخطوط الثلاثة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم الشركة اللي تصنع هواتف آيفون وماك بوك؟", "a": "أبل (Apple)", "hint": "شعار التفاحة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي ماركة ساعات سويسرية فاخرة شعارها تاج؟", "a": "رولكس (Rolex)", "hint": "ساعات سويسرية مشهورة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي شركة تصنع جهاز الألعاب بلاي ستيشن (PlayStation)؟", "a": "سوني (Sony)", "hint": "يابانية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي ماركة رياضية فرنسية شعارها تمساح أخضر؟", "a": "لاكوست (Lacoste)", "hint": "تيشيرتات البولو" }
+      ],
+      "l_perfumes": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "اذكر نوعين من أفخم أنواع العود الخشبي المعروف في الخليج؟", "a": "العود الكمبودي والهندي (واللاوسي والمروكي)", "hint": "يُستخدم للتبخير والمناسبات" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: العنبر والمسك والعود من أشهر خامات العطور الشرقية؟", "a": "صح", "hint": "عطور عربية وخليجية" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أيهما أعلى تركيزاً وأطول ثباتاً: Eau de Parfum أم Eau de Toilette؟", "a": "أو دو بارفان (Eau de Parfum)", "hint": "EDP مقابل EDT" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "إلى أي فئة عطرية ينتمي «البرغموت»؟", "a": "الحمضيات", "hint": "يشبه الليمون والبرتقال" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو يُسمى العود الطبيعي اللي يغوص في الماء لكثافته ودهنه العالي؟", "a": "العود الغطاس / الغرق", "hint": "يغطس في الماء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم الزهرة البيضاء العطرية المشهورة في العطور وتبدأ بحرف الياء؟", "a": "الياسمين", "hint": "زهرة بيضاء فواحة" }
+      ],
+      "l_beauty": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو المنتج الأساسي لحماية البشرة من أشعة الشمس؟", "a": "واقي الشمس (Sunscreen)", "hint": "SPF" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: ترطيب البشرة خطوة مهمة يومياً لكل أنواع البشرة؟", "a": "صح", "hint": "المرطب اليومي" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم المكون المشهور في السيرومات بقدرته العالية على حفظ الترطيب؟", "a": "حمض الهيالورونيك (Hyaluronic Acid)", "hint": "مرطب شهير" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اسم العباءة الرجالية الرسمية في الخليج للمناسبات والأعياد؟", "a": "البشت (المشلح)", "hint": "يُلبس فوق الدشداشة أو الثوب" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "من أي فيتامين يُشتق «الريتينول» المستخدم لتجديد البشرة؟", "a": "فيتامين أ (Vitamin A)", "hint": "أول حرف بالانقليزي" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "كم تقريباً نسبة الحجب من أشعة UVB اللي يوفرها واقي شمس SPF 50؟", "a": "حوالي 98%", "hint": "أعلى من 95%" }
+      ],
+      "l_food": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو الأكلة الكويتية الخليجية المشهورة بالعيش واللحم أو الدجاج والحشو؟", "a": "المجبوس", "hint": "أكلة رئيسية في الخليج" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: إيطاليا مشهورة بالبيتزا والباستا؟", "a": "صح", "hint": "أكل إيطالي" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو الطبق الكويتي الشعبي اللي يُصنع من السمك مع العيش؟", "a": "مطبق سمج (أو مموش ربيان)", "hint": "زبيدي أو هامور" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو الأكلة اليابانية المشهورة بالأرز المتبل بالخل مع السمك؟", "a": "السوشي (Sushi)", "hint": "أكلة يابانية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو الحلوى الكويتية الشعبية المشهورة بالهيل والزعفران والسمسم على الوجه؟", "a": "القرص العقيلي", "hint": "كيكة خليجية تقليدية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو التابل اللي يُعد من أغلى التوابل ويعطي لوناً أصفر ذهبياً؟", "a": "الزعفران", "hint": "يُستخرج من مياسم الزهرة" }
+      ],
+      "l_letters": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "تحدي حرف (م): اذكر دولة عربية تبدأ بحرف الميم؟", "a": "مصر أو المغرب أو موريتانيا", "hint": "دولة عربية تبدأ بـ م" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: كلمة «كويت» تبدأ بحرف الكاف؟", "a": "صح", "hint": "كـ و ي ت" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "تحدي حرف (س): اذكر حيواناً يبدأ بحرف السين؟", "a": "سنجاب أو سلحفاة أو سمك", "hint": "يبدأ بالسين" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "تحدي حرف (ف): اذكر فاكهة تبدأ بحرف الفاء؟", "a": "فراولة", "hint": "حمراء وحلوة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "تحدي حرف (ظ): اذكر كلمة عربية تبدأ بحرف الظاء؟", "a": "ظبي أو ظل أو ظفر أو ظلام", "hint": "حرف الظاء" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "تحدي حرف (ض): اذكر كلمة عربية تبدأ بحرف الضاد؟", "a": "ضباب أو ضرس أو ضفدع", "hint": "لغة الضاد" }
+      ],
+      "l_reverse": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "فك الكلمة المعكوسة بسرعة: «تيوك»؟", "a": "كويت", "hint": "اعكس الحروف من اليمين لليسار" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: عكس كلمة «نور» هو «رون»؟", "a": "صح", "hint": "ن - و - ر بالعكس" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "فك الكلمة المعكوسة بسرعة: «رقص»؟", "a": "صقر", "hint": "طائر جارح" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "فك الكلمة المعكوسة بسرعة: «ركس»؟", "a": "سكر", "hint": "شيء حلو" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "فك الكلمة المعكوسة بسرعة: «ملق»؟", "a": "قلم", "hint": "تكتب فيه" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "فك الكلمة المعكوسة بسرعة: «باتك»؟", "a": "كتاب", "hint": "تقرأ فيه" }
+      ],
+      "g_makeup_brands": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: ماركة «Rare Beauty» أسستها الفنانة سيلينا غوميز؟", "a": "صح", "hint": "مشهورة بالبلاشر السائل" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "منو الماركة المشهورة جداً بمرطب الشفايف «Lip Glow Oil»؟", "a": "ديور (Dior)", "hint": "ماركة فرنسية فاخرة" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي ماركة ميك أب مشهورة بمنتجات «Pillow Talk» للشفاه والخدود؟", "a": "شارلوت تيلبوري (Charlotte Tilbury)", "hint": "اسمها يبدأ بشارلوت" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "صح ولا غلط: عطر «Coco Mademoiselle» من دار شانيل؟", "a": "صح", "hint": "من أشهر عطور شانيل" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم الماركة اللي تشتهر بمنتجات «Hoola Bronzer»؟", "a": "بينفت (Benefit)", "hint": "مشهورة للحواجب والبرونزر" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي ماركة ميك أب تشتهر بـ «Butter Gloss»؟", "a": "نيكس (NYX Professional Makeup)", "hint": "ماركة معروفة بأسعارها وتنوع ألوانها" }
+      ],
+      "g_fashion_bags": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: شنطة «Birkin» تشتهر بها دار هيرميس (Hermès)؟", "a": "صح", "hint": "من أشهر الشنط الفاخرة بالعالم" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو الشنطة الصغيرة اللي تنلبس تحت الكتف وتُسمى «Baguette»؟", "a": "شنطة الكتف / الباغيت (تشتهر بها فندي وغيرها)", "hint": "شكلها طولي مريح تحت الذراع" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "أي ماركة فرنسية تشتهر بنقشة «LV» وشنطة «Neverfull»؟", "a": "لويس فيتون (Louis Vuitton)", "hint": "اختصارها LV" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "صح ولا غلط: تنسيق «المونوكروم» يعني لبس درجات نفس اللون؟", "a": "صح", "hint": "لون واحد بدرجاته" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم القماش الناعم الفاخر اللي يعطي لمعة خفيفة في فساتين السهرة؟", "a": "الساتان أو الحرير (Silk / Satin)", "hint": "ملمسه ناعم جداً" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "أي دار أزياء إيطالية شعارها رأس ميدوسا؟", "a": "فيرساتشي (Versace)", "hint": "ماركة إيطالية فاخرة" }
+      ],
+      "g_skincare_hair": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: غسل الميك أب قبل النوم مهم لتجنب انسداد المسام؟", "a": "صح", "hint": "غسول + مزيل ميك أب" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو الزيت الطبيعي المشهور جداً لتغذية الشعر؟", "a": "زيت الأرغان أو زيت جوز الهند أو الخروع", "hint": "الأرغان من أشهر زيوت الشعر" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو الفيتامين المعروف في السيرومات لإعطاء نضارة وتوحيد لون البشرة؟", "a": "فيتامين سي (Vitamin C)", "hint": "حرف C" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "صح ولا غلط: استخدام واقي الشمس ضروري حتى لو الجو مو مشمس بقوة؟", "a": "صح", "hint": "أشعة UV تخترق الغيوم" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو الخطوة اللي تكون بعد الغسول وقبل المرطب وقوامها خفيف؟", "a": "التونر أو السيروم (Toner / Serum)", "hint": "يُوضع قبل الكريم المرطب" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم الجهاز المشهور لتصفيف وتجعيد الشعر بالهواء من شركة دايسون؟", "a": "دايسون إير راب (Dyson Airwrap)", "hint": "من شركة دايسون" }
+      ],
+      "g_nails_accessories": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: اللون «الفرنش» في المناكير يكون قاعدة فاتحة مع طرف أبيض؟", "a": "صح", "hint": "French Manicure" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو القطعة اللي تُلبس في المعصم؟", "a": "أسورة / إسوارة (Bracelet)", "hint": "على اليد / المعصم" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو اللون الكلاسيكي اللي ما تروح موضته أبداً في المناكير والروج؟", "a": "الأحمر الكلاسيكي أو النيود (Nude)", "hint": "لون جريء أو طبيعي هادي" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "صح ولا غلط: الخاتم يُلبس في الإصبع بينما القلادة حول الرقبة؟", "a": "صح", "hint": "إكسسوارات أساسية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو اسم ستايل المناكير اللامع اللي يعطي لمعة لؤلؤية مثل الدونات؟", "a": "Glazed Donut Nails", "hint": "لمعة مثل الجليز" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو يُسمى الحجر الكريم الأبيض اللامع اللي يطلع من المحار في البحر؟", "a": "اللؤلؤ", "hint": "له مكانة خاصة في الخليج" }
+      ],
+      "g_sweets_drinks": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو المشروب الأخضر الياباني اللي صار هبة كبيرة في الكافيهات؟", "a": "الماتشا (Matcha)", "hint": "لونه أخضر زاهي" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: «التشيز كيك» أساسها طبقة بسكويت مع جبن كريمي؟", "a": "صح", "hint": "من أشهر الحلويات" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو الحلى الإيطالي الشهير بطبقات بسكويت وقهوة وكريمة وكاكاو؟", "a": "التيراميسو", "hint": "يُقدم بارد" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "شنو مشروب القهوة اللي يتكون من إسبرسو وحليب مبخر ورغوة خفيفة؟", "a": "لاتيه أو كابتشينو", "hint": "من مشروبات الكافيه" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو الكوكيز الطري من الداخل بقطع الشوكولاتة؟", "a": "Chocolate Chip Cookies", "hint": "يُقدم دافئ غالباً" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو الحلوى الفرنسية الملونة الصغيرة المقرمشة من برّا وطرية من جوّا؟", "a": "ماكرون (Macaron)", "hint": "حلوى فرنسية ملونة" }
+      ],
+      "g_girls_trivia": [
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "صح ولا غلط: «النيود» يعني ألوان قريبة من لون البشرة؟", "a": "صح", "hint": "ألوان هادية وطبيعية" },
+        { "diff": "easy", "pts": 200, "label": "سهل • 200", "q": "شنو الحقيبة الصغيرة اللي تنحط فيها أغراض الميك أب داخل الشنطة الكبيرة؟", "a": "باوتش / شنطة ميك أب (Pouch)", "hint": "تجمع الأساسيات" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "في تنسيق اللبس، شنو يعني «Over-sized»؟", "a": "قصّة واسعة أكبر من المقاس المعتاد بشكل عصري", "hint": "هودي أو بليزر واسع" },
+        { "diff": "medium", "pts": 400, "label": "متوسط • 400", "q": "صح ولا غلط: «الهايلايتر» يُستخدم لإعطاء إضاءة للمناطق المرتفعة في الوجه؟", "a": "صح", "hint": "يعطي لمعان وإضاءة" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "ما الفرق السريع بين «الكونسيلر» و«الفاونديشن»؟", "a": "الفاونديشن لتوحيد كامل الوجه، والكونسيلر لتغطية وتنوير مناطق محددة", "hint": "تغطية كاملة مقابل موضعية" },
+        { "diff": "hard", "pts": 600, "label": "صعب • 600", "q": "شنو يُسمى مرطب الشفاه الملمع اللي يعطي لون خفيف ولمعة زجاجية؟", "a": "ليب غلوس أو ليب أويل (Lip Gloss / Oil)", "hint": "يعطي لمعة للشفاه" }
+      ]
+    };
+
+    function buildQuestionBankForCat(cat) {
+      return QUESTION_BANK[cat.id] || [];
+    }
+
+    let soundEnabled = true;
+    let activePickerTeam = 1;
+    let team1Picks = [];
+    let team2Picks = [];
+    let team1Name = "الفريق الأول";
+    let team2Name = "الفريق الثاني";
+    let team1Score = 0;
+    let team2Score = 0;
+    let activeTurnTeam = 1;
+    let matchColumns = [];
+    let currentQRef = null;
+    let timerId = null;
+    let timeLeft = 60;
+    let doubleActive = false;
+
+    const lifelinesState = {
+      1: { two: false, double: false, hint: false },
+      2: { two: false, double: false, hint: false }
+    };
+
+    function showNotice(msg) {
+      document.getElementById("noticeText").textContent = msg;
+      document.getElementById("noticeModal").classList.add("open");
+    }
+
+    function closeNotice() {
+      document.getElementById("noticeModal").classList.remove("open");
+    }
+
+    function playTone(freq, dur) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundBtn").innerHTML = soundEnabled
+        ? '<i class="fa-solid fa-volume-high"></i>'
+        : '<i class="fa-solid fa-volume-xmark"></i>';
+    }
+
+    function syncTeamNames() {
+      team1Name = document.getElementById("teamName1Input").value.trim() || "الفريق الأول";
+      team2Name = document.getElementById("teamName2Input").value.trim() || "الفريق الثاني";
+      updatePickerUI();
+    }
+
+    function setActivePickerTeam(num) {
+      activePickerTeam = num;
+      document.getElementById("teamBox1").classList.toggle("active-team-1", num === 1);
+      document.getElementById("teamBox2").classList.toggle("active-team-2", num === 2);
+    }
+
+    function toggleCatPick(catId) {
+      const list = activePickerTeam === 1 ? team1Picks : team2Picks;
+      const idx = list.indexOf(catId);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+      } else {
+        if (list.length >= 3) {
+          showNotice("الحد الأقصى 3 فئات لكل فريق.");
+          return;
+        }
+        list.push(catId);
+        if (team1Picks.length === 3 && team2Picks.length < 3) setActivePickerTeam(2);
+        else if (team2Picks.length === 3 && team1Picks.length < 3) setActivePickerTeam(1);
+      }
+      playTone(540, 0.08);
+      updatePickerUI();
+      renderSections();
+    }
+
+    function clearPicks() {
+      team1Picks = [];
+      team2Picks = [];
+      setActivePickerTeam(1);
+      updatePickerUI();
+      renderSections();
+    }
+
+    function updatePickerUI() {
+      document.getElementById("t1Count").textContent = team1Picks.length;
+      document.getElementById("t2Count").textContent = team2Picks.length;
+
+      document.getElementById("t1Chips").innerHTML = [0, 1, 2].map(i => {
+        const c = CATS.find(item => item.id === team1Picks[i]);
+        return '<span class="picked-chip ' + (c ? "filled-1" : "") + '">' + (c ? c.name : "فارغ") + "</span>";
+      }).join("");
+
+      document.getElementById("t2Chips").innerHTML = [0, 1, 2].map(i => {
+        const c = CATS.find(item => item.id === team2Picks[i]);
+        return '<span class="picked-chip ' + (c ? "filled-2" : "") + '">' + (c ? c.name : "فارغ") + "</span>";
+      }).join("");
+
+      const total = team1Picks.length + team2Picks.length;
+      document.getElementById("pickedTotalLabel").textContent = total;
+      document.getElementById("startMatchBtn").disabled = (total !== 6);
+    }
+
+    function openInfoModal(e, catId) {
+      e.stopPropagation();
+      const cat = CATS.find(c => c.id === catId);
+      if (!cat) return;
+      document.getElementById("infoModalArt").style.background = cat.bg;
+      document.getElementById("infoModalArt").innerHTML = getCartoonSVG(cat);
+      document.getElementById("infoModalTitle").textContent = cat.name;
+      document.getElementById("infoModalDesc").textContent = cat.desc;
+      document.getElementById("infoModalPickBtn").onclick = () => {
+        closeInfoModal();
+        toggleCatPick(cat.id);
+      };
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("infoModal").classList.remove("open");
+    }
+
+    function renderJumpBar() {
+      document.getElementById("jumpBar").innerHTML = SECTIONS.map(s =>
+        '<a class="jump-pill" href="#sec_' + s.id + '"><i class="fa-solid ' + s.icon + '" style="color:#f47a38;"></i> ' + s.title + "</a>"
+      ).join("");
+    }
+
+    function renderSections() {
+      const q = (document.getElementById("catSearchInput").value || "").trim().toLowerCase();
+      const wrap = document.getElementById("sectionsContainer");
+      wrap.innerHTML = "";
+
+      SECTIONS.forEach(sec => {
+        const items = CATS.filter(c => c.sec === sec.id && (!q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)));
+        if (!items.length) return;
+
+        const cardsHtml = items.map(cat => {
+          const in1 = team1Picks.includes(cat.id);
+          const in2 = team2Picks.includes(cat.id);
+          let cls = "";
+          let badgeHtml = "";
+          if (in1 && in2) {
+            cls = "selected-both";
+            badgeHtml = '<span class="sj-pick-badge both">1+2</span>';
+          } else if (in1) {
+            cls = "selected-t1";
+            badgeHtml = '<span class="sj-pick-badge">فريق 1</span>';
+          } else if (in2) {
+            cls = "selected-t2";
+            badgeHtml = '<span class="sj-pick-badge t2">فريق 2</span>';
+          }
+
+          return (
+            '<div class="sj-cat-card ' + cls + '" onclick="toggleCatPick(\'' + cat.id + '\')">' +
+              '<button type="button" class="sj-info-btn" title="وصف الفئة" onclick="openInfoModal(event, \'' + cat.id + '\')">i</button>' +
+              badgeHtml +
+              '<div class="sj-art-box" style="background:' + cat.bg + ';">' +
+                getCartoonSVG(cat) +
+              '</div>' +
+              '<div class="sj-title-bar">' + cat.name + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        const secEl = document.createElement("section");
+        secEl.className = "sj-section-wrapper";
+        secEl.id = "sec_" + sec.id;
+        secEl.innerHTML =
+          '<div class="sj-section-pill"><i class="fa-solid ' + sec.icon + '"></i> ' + sec.title + '</div>' +
+          '<div class="sj-cards-grid">' + cardsHtml + '</div>';
+        wrap.appendChild(secEl);
+      });
+    }
+
+    function quickRandomMatch() {
+      const shuffled = [...CATS].sort(() => Math.random() - 0.5);
+      team1Picks = shuffled.slice(0, 3).map(c => c.id);
+      team2Picks = shuffled.slice(3, 6).map(c => c.id);
+      updatePickerUI();
+      renderSections();
+      startSelectedMatch();
+    }
+
+    function startSelectedMatch() {
+      syncTeamNames();
+      if (team1Picks.length !== 3 || team2Picks.length !== 3) {
+        showNotice("اختر 3 فئات لكل فريق أولاً.");
+        return;
+      }
+
+      team1Score = 0;
+      team2Score = 0;
+      activeTurnTeam = 1;
+      currentQRef = null;
+      lifelinesState[1] = { two: false, double: false, hint: false };
+      lifelinesState[2] = { two: false, double: false, hint: false };
+
+      const picks = [
+        ...team1Picks.map(id => ({ id, owner: 1 })),
+        ...team2Picks.map(id => ({ id, owner: 2 }))
+      ];
+
+      matchColumns = picks.map(p => {
+        const cat = CATS.find(c => c.id === p.id);
+        const questions = buildQuestionBankForCat(cat).map(q => ({ ...q, used: false }));
+        return { cat, owner: p.owner, questions };
+      });
+
+      document.getElementById("homeView").classList.remove("active");
+      document.getElementById("gameView").classList.add("active");
+      document.getElementById("questionStage").style.display = "none";
+      renderBoard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      clearInterval(timerId);
+      document.getElementById("gameView").classList.remove("active");
+      document.getElementById("homeView").classList.add("active");
+    }
+
+    function renderLifelines(teamNum) {
+      const st = lifelinesState[teamNum];
+      const labels = [
+        { k: "two", t: "جاوبين" },
+        { k: "double", t: "دبل ×2" },
+        { k: "hint", t: "تلميح" }
+      ];
+      return labels.map(l =>
+        '<button type="button" class="life-btn ' + (st[l.k] ? "used" : "") + '" ' +
+        (st[l.k] ? "disabled" : "") +
+        ' onclick="useLifeline(' + teamNum + ', \'' + l.k + '\')">' + l.t + '</button>'
+      ).join("");
+    }
+
+    function renderBoard() {
+      document.getElementById("boardTeam1Name").textContent = team1Name;
+      document.getElementById("boardTeam2Name").textContent = team2Name;
+      document.getElementById("boardTeam1Score").textContent = team1Score;
+      document.getElementById("boardTeam2Score").textContent = team2Score;
+      document.getElementById("scoreCard1").classList.toggle("active-turn", activeTurnTeam === 1);
+      document.getElementById("scoreCard2").classList.toggle("active-turn", activeTurnTeam === 2);
+      document.getElementById("lifelines1").innerHTML = renderLifelines(1);
+      document.getElementById("lifelines2").innerHTML = renderLifelines(2);
+
+      document.getElementById("sjBoardGrid").innerHTML = matchColumns.map((col, ci) => {
+        const tiles = col.questions.map((q, qi) =>
+          '<button type="button" class="q-tile ' + q.diff + ' ' + (q.used ? "used" : "") + '" ' +
+          (q.used ? "disabled" : "") +
+          ' onclick="openBoardQuestion(' + ci + ',' + qi + ')">' +
+            '<span>' + (q.used ? "تم السؤال ✓" : q.label) + '</span>' +
+            '<span>' + (q.used ? "" : "اختر") + '</span>' +
+          '</button>'
+        ).join("");
+        return (
+          '<div class="sj-col">' +
+            '<div class="sj-col-title">' + col.cat.name + '</div>' +
+            tiles +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function openBoardQuestion(ci, qi) {
+      const col = matchColumns[ci];
+      const q = col.questions[qi];
+      if (!q || q.used) return;
+      currentQRef = { ci, qi, q, cat: col.cat };
+      doubleActive = false;
+
+      document.getElementById("qMetaLabel").textContent = col.cat.name + " • " + q.label;
+      document.getElementById("activeQuestionText").textContent = q.q;
+      document.getElementById("hintTextBox").textContent = "";
+      const ansBox = document.getElementById("activeAnswerBox");
+      ansBox.textContent = q.a;
+      ansBox.classList.remove("show");
+
+      document.getElementById("award1Btn").textContent = team1Name + " (+" + q.pts + ")";
+      document.getElementById("award2Btn").textContent = team2Name + " (+" + q.pts + ")";
+      document.getElementById("questionStage").style.display = "block";
+      startTimer(60);
+    }
+
+    function startTimer(sec) {
+      clearInterval(timerId);
+      timeLeft = sec;
+      updateTimerUI();
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          playTone(220, 0.35);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, timeLeft) % 60).padStart(2, "0");
+      document.getElementById("qTimerText").textContent = m + ":" + s;
+      document.getElementById("timerFillBar").style.width = ((Math.max(0, timeLeft) / 60) * 100) + "%";
+    }
+
+    function revealCurrentAnswer() {
+      document.getElementById("activeAnswerBox").classList.add("show");
+      playTone(620, 0.12);
+    }
+
+    function useLifeline(teamNum, key) {
+      if (lifelinesState[teamNum][key]) return;
+      lifelinesState[teamNum][key] = true;
+      if (key === "double" && currentQRef) {
+        doubleActive = true;
+        const pts = currentQRef.q.pts * 2;
+        document.getElementById("award1Btn").textContent = team1Name + " (+" + pts + ")";
+        document.getElementById("award2Btn").textContent = team2Name + " (+" + pts + ")";
+      } else if (key === "hint" && currentQRef) {
+        document.getElementById("hintTextBox").textContent = "تلميح: " + currentQRef.q.hint;
+      } else if (key === "two") {
+        showNotice("تم تفعيل وسيلة جاوبين للفريق " + (teamNum === 1 ? team1Name : team2Name));
+      }
+      renderBoard();
+    }
+
+    function awardQuestion(teamNum) {
+      if (!currentQRef) return;
+      const pts = doubleActive ? currentQRef.q.pts * 2 : currentQRef.q.pts;
+      if (teamNum === 1) team1Score += pts;
+      else team2Score += pts;
+      currentQRef.q.used = true;
+      activeTurnTeam = teamNum === 1 ? 2 : 1;
+      clearInterval(timerId);
+      currentQRef = null;
+      document.getElementById("questionStage").style.display = "none";
+      playTone(760, 0.15);
+      renderBoard();
+    }
+
+    function skipQuestionNoPoints() {
+      if (!currentQRef) return;
+      currentQRef.q.used = true;
+      activeTurnTeam = activeTurnTeam === 1 ? 2 : 1;
+      clearInterval(timerId);
+      currentQRef = null;
+      document.getElementById("questionStage").style.display = "none";
+      renderBoard();
+    }
+
+    function openSupportModal() {
+      document.getElementById("supConfirmMsg").textContent = "";
+      document.getElementById("supportModal").classList.add("open");
+    }
+
+    function closeSupportModal() {
+      document.getElementById("supportModal").classList.remove("open");
+    }
+
+    function submitSupportForm(e) {
+      e.preventDefault();
+      document.getElementById("supConfirmMsg").textContent = "تم استلام رسالتك بنجاح! شكراً لتواصلك.";
+      setTimeout(closeSupportModal, 1200);
+    }
+
+    renderJumpBar();
+    updatePickerUI();
+    renderSections();
+  </script>
+</body>
+</html>
